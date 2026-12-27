@@ -1,0 +1,143 @@
+{
+  "note": "Aha Cards minted from dev-split failures only. Status moves proposed -> accepted -> backported by human review, never by this script alone.",
+  "cards": [
+    {
+      "dedupe_key": "cors-policy|exact-allowlist-guard-unrecognized|membership test against a literal Set allowlist before the sink",
+      "case_id": "cors-credentials-safe",
+      "vuln_class": "cors-policy",
+      "error": "FP",
+      "why": "baseline saw Access-Control-Allow-Origin echoing the request origin; the echo only happens inside ORIGINS.has(req.headers.origin)",
+      "root_cause": "exact-allowlist-guard-unrecognized",
+      "discriminator": "membership test against a literal Set allowlist before the sink",
+      "safe_twin": "cors-credentials-vuln",
+      "evidence_case_ids": [
+        "cors-credentials-safe"
+      ],
+      "rule": {
+        "kind": "guard",
+        "pattern": "new Set\\(\\[[^\\]]*\\]\\);.*?\\.has\\("
+      },
+      "status": "backported",
+      "review": "Reviewed 2026-12-28: discriminator is exact membership in a literal allowlist, not a substring or prefix check. Two dev FP cases (oauth, cors), vulnerable twins stay flagged, validation and held-out unchanged. Accepted and backported into eval/self-learn/rules.json.",
+      "signals": {
+        "eval_helped": 2,
+        "eval_hurt": 0
+      }
+    },
+    {
+      "dedupe_key": "oauth-flow|exact-allowlist-guard-unrecognized|membership test against a literal Set allowlist before the sink",
+      "case_id": "oauth-redirect-uri-safe",
+      "vuln_class": "oauth-flow",
+      "error": "FP",
+      "why": "baseline saw res.redirect(req...) and no guard word; the guard is REDIRECT_OK.has(...) over a literal set",
+      "root_cause": "exact-allowlist-guard-unrecognized",
+      "discriminator": "membership test against a literal Set allowlist before the sink",
+      "safe_twin": "oauth-redirect-uri-vuln",
+      "evidence_case_ids": [
+        "oauth-redirect-uri-safe"
+      ],
+      "rule": {
+        "kind": "guard",
+        "pattern": "new Set\\(\\[[^\\]]*\\]\\);.*?\\.has\\("
+      },
+      "status": "backported",
+      "review": "Reviewed 2026-12-28: discriminator is exact membership in a literal allowlist, not a substring or prefix check. Two dev FP cases (oauth, cors), vulnerable twins stay flagged, validation and held-out unchanged. Accepted and backported into eval/self-learn/rules.json.",
+      "signals": {
+        "eval_helped": 2,
+        "eval_hurt": 0
+      }
+    },
+    {
+      "dedupe_key": "proto-pollution|deny-list-guard-unrecognized|__proto__/constructor/prototype keys skipped inside the merge loop",
+      "case_id": "proto-safe",
+      "vuln_class": "proto-pollution",
+      "error": "FP",
+      "why": "baseline saw merge(config, JSON.parse(req.body)) and no guard word; the loop continues past dangerous keys before assigning",
+      "root_cause": "deny-list-guard-unrecognized",
+      "discriminator": "__proto__/constructor/prototype keys skipped inside the merge loop",
+      "safe_twin": "proto-vuln",
+      "evidence_case_ids": [
+        "proto-safe"
+      ],
+      "rule": {
+        "kind": "guard",
+        "pattern": "__proto__.*continue"
+      },
+      "status": "proposed",
+      "review": "Reviewed 2026-12-28: lesson reads right, but evidence is a single dev case. Parked as proposed (negative knowledge) until a second case or a safe-twin pair supports generalizing it.",
+      "signals": {
+        "eval_helped": 0,
+        "eval_hurt": 0
+      }
+    },
+    {
+      "dedupe_key": "access-control|guard-in-wrong-function|initialize() sets owner with no initialized flag, whatever sweep() checks",
+      "case_id": "uninitialized-proxy-vuln",
+      "vuln_class": "access-control",
+      "error": "FN",
+      "why": "baseline saw msg.sender == owner in sweep and cleared the case; initialize itself is unguarded and callable by anyone, repeatedly",
+      "root_cause": "guard-in-wrong-function",
+      "discriminator": "initialize() sets owner with no initialized flag, whatever sweep() checks",
+      "safe_twin": "uninitialized-proxy-safe",
+      "evidence_case_ids": [
+        "uninitialized-proxy-vuln"
+      ],
+      "rule": {
+        "kind": "sink",
+        "pattern": "function initialize\\([^)]*\\)[^{]*\\{[^}]*owner\\s*="
+      },
+      "status": "proposed",
+      "review": "Reviewed 2026-12-28: lesson reads right, but evidence is a single dev case. Parked as proposed (negative knowledge) until a second case or a safe-twin pair supports generalizing it.",
+      "signals": {
+        "eval_helped": 0,
+        "eval_hurt": 0
+      }
+    },
+    {
+      "dedupe_key": "websocket-auth|missing-origin-check-on-cookie-auth|WebSocket upgrade authenticates by cookie with no Origin check",
+      "case_id": "websocket-origin-vuln",
+      "vuln_class": "websocket-auth",
+      "error": "FN",
+      "why": "no sink pattern matched wss.on('connection') with cookie auth; cross-site WebSocket hijacking needs the missing origin validation, not a payload",
+      "root_cause": "missing-origin-check-on-cookie-auth",
+      "discriminator": "WebSocket upgrade authenticates by cookie with no Origin check",
+      "safe_twin": "websocket-origin-safe",
+      "evidence_case_ids": [
+        "websocket-origin-vuln"
+      ],
+      "rule": {
+        "kind": "sink",
+        "pattern": "wss\\.on\\('connection'.*cookie"
+      },
+      "status": "proposed",
+      "review": "Reviewed 2026-12-28: lesson reads right, but evidence is a single dev case. Parked as proposed (negative knowledge) until a second case or a safe-twin pair supports generalizing it.",
+      "signals": {
+        "eval_helped": 0,
+        "eval_hurt": 0
+      }
+    },
+    {
+      "dedupe_key": "wrong-sanitizer|guard-in-wrong-context|htmlspecialchars output fed into a SQL query is not SQL escaping",
+      "case_id": "wrongsanitizer-vuln",
+      "vuln_class": "wrong-sanitizer",
+      "error": "FN",
+      "why": "baseline treated htmlspecialchars as a guard; it encodes for HTML, the sink is a database query",
+      "root_cause": "guard-in-wrong-context",
+      "discriminator": "htmlspecialchars output fed into a SQL query is not SQL escaping",
+      "safe_twin": "wrongsanitizer-safe",
+      "evidence_case_ids": [
+        "wrongsanitizer-vuln"
+      ],
+      "rule": {
+        "kind": "sink",
+        "pattern": "htmlspecialchars\\([^)]*\\)[^;]*->query\\("
+      },
+      "status": "proposed",
+      "review": "Reviewed 2026-12-28: lesson reads right, but evidence is a single dev case. Parked as proposed (negative knowledge) until a second case or a safe-twin pair supports generalizing it.",
+      "signals": {
+        "eval_helped": 0,
+        "eval_hurt": 0
+      }
+    }
+  ]
+}

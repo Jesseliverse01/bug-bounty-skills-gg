@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application android:usesCleartextTraffic="true" android:allowBackup="true">
+    <activity android:name=".DeepLinkActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="lab" android:host="open" />
+      </intent-filter>
+    </activity>
+    <provider android:name=".DataProvider" android:exported="true"
+        android:grantUriPermissions="true"
+        android:authorities="lab.data" />
+  </application>
+</manifest>

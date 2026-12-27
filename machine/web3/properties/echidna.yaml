@@ -1,0 +1,10 @@
+# Echidna config verified locally with Echidna 2.4.0 on 2026-12-27.
+# The smoke proof used testLimit 2000 and seqLen 20 in a temp copy.
+testMode: assertion
+testLimit: 50000
+seqLen: 100
+shrinkLimit: 5000
+coverage: true
+corpusDir: corpus-echidna
+sender: ["0x10000", "0x20000", "0x30000"]
+deployer: "0x30000"

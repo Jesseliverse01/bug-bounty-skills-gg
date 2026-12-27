@@ -1,0 +1,9 @@
+# Build output, compiled programs, and generated IDLs. Cargo.lock
+# and Anchor.toml stay tracked so the pinned dependency set and the
+# toolchain versions are part of the proof.
+target/
+**/target/
+.anchor/
+test-ledger/
+*.so
+node_modules/

@@ -1,0 +1,245 @@
+---
+name: bug-bounty-preset-gacor
+description: Curated preset and router over the 588-skill vulnexgg repo. Picks the skills that matter per hunt phase instead of loading the whole library. Use at the start of any bug bounty hunt to route scope, recon, hypothesis ranking, Web2 hunting, Web3 auditing, validation, peer review, reporting, and retest.
+---
+
+# Bug Bounty Preset Gacor
+
+Router over https://github.com/Jesseliverse01/vulnexgg, a
+588-skill hunting loadout. Load by phase, keep about fifteen skills active
+at once, and drop a phase when its gate closes. The old
+bug-bounty-skills repo stays useful as training data and a duplicate-check
+corpus. It is too broad to carry into a live hunt.
+
+Run serious work through `machine/hunt.py`. The phase order is scope,
+recon, hypothesis, hunt, validate, peer review, report, and retest. The
+orchestrator blocks phase jumps without artifacts, records overrides with
+reasons, tracks budgets and coverage, and keeps the hunt resumable.
+
+Rules that override everything: in-scope targets only, a finding without
+reproduction is a note, and Jesse submits while the agent prepares.
+
+## Always-on core (15)
+
+1. `hunt-orchestrator` for phase gates, budgets, coverage, and resume state.
+2. `cbh-bug-bounty` for the master hunting workflow and mindset.
+3. `cbh-hunt-dispatch` to route a surface to the right hunt skill.
+4. `cbh-recon-scope-triage` for scope checks and target scoring.
+5. `bug-bounty-hunting-checklist` so no class is silently skipped.
+6. `cbh-triage-validation` to ask whether a lead is real and payable.
+7. `critical-target-hunter` to pick value, fresh surface, and complex state.
+8. `critical-hypothesis-engine` to rank Critical and High tests before effort.
+9. `dupe-check` for root-cause fingerprints against known reports.
+10. `agent-scope-safety` for scope edges and hostile target content.
+11. `hunt-playbook-phases` for objectives, exit criteria, and loop budgets.
+12. `skill-tool-retrieval` to pull surface skills by retrieval.
+13. `hunt-machine-tools` for the local testers and evidence engines.
+14. `hunt-coverage-ledger` for tested, blocked, and skipped surfaces.
+15. `methodology-mapping-report` for verified CWE and WSTG mapping.
+
+Load `crew-hunt-orchestration` only when surfaces split cleanly across
+workers. Load `web3-fork-harness` when the target has contracts.
+
+## Scope and target selection
+
+Pin the program scope, exclusions, target version, and fee terms before
+testing. `contest-platform-playbook` settles the platform first: fee or
+stake platforms are skipped unless Jesse records a fee decision, an
+unstated fee is not proof of $0, and contest mode records deadline,
+prize pool, and nSLOC. `machine/hunt.py init --platform <name>` enforces
+the fee gate. `machine/scopeguard.py` fails closed, exclusions win, and
+an in-scope hostname resolving to loopback, metadata, or private space
+is rejected. `machine/manifest.py` records commit or tag, chain and
+block, contract addresses, artifact hashes, tool versions, the scope
+snapshot, and a config snapshot with secret-looking values redacted.
+
+Pick targets with money or mass data behind auth, fresh or forgotten
+surface, and state complex enough to break. A clean CRUD app with public
+data rarely pays Critical. Walking away early is part of the method.
+
+## Recon
+
+Load `cbh-web2-recon`, `subdomain-permutation-recon`, `shuffledns`,
+`cbh-hunt-subdomain`, `johnwick`, `cbh-hunt-spa-api`,
+`cbh-hunt-shadow-api`, `artex-api-recon`, `pii-hunter`,
+`recon-accuracy-quality`, and `asset-relatedness-triage`.
+
+Rank live hosts by interest, with staging, dev, internal, admin, and API
+surface first. Harvest JS endpoints, hidden and legacy APIs, exposed logs,
+and source leaks. Grade asset ownership before testing anything that only
+looks related.
+
+After recon, run `machine/hypothesis.py`. Rank by value at risk, trust
+boundary, state complexity, freshness, payable class, chain potential,
+duplicate risk, and effort. When code is available, feed it in: light
+structure analysis (auth-check proximity, external call before state
+write, unguarded route handlers) nudges the score with reasons recorded.
+Dupe risk blends signals with the semantic neighbour score from
+`machine/dupe_predict.py` (word TF-IDF, root-cause concepts, and
+trigrams over the dupe index plus repo skill full text, offline),
+neighbours and match reasons attached, so a known-pattern surface
+gets its dupe-check before deep work, not after validation. Each hypothesis gets a test
+plan, negative control, and kill criteria before deep work starts.
+
+Mine incident postmortems for the same protocol type during recon.
+A past exploit in a sibling system is a hypothesis with a proven
+payable class; `auditor-corpus` routes the search by protocol type.
+
+## Web2 hunting
+
+When the surface sits behind auth and the program allows hunter test
+accounts, load `test-account-provisioner` with `cbh-hunt-captcha-bypass`
+before hunting. It creates the attacker and victim accounts from email
+aliases Jesse controls, verifies email, and saves Playwright
+storageState per role. At a CAPTCHA barrier, when security testing is
+allowed, it first probes broken implementations: omitted field,
+empty/null/zero values, alternate API endpoint, token replay, and
+cross-endpoint binding. A hit is recorded as a finding candidate and
+provisioning continues. A sound CAPTCHA, phone, KYC, payment, and terms
+barriers stop for Jesse. No external CAPTCHA solver. `auth-session-manager`
+keeps those sessions alive.
+
+Work in payable order:
+
+1. `cbh-hunt-idor` and `idor-testing` for broken access control.
+2. `cbh-hunt-ato`, `cbh-hunt-auth-bypass`, `cbh-hunt-oauth`,
+   `cbh-hunt-jwt-crypto`, `cbh-hunt-session`, `cbh-hunt-mfa-bypass`, and
+   `cbh-hunt-forgot-password` for account takeover paths.
+3. `cbh-hunt-business-logic`, `cbh-hunt-race-condition`, and
+   `cbh-hunt-exceptional-conditions` for money logic and weird states.
+4. `cbh-hunt-ssrf`, `cbh-hunt-rce`, `cbh-hunt-file-upload`,
+   `cbh-hunt-ssti`, `cbh-hunt-deserialization`, `cbh-hunt-sqli`,
+   `cbh-hunt-nosqli`, `cbh-hunt-xxe`, and `cbh-hunt-lfi` for server impact.
+5. `cbh-hunt-graphql`, `graphql-deep-audit`, `cbh-hunt-api-misconfig`,
+   `api-fuzzing-bug-bounty`, `api-route-discovery`, `cbh-hunt-websocket`,
+   and `cbh-hunt-grpc` for API surface.
+6. `cbh-hunt-xss`, `cbh-hunt-dom`, `cbh-hunt-cors`, `cbh-hunt-csrf`,
+   `cbh-hunt-cache-poison`, and `cbh-hunt-http-smuggling` when they chain
+   into account, tenant, or admin impact.
+
+Use attacker and victim accounts, an access-control matrix on every
+endpoint, and unusual workflow states. `secret-scanning` runs offline with
+redacted output. Mobile programs load `mobile-deep-audit` and
+`mobile-mastg-checklist`. Wallet, extension, and snap targets load
+`browser-wallet-extension`. AD, wireless, and privilege escalation
+surfaces route to `skills/zazy-picks/` by topic.
+
+## Web3 hunting
+
+Load `web3-start-here`, `web3-hunt-foundation`, `web3-bug-classes`,
+`web3-grep-arsenal`, `cbh-web3-audit`, and
+`lending-accounting-desync` for lending, vault, and staking targets.
+
+Route by signal:
+
+- Invariants and accounting: `quillshield-state-invariant-detection`,
+  `quillshield-behavioral-state-analysis`, `formal-verification`,
+  `multi-contract-formal-automation` when the property spans
+  contracts (vault + token + oracle + router + fee collector)
+- Oracle and flash loan: `quillshield-oracle-flashloan-analysis`,
+  `web3-oracle-data-feeds`
+- Reentrancy and callbacks: `quillshield-reentrancy-pattern-analysis`,
+  `quillshield-external-call-safety`
+- Arithmetic and rounding: `quillshield-input-arithmetic-safety`
+- Signatures and replay: `quillshield-signature-replay-analysis`
+- Proxy and upgrade: `quillshield-proxy-upgrade-safety`
+- Guards and access: `quillshield-semantic-guard-analysis`,
+  `web3-case-study-role-misconfig`
+- Bridge and governance: `web3-cross-chain-bridge`, `web3-dao-governance`
+- Specialist lanes: `zk-circuit-audit`, `account-abstraction-intents`,
+  `restaking-avs`, `move-language-audit`, `sui-move-security`,
+  `move-aptos-sui-deep`, `solana-anchor-deep`, `l2-rollup-security`,
+  `uniswap-v4-hooks`, `consensus-crypto-implementation`, `soroban-stylus-fhe`,
+  `bytecode-reverse`, and `offchain-keeper-relayer`
+- Deployment first: `deployment-config-audit` census before code
+  review, every time. Audited code deployed wrong is still wrong.
+- Formal claims: `formal-verification` for the tools,
+  `formal-spec-adequacy` for whether the spec proves anything,
+  `multi-contract-formal-automation` for cross-contract invariants.
+  `labs/hevm-vault/` is the single-contract runnable shape and
+  `labs/multi-contract-formal/` runs one solvency invariant across
+  Foundry invariant, Echidna, Medusa, Halmos, and hevm lanes, safe
+  twin must pass and broken twin must fail, all local, no account
+  or key.
+- Differential and history: `differential-review` for version-to-version
+  changes, git history and blame for recently touched value paths,
+  `x-ray` for a fast structural pass before deep reading.
+
+Read docs, build the threat model, write the invariant ledger before
+deep review, review value-moving paths by hand, then fuzz and prove
+with a local fork or testnet. Live funds are never the test
+environment.
+
+## Validate, peer review, report, retest
+
+Load `triage-validation`, `validation-gate`, `peer-review-gate`,
+`threat-modeling-severity`, `cbh-evidence-hygiene`, and the report skill
+that fits the target. BlitzStrike is the optional second pair of eyes for
+kill lists, deduplication, and PHP taint.
+
+A finding needs a real class, reachable path, concrete impact, pinned
+scope, reproducible proof, an inert negative control, duplicate checks,
+minimal evidence, and a passing `machine/validation_gate.py` record.
+`machine/repro_runner.py` re-runs the recorded PoC command in an isolated
+cwd with a clean environment, hashes the output, and requires the negative
+control command to stay inert. Impact is quantified in structured fields
+(funds at risk, users affected, privilege gained, persistence), not prose.
+High and Critical records carry structured dupe_check, negative
+control, and reproduction record fields; prose does not pass.
+Then `machine/peer_review.py` tries to kill it on scope, impact, reproduction,
+severity, duplicates, chaining, evidence integrity, platform fee terms,
+and whether the severity claim is written in the platform's own language
+with the clause it rests on and the mitigations it survives.
+`contest-platform-playbook` holds the per-platform report adapter.
+
+Reports come from recorded facts in the attack graph and evidence vault,
+not from memory. Humanize the prose and keep code, hashes, and numbers
+verbatim. Retest compares the fixed target against the pinned manifest and
+records open, fixed, retest, or closed status.
+
+## Identity, cloud, agent, and supply-chain lanes
+
+When recon shows service accounts, workload identity, Kubernetes, CI OIDC,
+Firebase, AI agents, MCP tools, or a dependency-heavy build, route to
+`skills/unboundcompute/` before generic classes. Start with
+`unbound-hunting-non-human-identity-and-secret-reachability`,
+`unbound-mapping-pod-to-cloud-credential-reach`, and
+`unbound-mapping-service-account-impersonation-chains`. Agent surfaces load
+`unbound-auditing-ai-agent-permissions`,
+`unbound-testing-agents-for-indirect-prompt-injection`, and
+`unbound-red-teaming-multi-agent-systems`. Dependency findings need
+`unbound-adjudicating-dependency-cve-reachability` before severity claims.
+Authorized internal credential exposure uses
+`authorized-credential-exposure`, with reach and impact proven without
+collecting credential dumps.
+
+## Skip by default
+
+Generic scanner output without a logic hypothesis is a lead, not a
+finding. Framework notes stay on the shelf until adoption is the actual
+question. Low impact classes need a chain into account, tenant, admin, or
+fund impact before they earn deep time.
+
+## Freshness
+
+New lessons become curated skills and get routed here. Upstream drift is
+reported before anything is imported. If a phase keeps failing, fix the
+preset, the gate, or the eval case that should have caught it.
+`self-learning-eval-loop` owns that loop: Aha Cards from dev-split eval
+failures, a backport gate with safe-twin, validation, and held-out
+checks, and the old private repo as local training and dupe data that
+never gets copied wholesale into this public one. Requests to a target
+leave through `machine/probe.py`, the fenced gateway with
+exact-endpoint scope, pacing, hash-bound approval for mutating
+methods, and a receipt per attempt. Web3 dupe checks add the opt-in
+Bitsec corpus index (`machine/dupe_predict.py --bitsec`), fetched
+locally and never committed. Curated skills pass the static
+SkillSpector scan (`machine/skill_scan.py`) against the reviewed
+false-positive baseline before they are trusted. After recon,
+`machine/chain_plan.py fingerprint` routes technology facts to
+test classes, `plan` orders chain steps by dependency with
+critical-path time, and evidence packs from `machine/evidence.py`
+link every step to its request and response packets.
+
+Real toolchain labs live in `labs/circom-toolchain/`, `labs/move-toolchain/`, `labs/soroban-toolchain/`, and `labs/anchor-toolchain/`. Run the matching lab before claiming specialist depth in that lane. Toolchains install outside the repo and stay optional in `machine/install.sh` behind `INSTALL_TOOLCHAINS=1`.
+Auto work goes through `machine/mcp_server.py` (MCP stdio, gates server-side, no submit tool) or `machine/daemon.py` (persisted queue, inbox trigger, resumable stages). Both call `machine/auto_machine.py`: dispatch maps top hypothesis lanes to testers, auto validation runs dupe check, validation gate, and peer review before a report draft, and auto provision stops at CAPTCHA, phone, KYC, or payment for the owner.

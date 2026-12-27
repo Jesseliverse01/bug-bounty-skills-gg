@@ -1,0 +1,193 @@
+{
+  "source": "SunWeb3Sec/DeFiHackLabs (Apache-2.0), fetched at run time, not vendored",
+  "selection": "16 cases, 4 per primary class, picked as well-known incidents with a clear primary class before detector rules were finalized; secondary labels only where the technique is part of the known exploit",
+  "pool_size_at_fetch": 949,
+  "cases": [
+    {
+      "id": "cream-2021-08",
+      "upstream_path": "src/test/2021-08/Cream_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2021-08/Cream_exp.sol",
+      "primary": "reentrancy",
+      "expected": [
+        "reentrancy",
+        "flash-loan"
+      ],
+      "sha256": "cf6b222e9adaa83d79a071d1d8656581d516cde227a22eb70711239061b58821",
+      "note": "ERC777 hook reentrancy against Cream lending"
+    },
+    {
+      "id": "dforce-2023-02",
+      "upstream_path": "src/test/2023-02/dForce_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2023-02/dForce_exp.sol",
+      "primary": "reentrancy",
+      "expected": [
+        "reentrancy",
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "sha256": "8eeccca9c1aa73b1672ea235d001916bc0b5dae6b61a6f47314a193d532b50a1",
+      "note": "read-only reentrancy distorting gauge price, then liquidation"
+    },
+    {
+      "id": "conic-2023-07",
+      "upstream_path": "src/test/2023-07/Conic_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2023-07/Conic_exp.sol",
+      "primary": "reentrancy",
+      "expected": [
+        "reentrancy",
+        "flash-loan"
+      ],
+      "sha256": "8c6190ff8008f2fe222cc9ee6821ace439bc2fef1021f9d93dbd8b873cfca89e",
+      "note": "reentrancy in Conic Curve pool deposit/withdraw flow"
+    },
+    {
+      "id": "penpie-2024-09",
+      "upstream_path": "src/test/2024-09/Penpiexyzio_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2024-09/Penpiexyzio_exp.sol",
+      "primary": "reentrancy",
+      "expected": [
+        "reentrancy",
+        "flash-loan"
+      ],
+      "sha256": "06064918b9e1a99e423c21d76ffafcc3b1c4b7ab2df24644a7222e37cadde1f7",
+      "note": "fake market token callback reentrancy in reward claiming"
+    },
+    {
+      "id": "harvest-2020-10",
+      "upstream_path": "src/test/2020-10/HarvestFinance_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2020-10/HarvestFinance_exp.sol",
+      "primary": "oracle-manipulation",
+      "expected": [
+        "oracle-manipulation",
+        "flash-loan"
+      ],
+      "sha256": "9a090685437a2537b2da8635facaf05de391204571769370df9df6b4e18f14f5",
+      "note": "flash-funded swap moved pool price consumed by vault deposit/withdraw"
+    },
+    {
+      "id": "cream-2021-10",
+      "upstream_path": "src/test/2021-10/Cream_2_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2021-10/Cream_2_exp.sol",
+      "primary": "oracle-manipulation",
+      "expected": [
+        "oracle-manipulation",
+        "flash-loan"
+      ],
+      "sha256": "da1e7ade506666557a9ef866042925f7b147e5ff954021b38e4e5369f9f4dfe5",
+      "note": "flash-loan price manipulation against Cream markets"
+    },
+    {
+      "id": "bonq-2023-02",
+      "upstream_path": "src/test/2023-02/BonqDAO_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2023-02/BonqDAO_exp.sol",
+      "primary": "oracle-manipulation",
+      "expected": [
+        "oracle-manipulation"
+      ],
+      "sha256": "1b16549a68b78baa830af0c28dd922a1c0c2a9ff5d82556a93318ded825df30a",
+      "note": "oracle price manipulation against Bonq troves"
+    },
+    {
+      "id": "uwulend-2024-06",
+      "upstream_path": "src/test/2024-06/UwuLend_First_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2024-06/UwuLend_First_exp.sol",
+      "primary": "oracle-manipulation",
+      "expected": [
+        "oracle-manipulation",
+        "flash-loan"
+      ],
+      "sha256": "ac53d8f1b74b02b2e958287e9894ea1efcbb39a2dfa1dca9f6b3607375d2d25d",
+      "note": "flash-loan oracle manipulation against UwU Lend"
+    },
+    {
+      "id": "polynetwork-2021-08",
+      "upstream_path": "src/test/2021-08/PolyNetwork_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2021-08/PolyNetwork_exp.sol",
+      "primary": "access-control",
+      "expected": [
+        "access-control"
+      ],
+      "sha256": "c2159157b5db1bcb6ad921a42cd5997215a49c7d7fb737bc7d2e2211787cb534",
+      "note": "crafted cross-chain message replaced keeper keys"
+    },
+    {
+      "id": "nomad-2022-08",
+      "upstream_path": "src/test/2022-08/NomadBridge_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2022-08/NomadBridge_exp.sol",
+      "primary": "access-control",
+      "expected": [
+        "access-control"
+      ],
+      "sha256": "6d18e0ae0f31569b695279bd4f1cf5d1a46ee3385e9a720dec12b2f354c9121b",
+      "note": "replica initialized with zero trusted root, messages accepted"
+    },
+    {
+      "id": "templedao-2022-10",
+      "upstream_path": "src/test/2022-10/Templedao_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2022-10/Templedao_exp.sol",
+      "primary": "access-control",
+      "expected": [
+        "access-control"
+      ],
+      "sha256": "3a459dd07a7fd3562e78c67ddce4d80988c5decd472e9031ee2d6c62ffe5d069",
+      "note": "migrateStake callable by anyone with a fake staking contract"
+    },
+    {
+      "id": "olympusdao-2022-10",
+      "upstream_path": "src/test/2022-10/OlympusDao_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2022-10/OlympusDao_exp.sol",
+      "primary": "access-control",
+      "expected": [
+        "access-control"
+      ],
+      "sha256": "5bac4df343e5f0258dfec7e19768fba0ae6744f2b7b9590f6eb2bfc3a4bd6385",
+      "note": "bond redeem accepted a fake token, no validation"
+    },
+    {
+      "id": "euler-2023-03",
+      "upstream_path": "src/test/2023-03/Euler_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2023-03/Euler_exp.sol",
+      "primary": "flash-loan",
+      "expected": [
+        "flash-loan"
+      ],
+      "sha256": "7ece83371eb2b97718f6b9cc7d11594767926fe1333a3a189c10f1560e3cb2cf",
+      "note": "flash-loan funded donation/accounting exploit"
+    },
+    {
+      "id": "beanstalk-2022-04",
+      "upstream_path": "src/test/2022-04/Beanstalk_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2022-04/Beanstalk_exp.sol",
+      "primary": "flash-loan",
+      "expected": [
+        "flash-loan"
+      ],
+      "sha256": "07c9396063f71acd5e6b4e688adb7bc1ebdd1022083cb05cfc997b3312b42256",
+      "note": "flash-loan governance takeover"
+    },
+    {
+      "id": "pancakebunny-2021-05",
+      "upstream_path": "src/test/2021-05/PancakeBunny_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2021-05/PancakeBunny_exp.sol",
+      "primary": "flash-loan",
+      "expected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "sha256": "17527a36b6a4efc3128073faf89fc83d4b6bf377e23fd6be58df837559d4f51e",
+      "note": "flash-loan price manipulation, inflated mint"
+    },
+    {
+      "id": "inverse-2022-06",
+      "upstream_path": "src/test/2022-06/InverseFinance_exp.sol",
+      "raw_url": "https://raw.githubusercontent.com/SunWeb3Sec/DeFiHackLabs/main/src/test/2022-06/InverseFinance_exp.sol",
+      "primary": "flash-loan",
+      "expected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "sha256": "92de15942a86b0858c87ac358814cdf26af8d69e7cf11dc77a4100b392baeb0e",
+      "note": "flash-loan oracle manipulation against Inverse lending"
+    }
+  ]
+}

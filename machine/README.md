@@ -1,0 +1,354 @@
+# Hunt machine
+
+Skills tell the agent what to look for. This is the part that
+actually touches the target.
+
+## Install
+
+```bash
+bash machine/install.sh
+```
+
+Everything lands in `~/workspace/hunt-machine/bin/`: subfinder,
+httpx, nuclei, shuffledns, katana, ffuf, gotator, gau, anew,
+waybackurls, massdns, dalfox, interactsh-client, plus dnsgen,
+sqlmap, and arjun in a Python venv, a resolvers list, and a small
+directory wordlist. You need Go and Python 3.
+
+Two traps from my own install, both handled in the script. The
+Python tools live in a venv because a user-site install breaks when
+the system Python moves. It broke on mine. And Go builds keep their
+cache inside the workspace, because compiling httpx, nuclei, and
+katana died with "no space left on device" when the cache sat in a
+small `/tmp`.
+
+## Recon pipeline
+
+```bash
+SCOPE_FILE=scope.txt bash machine/recon.sh <domain>
+```
+
+Eleven stages: subfinder passive, dnsgen permutation, shuffledns
+resolve with wildcard filtering, httpx alive check, katana crawl
+plus gau history, JS mining for endpoints and leaked secrets, ffuf
+directory discovery, arjun parameter discovery, nuclei exposure
+templates, dalfox XSS scan, sqlmap SQLi scan.
+
+Every stage is best-effort. A stage that finds nothing, or a tool
+that fails, never kills the stages after it. Target lists and run
+times are capped, so one huge target cannot eat the whole day.
+
+Output lands in `~/workspace/hunt-machine/runs/<domain>-<timestamp>/`.
+Start with `interesting.txt`, then `js-secrets.txt`, `xss.txt`,
+`sqli.txt`, and `nuclei.txt`. Secrets in the JS output are partly
+redacted. They still count as secrets. Treat the run folder that
+way.
+
+## Scope, rate, auth
+
+`SCOPE_FILE` holds one domain or `*.domain` per line. A target
+outside it is refused before anything runs. `RATE_LIMIT` caps
+requests per second for the tools that support it, 20 by default.
+
+`SESSION_FILE` points at a Playwright storageState JSON. Cookies
+for the target domain get passed to the crawl and scan stages, so
+the pipeline can see behind a login. Cookie values are never
+printed and never written into the run folder. Session files stay
+out of git, out of chat, out of reports. The
+`skills/curated/auth-session-manager/` skill covers keeping attacker
+and victim sessions alive across a hunt. `provision_accounts.py` creates
+those two test accounts lawfully when the program allows it: signup
+form and OpenAPI detection, controlled email aliases, email verification
+through a local inbox, IMAP, or a manual link or code, Playwright
+storageState per role, session refresh, and throwaway EVM and Solana
+sign-in wallets. Secrets stay mode 600 outside the repo and are never
+printed. At a CAPTCHA barrier, when the program allows security testing,
+the tool runs the capped `cbh-hunt-captcha-bypass` implementation probes
+(omitted field, empty/null/zero, alternate endpoint, replay,
+cross-endpoint binding, threshold-after-N) and records any hit as a
+redacted finding candidate. No external solver. A sound CAPTCHA, phone,
+KYC, payment, and terms barriers stop the run for a human.
+Copy `machine/provision-accounts.example.json` to a private config path
+and fill in aliases you control. Local proof:
+`python3 machine/tests/test_provision_accounts.py`.
+
+For blind XSS and SSRF, run `interactsh-client` in its own
+terminal, then pass its domain as `INTERACTSH_DOMAIN`. Dalfox uses
+it as the blind callback. The run folder gets a `blind.txt` with
+the reminder, because the callback session is yours to watch.
+
+## Sandbox proof
+
+`machine/sandbox/lab.py` is a small local lab with planted bugs:
+reflected XSS, IDOR, SQLi, local SSRF, exposed config and log,
+plus one safe page that should not get flagged.
+`machine/sandbox/run_eval.py` runs the machine tools against it on
+127.0.0.1 and writes the score to `machine/SANDBOX-COVERAGE.md`,
+pass or fail, as it happened. It is a Python lab I built here, not
+Juice Shop or any external target.
+
+## Report draft
+
+```bash
+python3 machine/report.py <run-dir>
+```
+
+Turns a run folder into `REPORT.md`: counts per file, findings per
+source, severity left to triage. It is a draft for a human to
+check. Nothing gets submitted anywhere by this repo. Reproduce a
+finding yourself before you file it.
+
+## Dupe check
+
+`dupe-index/` indexes the old corpus repo by skill name, path, and
+description, so a candidate finding can be checked against 945
+known patterns without loading all of them. Query it before you
+write a report, not after triage closes it as a duplicate.
+
+In-scope domains only. The pipeline is loud by design. The passive
+stages are quiet, permutation resolving and scanning are not.
+
+## Active testers (after recon)
+
+Recon finds doors, these knock. In-scope targets and accounts you own only.
+
+- `apimap.py`: OpenAPI/GraphQL spec to endpoint matrix + IDOR candidates.
+- `idor.py`: attacker/victim/no-auth replay diff across GET, POST, PUT,
+  PATCH, and DELETE with a body template. Mutating methods need
+  `--i-confirm-scope`.
+- `race.py`: coupon/limit race tester with thread burst, HTTP/1.1
+  last-byte sync, and HTTP/2 single-packet modes. Needs
+  `--i-confirm-scope`, capped at 50.
+- `dupe_predict.py`: local semantic dupe scoring, offline and
+  deterministic. Word TF-IDF, a root-cause concept ontology (so
+  paraphrases converge), and character trigrams blend over the
+  945-entry dupe index plus the full text of every repo skill.
+  Neighbours carry why they matched. Not a neural embedding;
+  `dupe_predict.py eval` reports precision/recall on labeled
+  paraphrase pairs. A prompt to read, not a verdict.
+- `repro_runner.py`: re-runs a recorded PoC command in an isolated cwd
+  with a clean environment, hashes output, and requires an inert
+  negative control. Hygiene, not a security sandbox.
+- `blitzstrike_filter.py`: post-filter for BlitzStrike output. Drops
+  static `require()`/`include` false positives, adds JS SQLi string
+  concatenation detection, fails open when source is unreadable.
+- `interactsh-poll.py`: blind callback domain + interaction polling.
+- `evidence.py`: run folder to redacted per-finding evidence package (WIB).
+- `attack-graph.py`: Goal/Intent/Fact/Finding/Asset store; reports are
+  rendered from recorded data, not model memory.
+- `vault.py`: write-once evidence capture, SHA-256 manifest, tamper verify.
+- `scopeguard.py`: fail-closed scope check recon.sh runs before anything:
+  exact/wildcard/CIDR, exclusions win, URL tricks and metadata IPs refused.
+  Tests: `python3 -m pytest machine/tests/` or run the test files directly.
+- `web3/`: Slither analysis + Foundry fork/invariant templates, see `web3/README.md`.
+- `validation_gate.py`: pre-report gate: in-scope target, reproduction
+  steps, inert negative control, existing evidence, dupe-check, kill-list
+  screening. A finding that fails does not enter the report draft as
+  submittable. Self-test: `python3 machine/validation_gate.py self-test`.
+
+BlitzStrike MCP (shinthink/blitzstrike, MIT) installs alongside the
+machine from npm, pinned, outside the repo: wrapper
+`~/workspace/hunt-machine/bin/blitzstrike`, state in
+`~/workspace/hunt-machine/blitzstrike-home`. It is a second pair of
+eyes for source taint (PHP especially), kill-list and dedup checks.
+Recon, scope, race, OOB and reporting stay with the machine tools
+above; they are already wired and tested here. No FOFA/HackerOne
+keys are configured. See `skills/tools-skills/blitzstrike/`.
+
+## Hunt orchestration
+
+Four small tools keep a hunt honest about where it actually is. None
+of them touches a target. They record, rank, review, and pin.
+
+`hunt.py` is the state machine. A hunt moves through scope, recon,
+hypothesis, hunt, validate, peer-review, report, and retest, in that
+order. State sits in one JSON file, so you can stop and pick it up
+days later. Each phase has exit criteria: closing recon needs a
+surface artifact and at least one coverage ledger entry, closing the
+hunt phase needs findings or a note saying the result was zero.
+Skipping a phase, closing one without its artifact, looping back past
+the loop budget, or running past the time budget all get refused.
+The platform gate runs at init: `--platform sherlock` or
+`--platform immunefi` refuses to start without a recorded
+`--fee-decision`, because those platforms charge hunters. An unknown
+fee status blocks closing scope until the program terms are checked;
+an unstated fee is not proof of $0. Contest mode records
+`--contest-deadline`, `--prize-pool`, and `--nsloc`, and advancing
+past the deadline needs an override.
+You can still force it with `--override-reason`, and the reason lands
+in the state file where anyone can read it later. Attach an
+attack-graph store and phase completions get written into it as
+facts, in the same format `attack-graph.py` already uses.
+
+```bash
+python3 machine/hunt.py init --state hunt-state.json \
+  --target example.test --scope-file scope.txt \
+  --attack-graph graph.json
+python3 machine/hunt.py cover --state hunt-state.json \
+  --area "invoice API" --status covered --note "crawl plus js mine"
+python3 machine/hunt.py advance --state hunt-state.json \
+  --artifact surface.json
+python3 machine/hunt.py status --state hunt-state.json
+python3 machine/hunt.py report --state hunt-state.json --out HUNT.md
+```
+
+`hypothesis.py` ranks what to test first. Feed it the surface recon
+found, as JSON, and it matches each item against a fixed rule table
+for the classes that actually pay: broken access control, auth
+bypass, payment logic, races, SSRF, upload RCE, injection, and the
+Web3 set (reentrancy, oracle, contract access control, share
+accounting, signature replay, flash loans, deployment config,
+Solana Anchor, L2 rollups, Uniswap v4 hooks, Move, consensus
+crypto). Scoring is plain arithmetic over value at risk, auth
+boundary, state complexity, freshness, payable class, chain
+potential, dupe risk, and effort. Dupe risk blends surface
+signals with the semantic neighbour score from `dupe_predict.py`
+(signal score as a floor, neighbours and reasons attached), so
+known-pattern surfaces get their dupe-check before deep work
+instead of after validation.
+Same input, same order, every run. Each hypothesis comes with a test
+plan, a negative control, kill criteria, and which skills and tools
+to reach for. Sample inputs live in `machine/tests/fixtures/`, one
+Web2 and one Web3.
+
+```bash
+python3 machine/hypothesis.py rank surface.json --format md
+python3 machine/hypothesis.py rank surface.json --top 5 --out hypotheses.json
+```
+
+`peer_review.py` tries to kill a finding before triage does. It runs
+the validation gate first, then attacks the claim: was there an
+independent second reproduction, is the negative control concrete,
+is the impact demonstrated or just worded hopefully, does the
+claimed severity match what was shown, is dupe risk high, does a
+kill-list class have a real chain, and do the evidence hashes still
+match the files. It also checks the fee gate: a fee or stake program without a
+recorded owner decision fails, and an unverified fee fails.
+Severity calibration is generic independent-researcher reasoning:
+quantified impact, Impact x Likelihood, severity_basis citing
+the chosen program clause, and mitigations considered. No
+auditor-firm or platform cap table is enforced. High and
+Critical claims must carry structured records, not prose:
+quantified impact, an object-form negative control, a
+reproduction record with command, exit code, and output hash,
+and a structured `dupe_check` from `dupe_predict.py` whose
+likely-dupe neighbours need a written root-cause difference. A
+strong finding passes. A weak one gets rejected with the exact
+check that failed.
+
+```bash
+python3 machine/peer_review.py check findings.json --scope scope.txt
+python3 machine/peer_review.py self-test
+```
+
+`manifest.py` pins what was tested so a retest means something. It
+records the target commit or tag, chain, block, and contract
+addresses, a hash of the scope snapshot, SHA-256 for every artifact,
+tool versions, and each finding as open, fixed, retest, or closed.
+`--config-file` snapshots deployment and runtime config the same
+way; JSON keys are recorded with secret-looking values redacted, so
+a retest diff shows which config keys moved without leaking values.
+Status moves follow that lifecycle and keep a history. Diff two
+manifests to see what moved between the hunt and the retest.
+
+```bash
+python3 machine/manifest.py create --out manifest.json \
+  --target-name example --commit abc123 --scope-file scope.txt \
+  --artifact findings.json --tool nuclei=3.2.0 \
+  --finding F-1:"Cross-account invoice read":open
+python3 machine/manifest.py verify manifest.json
+python3 machine/manifest.py set-status manifest.json F-1 fixed
+python3 machine/manifest.py diff manifest-old.json manifest.json
+```
+
+Tests for all four, including a full dummy hunt from init to
+complete, live in `machine/tests/test_hunt_machine.py`. Run them
+with `python3 machine/tests/test_hunt_machine.py`. Dummy data only,
+no network.
+
+Sandbox proof: `SANDBOX-COVERAGE.md`, `SANDBOX-FFUF-ARJUN.md`,
+`web3/ANALYSIS-PROOF.md`. Keep any personal target shortlist in a
+private local folder outside this public repo, and recheck program
+scope and rules before every hunt.
+
+## Fenced probe, self-learning, corpora, skill scan
+
+`probe.py` is the one way out to a target: exact-endpoint scope
+intersection (`scopeguard.py check-endpoint`), DNS rebinding
+guard, pacing, GET/HEAD by default, mutating methods only with
+`--allow-mutating` plus an approval hash bound to the exact
+method, URL, and body, and a JSON receipt for every attempt.
+`probe.py self-test` proves it against a local lab server.
+
+`self_learn.py` closes the eval loop: Aha Cards from dev-split
+failures, dedupe keys, proposed/accepted/backported lifecycle,
+backport gate, regression set. `demo` shows two rounds with
+numbers. The old private repo is local training/dupe data behind
+it (`self_learn.py corpus` counts coverage, copies nothing).
+
+`fetch_bitsec_corpus.py` downloads the pinned Dickson Wu Web3
+audit corpus v1.3.0 into `machine/.cache/bitsec/` (gitignored)
+and verifies checksums against `bitsec-manifest.json`. The
+dataset is never committed. `dupe_predict.py --bitsec "<query>"`
+searches it as a separate index; `dupe_predict.py bitsec-eval`
+runs the leave-one-firm-out recall check.
+
+`skill_scan.py` runs NVIDIA SkillSpector v2.14.0 static over
+`skills/curated/`, suppressing only the reviewed false positives
+in `skillspector-baseline.yaml`. It installs into the gitignored
+cache on first use. Raw reports stay in the cache, uncommitted.
+
+`chain_plan.py` routes recon facts to tests and plans chains:
+technology fingerprint from headers, content, and ports mapped to
+the test classes and tools this machine runs, dependency-ordered
+chain steps with compound probability (planning priors by
+validation tier, labelled as such) and critical-path time, and
+offline CVSS 3.1 scoring with structured CVE enrichment. NVD
+fetch is opt-in. `evidence.py` links each finding step to its
+redacted request/response packet files with hashes, renders a
+kill-chain delivery table, and carries structured CVSS, impact,
+and fix fields.
+
+## Auto machine: MCP, daemon, dispatch, auto validation
+
+`auto_machine.py` is the one orchestration layer. `mcp_server.py`
+exposes it over MCP stdio (scope check, hunt init/status/advance,
+hypothesis rank, dupe predict, validation gate, peer review, probe,
+dispatch, auto validate, auto provision, report draft, self-learn
+review) with gates enforced server-side and no submit tool.
+`daemon.py` runs a persisted queue with an inbox trigger and
+resumable stages: scope, recon surface intake, hypothesis,
+dispatch, validate. Finished stages are never repeated after a
+restart, and a resource guard blocks work on a full disk.
+
+Dispatch maps top hypothesis lanes to the IDOR, race, GraphQL,
+JS AST, deep-crawl, and formal testers and records coverage.
+Auto validation runs dupe check, the validation gate, and peer
+review, then writes a report draft and a notification record
+(file hook always, webhook only from `VULNEXGG_NOTIFY_WEBHOOK`).
+Auto provision invokes the provisioner only when the owner config
+exists and the program allows test accounts; CAPTCHA, phone, KYC,
+and payment stop for the owner. Submit stays the owner's decision.
+
+## Platform: dashboard, packets, reports, RAG, one command
+
+Install the CLI from a clone with `pipx install .` or
+`pip install .`, then `vulnexgg` is the one entry point:
+`update` (git pull --ff-only plus the report-only upstream drift
+check), `dashboard`, `rag`, `report`, `lint`, `record`, `mcp`,
+`daemon`.
+
+`dashboard.py` renders hunt state, daemon queue, coverage,
+findings, and evidence as one static page, or serves it on
+localhost with `--serve`. `packet_recorder.py` is a local proxy
+that records your own test traffic per finding and step, redacts
+credentials, and hash-chains every record; it refuses to run
+without `--i-confirm-own-traffic` and an allowlisted host.
+`human_report.py` writes the finding report in English,
+Indonesian, or Chinese, plain engineer prose, and the output must
+pass `ai_slop_lint.py` (not-X-but-Y, em dashes, bold labels,
+staged openers, stock words, chatbot residue). The lint follows
+the humanizer skill in `skills/curated/humanizer/` (v5.0.2, MIT);
+neither promises a detector result. `knowledge_rag.py` builds an
+offline TF-IDF index over all skills plus the dupe corpus and
+answers queries without loading the whole library.
