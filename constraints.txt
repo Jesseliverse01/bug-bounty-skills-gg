@@ -5,4 +5,4 @@ coverage==7.18.1
 packaging==26.4
 pip-audit==2.10.1
 ruff==0.17.8
-setuptools==68.1.2
+setuptools==84.2.1
