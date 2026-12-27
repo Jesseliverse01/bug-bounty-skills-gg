@@ -1,0 +1,6 @@
+[package]
+name = "VaultVulnerable"
+version = "1.0.0"
+
+[addresses]
+vault_lab = "0xCAFE"

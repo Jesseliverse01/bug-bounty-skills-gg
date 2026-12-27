@@ -1,0 +1,6 @@
+# Pinned dev toolchain. Runtime has zero dependencies.
+build==1.6.1
+coverage==7.18.1
+packaging==26.4
+pip-audit==2.10.1
+ruff==0.17.8

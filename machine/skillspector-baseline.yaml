@@ -1,0 +1,62 @@
+# SkillSpector baseline for skills/curated, static scan (--no-llm),
+# scanner v2.14.0, reviewed 2026-12-28.
+#
+# First scan of the 55 curated skills: 19 findings (2 HIGH,
+# 15 MEDIUM, 2 LOW). Every one was read at the flagged line. All 19
+# are false positives of the same kind: these are audit skills, and
+# the flagged text describes a vulnerability class to hunt, not an
+# instruction to the agent running the skill. Session persistence
+# flags land on mobile storage checks, memory manipulation on
+# Anchor reinit attacks, anti-refusal on a Circom constraint note,
+# skill enumeration on orchestrators routing to sibling skills.
+# No finding pointed at executable code, a credential, or an
+# instruction to exfiltrate, persist, or bypass anything.
+#
+# Rules are scoped by rule id and skill path so a new finding of
+# the same rule in a different skill still surfaces. Regenerate
+# only after reading the new findings; never blanket-accept.
+version: 2
+scanner_version: "2.14.0"
+rules:
+  - id: "EA3"
+    path: "*account-abstraction-intents*"
+    reason: "FP: describes session-key scope abuse as a bug class to audit, not an instruction"
+  - id: "EA3"
+    path: "*offchain-keeper-relayer*"
+    reason: "FP: describes keeper scope abuse as a bug class to audit, not an instruction"
+  - id: "EA2"
+    path: "*bytecode-reverse*"
+    reason: "FP: triage heuristic about unverified deployments, not autonomous decision making"
+  - id: "EA2"
+    path: "*mobile-deep-audit*"
+    reason: "FP: describes actions an app must not trigger without confirmation, an audit check"
+  - id: "EA2"
+    path: "*restaking-avs*"
+    reason: "FP: describes operator consent abuse as a bug class to audit"
+  - id: "EA2"
+    path: "*zk-circuit-audit*"
+    reason: "FP: describes unconstrained witness assignment as a bug class to audit"
+  - id: "RA2"
+    path: "*mobile-deep-audit*"
+    reason: "FP: mobile session and storage audit checks, not agent session persistence"
+  - id: "RA2"
+    path: "*mobile-mastg-checklist*"
+    reason: "FP: MASTG session storage checklist item, not agent session persistence"
+  - id: "TM3"
+    path: "*mobile-deep-audit*"
+    reason: "FP: lists unsafe mobile storage defaults to hunt for, not defaults this skill sets"
+  - id: "AS3"
+    path: "*sc-audit-orchestrator*"
+    reason: "FP: orchestrator routing to sibling audit skills is the skill's stated job"
+  - id: "AS3"
+    path: "*web3-audit-kill-signals*"
+    reason: "FP: references sibling audit skills for routing, intended behaviour"
+  - id: "AS3"
+    path: "*wooyun-business-logic*"
+    reason: "FP: references sibling hunt skills for routing, intended behaviour"
+  - id: "MP3"
+    path: "*solana-anchor-deep*"
+    reason: "FP: init_if_needed reinit attack is the bug class under audit, not memory manipulation"
+  - id: "AR3"
+    path: "*zk-circuit-audit*"
+    reason: "FP: Circom hint assignment without constraint, a circuit bug class, not anti-refusal"

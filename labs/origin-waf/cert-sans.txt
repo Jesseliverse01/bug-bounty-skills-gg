@@ -1,0 +1,3 @@
+app.lab.example
+origin.lab.internal
+*.lab.example

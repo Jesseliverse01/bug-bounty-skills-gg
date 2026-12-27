@@ -1,0 +1,9 @@
+# Echidna property mode against the multi-contract harness.
+# Runner overrides testLimit/seqLen/corpus for a fast lab pass.
+testMode: property
+testLimit: 20000
+seqLen: 32
+shrinkLimit: 5000
+coverage: false
+sender: ["0x10000", "0x20000", "0x30000"]
+deployer: "0x30000"

@@ -1,0 +1,7 @@
+# Build output and compiled contracts. Cargo.lock stays tracked so
+# the pinned dependency set is part of the proof.
+target/
+**/target/
+*.wasm
+test_snapshots/
+**/test_snapshots/

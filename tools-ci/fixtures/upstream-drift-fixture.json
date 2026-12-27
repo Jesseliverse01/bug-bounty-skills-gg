@@ -1,0 +1,6 @@
+{
+  "Cyfrin/solskill": {"branch": "main", "sha": "fixture00000000000000000000000000000003", "skill_count": 3, "truncated": false},
+  "elementalsouls/Claude-BugHunter": {"branch": "main", "sha": "fixture00000000000000000000000000000004", "skill_count": 89, "truncated": false},
+  "pashov/skills": {"branch": "main", "sha": "fixture00000000000000000000000000000002", "skill_count": 5, "truncated": false},
+  "trailofbits/skills": {"branch": "main", "sha": "fixture00000000000000000000000000000001", "skill_count": 99, "truncated": false}
+}

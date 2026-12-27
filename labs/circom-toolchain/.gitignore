@@ -1,0 +1,11 @@
+build/
+node_modules/
+*.ptau
+*.zkey
+*.r1cs
+*.wasm
+*.wtns
+*.sym
+proof*.json
+public*.json
+verification_key*.json

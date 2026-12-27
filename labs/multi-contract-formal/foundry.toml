@@ -1,0 +1,17 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+cache_path = "cache"
+solc = "0.8.26"
+optimizer = false
+ast = true
+# ds-test lives outside the repo; run.sh clones it pinned into a cache
+# directory and symlinks .deps to it. Nothing under .deps is vendored
+# or committed.
+remappings = ["ds-test/=.deps/ds-test/src/"]
+
+[invariant]
+runs = 64
+depth = 32
+fail_on_revert = false

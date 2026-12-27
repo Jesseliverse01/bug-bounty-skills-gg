@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^(machine|tools-ci|release-qa)/.*\.py$
+      - id: ruff-format
+        files: ^(machine|tools-ci|release-qa)/.*\.py$
+  - repo: local
+    hooks:
+      - id: validate-skills
+        name: validate skills
+        entry: python tools-ci/validate.py
+        language: system
+        pass_filenames: false
+      - id: compat-check
+        name: python 3.10 compatibility check
+        entry: python tools-ci/compat_check.py
+        language: system
+        pass_filenames: false
