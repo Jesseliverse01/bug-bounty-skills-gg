@@ -58,6 +58,10 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import checkpoint as checkpoint_mod  # noqa: E402
+import program_trust  # noqa: E402
+
 try:
     from zoneinfo import ZoneInfo
     WIB = ZoneInfo("Asia/Jakarta")
@@ -260,6 +264,32 @@ def fee_gate_problem(state, now=None):
     return None
 
 
+def trust_gate_problem(state):
+    """Blocker when program trust is too low to hunt blind.
+
+    No signals recorded means the gate was never run; that only
+    blocks self-hosted programs, where nobody referees triage.
+    A scored program under 35, or in a skip band, needs the
+    owner's recorded trust decision before scope closes.
+    """
+    trust = (state.get("platform") or {}).get("trust") or {}
+    if not trust:
+        if (state.get("platform") or {}).get("name") == "self-hosted":
+            return ("self-hosted program has no trust score; run "
+                    "program_trust.py and record --trust-signals "
+                    "at init before closing scope")
+        return None
+    if trust.get("decision"):
+        return None
+    band = trust.get("band", "")
+    score = trust.get("score")
+    if band.startswith("skip") or (score is not None and score < 35):
+        return (f"program trust {score} ({band}) is too low to "
+                "hunt without the owner's recorded trust decision; "
+                "pick a program that pays or record --trust-decision")
+    return None
+
+
 def contest_days_left(state, now=None):
     deadline = (state.get("platform") or {}).get("contest_deadline")
     if not deadline:
@@ -278,7 +308,8 @@ def new_state(target, scope_file="", attack_graph="", max_loops=3,
               time_budget_minutes=480, hunt_id="", platform="",
               fee_status="", fee_decision="", contest_deadline="",
               prize_pool="", nsloc=None, fee_checked_at="",
-              kyc_status="", kyc_decision=""):
+              kyc_status="", kyc_decision="",
+              trust_signals=None, trust_decision=""):
     platform_name = (platform or "").strip().lower()
     gate_data = PLATFORM_GATE_DATA.get(platform_name, {})
     kyc = (kyc_status or "").strip().lower() \
@@ -286,6 +317,13 @@ def new_state(target, scope_file="", attack_graph="", max_loops=3,
     if kyc not in KYC_STATUSES:
         raise ValueError(f"kyc status must be one of "
                          f"{', '.join(KYC_STATUSES)}")
+    trust = {}
+    if trust_signals:
+        scored = program_trust.score_program(trust_signals)
+        trust = {"score": scored["score"], "band": scored["band"],
+                 "flags": scored["flags"],
+                 "missing": scored["missing_evidence"],
+                 "decision": (trust_decision or "").strip()}
     stamp = now_wib_iso()
     phases = {}
     for name in PHASES:
@@ -310,6 +348,7 @@ def new_state(target, scope_file="", attack_graph="", max_loops=3,
             "contest_deadline": (contest_deadline or "").strip(),
             "prize_pool": str(prize_pool or "").strip(),
             "nsloc": int(nsloc) if nsloc not in (None, "") else None,
+            "trust": trust,
         },
         "scope_file": scope_file,
         "attack_graph": attack_graph,
@@ -350,6 +389,16 @@ def save_state(path, data):
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n",
                    encoding="utf-8")
     tmp.replace(p)
+
+
+def write_phase_checkpoint(state_path, state):
+    """Hash-locked snapshot beside the state, one per hunt."""
+    out = Path(state_path).with_name(
+        Path(state_path).stem + ".checkpoint.json")
+    out.write_text(json.dumps(
+        checkpoint_mod.make_checkpoint(state), indent=2,
+        ensure_ascii=False) + "\n", encoding="utf-8")
+    return out
 
 
 def _log(state, event, detail):
@@ -439,6 +488,9 @@ def advance(state, to=None, artifacts=(), note="", override_reason="",
                                        base_dir))
         if current == "scope":
             problem = fee_gate_problem(state)
+            if problem:
+                waived.append(problem)
+            problem = trust_gate_problem(state)
             if problem:
                 waived.append(problem)
         days_left = contest_days_left(state)
@@ -656,6 +708,7 @@ def status_dict(state, base_dir="."):
     platform = dict(state.get("platform") or {})
     platform["contest_days_left"] = contest_days_left(state)
     platform["fee_gate_problem"] = fee_gate_problem(state)
+    platform["trust_gate_problem"] = trust_gate_problem(state)
     age = platform_data_age_days(platform.get("fee_data_checked_at"))
     platform["fee_data_age_days"] = round(age, 1) \
         if age is not None else None
@@ -796,6 +849,15 @@ def cmd_init(args):
         print(f"error: state already exists: {path} "
               "(use --force to overwrite)", file=sys.stderr)
         return 2
+    trust_signals = None
+    if getattr(args, "trust_signals", ""):
+        try:
+            trust_signals = json.loads(
+                Path(args.trust_signals).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"error: trust signals unreadable: {exc}",
+                  file=sys.stderr)
+            return 2
     try:
         state = new_state(args.target, scope_file=args.scope_file or "",
                           attack_graph=args.attack_graph or "",
@@ -810,10 +872,17 @@ def cmd_init(args):
                           nsloc=args.nsloc,
                           fee_checked_at=args.fee_checked_at or "",
                           kyc_status=args.kyc_status or "",
-                          kyc_decision=args.kyc_decision or "")
+                          kyc_decision=args.kyc_decision or "",
+                          trust_signals=trust_signals,
+                          trust_decision=getattr(
+                              args, "trust_decision", "") or "")
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    trust_problem = trust_gate_problem(state)
+    if trust_problem and trust_signals:
+        print(f"refused: {trust_problem}", file=sys.stderr)
+        return 1
     problem = fee_gate_problem(state)
     if problem and state["platform"]["fee_status"] in ("fee", "stake"):
         print(f"refused: {problem}. Pass --fee-decision with the "
@@ -824,6 +893,7 @@ def cmd_init(args):
         state["phases"]["scope"]["artifacts"].append(args.scope_file)
     try:
         save_state(path, state)
+        write_phase_checkpoint(path, state)
         sync_attack_graph(state, path.resolve().parent)
     except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -854,6 +924,7 @@ def cmd_advance(args):
                 note=args.note, override_reason=args.override_reason,
                 unblock=args.unblock, base_dir=base)
         save_state(args.state, state)
+        write_phase_checkpoint(args.state, state)
     except GateRefusal as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return 1
@@ -887,6 +958,7 @@ def cmd_complete(args):
         complete(state, artifacts=args.artifact or (), note=args.note,
                  override_reason=args.override_reason, base_dir=base)
         save_state(args.state, state)
+        write_phase_checkpoint(args.state, state)
     except GateRefusal as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return 1
@@ -1020,6 +1092,12 @@ def main(argv=None):
                       help="ISO date or datetime, contest mode")
     init.add_argument("--prize-pool", default="")
     init.add_argument("--nsloc", type=int, default=None)
+    init.add_argument("--trust-signals", default="",
+                      help="JSON file of program trust signals; "
+                           "a skip-band score refuses init")
+    init.add_argument("--trust-decision", default="",
+                      help="owner's recorded decision to hunt a "
+                           "low-trust program anyway")
     init.add_argument("--max-loops", type=int, default=3)
     init.add_argument("--time-budget-minutes", type=int, default=480)
     init.add_argument("--force", action="store_true")

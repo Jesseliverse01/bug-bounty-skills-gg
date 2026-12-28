@@ -21,6 +21,13 @@ import proof_capsule as capsule  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
+import budget_governor  # noqa: E402
+import checkpoint as checkpoint_mod  # noqa: E402
+import fp_taxonomy  # noqa: E402
+import multi_model_review  # noqa: E402
+import outcome_ledger  # noqa: E402
+import program_trust  # noqa: E402
+import submission_tracker  # noqa: E402
 
 TOOLS = {
     "scope_check": (lambda a: am.scope_check(a["target"], a["scope_file"]),
@@ -105,6 +112,29 @@ TOOLS = {
     "roe_verify": (lambda a: opplan.verify_roe(a["plan"]), ["plan"]),
     "sandbox_scan": (lambda a: sandbox_lane.scan_tree(a["root"]),
                      ["root"]),
+    "outcome_record": (lambda a: outcome_ledger.record(
+        a["ledger"], a["outcome"]), ["ledger", "outcome"]),
+    "outcome_weights": (lambda a: outcome_ledger.summary(
+        outcome_ledger.load(a["ledger"])), ["ledger"]),
+    "program_trust_score": (lambda a: program_trust.score_program(
+        a["signals"]), ["signals"]),
+    "budget_check": (lambda a: budget_governor.check(
+        a.get("budget"), a.get("usage")), []),
+    "checkpoint_verify": (lambda a: checkpoint_mod.verify(
+        a["checkpoint"]), ["checkpoint"]),
+    "checkpoint_resume_plan": (lambda a: {
+        k: v for k, v in checkpoint_mod.resume_plan(
+            a["checkpoint"], a.get("base_dir", ".")).items()
+        if k != "state"}, ["checkpoint"]),
+    "multi_model_review": (lambda a: multi_model_review.compare(
+        a["verdicts"]), ["verdicts"]),
+    "fp_classify": (lambda a: fp_taxonomy.classify(a["finding"]),
+                    ["finding"]),
+    "fp_rules": (lambda a: fp_taxonomy.propose_rules(
+        a["entries"], a.get("threshold", 3)), ["entries"]),
+    "submission_due": (lambda a: submission_tracker.due(
+        submission_tracker.load(a["tracker"]), a.get("today")),
+        ["tracker"]),
 }
 
 

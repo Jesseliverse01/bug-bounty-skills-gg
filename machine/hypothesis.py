@@ -52,6 +52,10 @@ try:
     import dupe_predict
 except Exception:  # semantic dupe is an enhancement, not a hard dep
     dupe_predict = None
+try:
+    import outcome_ledger
+except Exception:  # feedback loop is an enhancement, not a hard dep
+    outcome_ledger = None
 import sys
 from pathlib import Path
 
@@ -924,6 +928,13 @@ def cmd_rank(args):
         print(f"error: {exc}", file=sys.stderr)
         return 2
     hypotheses = build_hypotheses(surface)
+    if getattr(args, "outcome_ledger", ""):
+        if outcome_ledger is None:
+            print("error: outcome_ledger module unavailable",
+                  file=sys.stderr)
+            return 2
+        hypotheses = outcome_ledger.apply_to_hypotheses(
+            hypotheses, outcome_ledger.load(args.outcome_ledger))
     if args.min_score is not None:
         hypotheses = [h for h in hypotheses if h["score"] >= args.min_score]
     if args.top:
@@ -1010,6 +1021,9 @@ def main(argv=None):
     rank.add_argument("--top", type=int, default=0)
     rank.add_argument("--min-score", type=float, default=None)
     rank.add_argument("--out")
+    rank.add_argument("--outcome-ledger", default="",
+                      help="JSONL triage outcomes; per-class "
+                           "weights adjust the ranking")
     rank.set_defaults(func=cmd_rank)
     self_test = sub.add_parser(
         "self-test", help="structural signals move scores, with reasons")

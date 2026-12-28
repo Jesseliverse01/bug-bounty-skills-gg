@@ -443,3 +443,54 @@ shell, keylogger, or exfiltration tooling ships in this repo.
 MCP clients get `whitebox_coverage`, `whitebox_status`,
 `privacy_tokenize`, `attack_path_label`, `roe_verify`, and
 `sandbox_scan` tools.
+
+## Workflow loop: outcomes, budgets, checkpoints, tracking
+
+The machine learns from closed reports now. `outcome_ledger.py`
+records what triage said about each finding, and
+`hypothesis.py rank --outcome-ledger ledger.jsonl` turns that
+history into a per-class weight. Classes that keep dying as
+duplicates sink a little, classes that keep getting paid rise a
+little, and the multiplier is clamped so history nudges the
+ranking instead of vetoing it.
+
+Program trust is a gate, not just a score. `hunt.py init
+--trust-signals signals.json` refuses to start a skip-band
+program, and a self-hosted program with no trust score cannot
+close the scope phase. The owner's `--trust-decision` overrides,
+recorded in the state like every other gate decision.
+
+`budget_governor.py` caps tokens, minutes, requests, parallel
+lanes, and memory in one check. At 80 percent it says how to
+degrade gracefully. At the cap it says stop opening new work,
+finish what is in flight, and write the checkpoint.
+
+Checkpoints are automatic. Every phase advance writes a
+hash-locked snapshot beside the hunt state, and
+`checkpoint.py resume` verifies the hash before trusting it,
+then names the phases whose artifacts vanished from disk. Those
+are the only phases a resumed hunt redoes.
+
+`multi_model_review.py` compares structured verdicts from two or
+more models. It calls no model itself; spend stays the owner's
+call. A split on validity, or a severity gap of two bands or
+more, routes the finding to manual review.
+
+False positives get classified instead of deleted.
+`fp_taxonomy.py` names the cause, and a cause that repeats past
+the threshold becomes a proposed validation-gate rule. The
+proposal waits for the owner; nothing edits the gate on its own.
+
+`submission_tracker.py` tracks reports already sent by hand:
+status, silence, follow-up dates, appeal deadlines. It only
+reminds. There is no send path in the module, on purpose.
+
+The blind benchmark is a CI gate now. `eval/blind_regression.py`
+runs inside `tools-ci/run_tests.py`, so every push checks pack
+integrity and fails when the shipped baseline drops under its
+recorded detection or false-positive numbers.
+
+MCP clients get `outcome_record`, `outcome_weights`,
+`program_trust_score`, `budget_check`, `checkpoint_verify`,
+`checkpoint_resume_plan`, `multi_model_review`, `fp_classify`,
+`fp_rules`, and `submission_due` tools. Still no submit tool.

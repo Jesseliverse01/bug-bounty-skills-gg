@@ -10,7 +10,7 @@ only says where to start and which gates never get skipped.
   `skills/curated/bug-bounty-preset-gacor/SKILL.md` and let it route
   by phase, ten to fifteen skills at a time.
 - Hunts run through `machine/hunt.py`. The MCP server is
-  `machine/mcp_server.py` (32 tools, no submit tool, on purpose).
+  `machine/mcp_server.py` (42 tools, no submit tool, on purpose).
 - Repo map: `INDEX.md`. Machine map: `machine/README.md`.
   Eval map: `eval/README.md`.
 

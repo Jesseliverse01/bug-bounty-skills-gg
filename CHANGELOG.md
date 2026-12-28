@@ -7,6 +7,17 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Workflow loop upgrades, eight of them. Outcome ledger feeding
+  triage results back into hypothesis weights. Program trust as
+  a hunt-init gate, not just a score. Budget governor for
+  tokens, time, requests, lanes, and memory. Hash-locked
+  per-phase checkpoints with resume plans. Multi-model peer
+  review where disagreement routes to manual review. Blind
+  benchmark regression gate inside the test runner, so CI
+  enforces it on every push. False-positive taxonomy that turns
+  repeated causes into proposed validation rules. Submission
+  tracker for follow-up and appeal deadlines, with no send
+  path on purpose. MCP tools now 42, still no submit tool.
 - Program trust scoring: curated skill plus `machine/program_trust.py`
   scorer. Platform mediation versus self-hosted triage with no
   referee, payout history, escrow, dup-close scam patterns,

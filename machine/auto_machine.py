@@ -72,7 +72,8 @@ def hunt_init(state, target, scope_file, **kw):
         return {"ok": False, "gate": gate}
     args = [HERE / "hunt.py", "init", "--state", state, "--target", target,
             "--scope-file", scope_file]
-    for key in ("platform", "fee_status", "fee_decision"):
+    for key in ("platform", "fee_status", "fee_decision",
+                "trust_signals", "trust_decision"):
         if kw.get(key):
             args += ["--" + key.replace("_", "-"), str(kw[key])]
     result = run_tool(args)

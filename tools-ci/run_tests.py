@@ -17,6 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SUITES = [
     ["-m", "unittest", "discover", "-s", "machine/tests"],
     ["-m", "unittest", "discover", "-s", "release-qa"],
+    # Blind benchmark regression gate: pack integrity plus the
+    # shipped baseline must not drop under its recorded numbers.
+    ["eval/blind_regression.py", "check"],
 ]
 
 
