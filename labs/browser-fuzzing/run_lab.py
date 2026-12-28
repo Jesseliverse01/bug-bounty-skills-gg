@@ -59,30 +59,47 @@ def main():
             "clean_exit": clean.returncode,
             "triage": triaged,
         }
-        # Short libFuzzer campaign when clang supports it.
-        clang = shutil.which("clang")
-        if clang:
+        # Short libFuzzer campaign. Probe clang candidates in order:
+        # a bare `clang` may be a newer install whose compiler-rt
+        # (libclang_rt.fuzzer / asan) is missing, while a versioned
+        # clang-18 with matching runtime works. ASAN only, same
+        # masking reason as above. Skip cleanly when none builds.
+        result["libfuzzer"] = {"built": False, "skipped": True,
+                               "reason": "no clang with fuzzer runtime"}
+        for name in ("clang-18", "clang-19", "clang-17", "clang"):
+            clang = shutil.which(name)
+            if not clang:
+                continue
             fuzzer = tmp / "fuzzer"
-            fb = run([clang, "-fsanitize=fuzzer,address,undefined",
+            fb = run([clang, "-fsanitize=fuzzer,address",
                       "-fno-sanitize-recover=all", "-g", "-O1",
                       str(HERE / "parser.c"), str(HERE / "harness.c"),
                       "-o", str(fuzzer)])
-            if fb.returncode == 0:
-                corpus = tmp / "corpus"
-                corpus.mkdir()
-                (corpus / "seed").write_bytes(b"LAB1\x04ABCD")
-                camp = run([str(fuzzer), str(corpus),
-                            "-max_total_time=20", "-rss_limit_mb=512"],
-                           cwd=tmp)
-                found = "heap-buffer-overflow" in (
-                    camp.stderr + camp.stdout)
+            if fb.returncode != 0:
                 result["libfuzzer"] = {
-                    "built": True, "found_crash": found,
-                    "exit": camp.returncode}
-                result["ok"] = result["ok"] and found
-            else:
-                result["libfuzzer"] = {"built": False,
-                                       "stderr": fb.stderr[-300:]}
+                    "built": False, "skipped": True, "clang": clang,
+                    "reason": "fuzzer runtime missing",
+                    "stderr": fb.stderr[-300:]}
+                continue
+            corpus = tmp / "corpus"
+            corpus.mkdir(exist_ok=True)
+            (corpus / "seed").write_bytes(b"LAB1\x04ABCD")
+            camp = run([str(fuzzer), str(corpus),
+                        "-max_total_time=30", "-rss_limit_mb=512"],
+                       cwd=tmp)
+            log = camp.stderr + camp.stdout
+            artifacts = sorted(tmp.glob("crash-*"))
+            camp_triage = fuzz_pipeline.triage(log, reachable="file")
+            found = ("heap-buffer-overflow" in log and bool(artifacts)
+                     and camp_triage["bug_class"]
+                     == "heap-buffer-overflow")
+            result["libfuzzer"] = {
+                "built": True, "clang": clang, "found_crash": found,
+                "exit": camp.returncode,
+                "artifact": artifacts[0].name if artifacts else None,
+                "triage": camp_triage}
+            result["ok"] = result["ok"] and found
+            break
         print(json.dumps(result, indent=2))
         return 0 if result["ok"] else 1
 

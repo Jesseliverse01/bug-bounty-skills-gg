@@ -6,6 +6,15 @@ checked by release-qa/check.py.
 
 ## [Unreleased]
 
+### Fixed
+- Browser fuzzing lab libFuzzer campaign now builds and runs.
+  The lab probes versioned clang candidates (`clang-18` first)
+  instead of bare `clang`, whose compiler-rt fuzzer/ASAN
+  runtime can be missing at link time, drops UBSan from the
+  campaign build so it stops masking the heap overflow, and
+  triages the campaign crash artifact through the pipeline
+  classifier. No working clang reports `skipped` cleanly.
+
 ### Added
 - Sky critique fixes, six of them. Platform dedup adapters for
   HackerOne and Bugcrowd public known-issues plus manual import
