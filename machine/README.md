@@ -158,6 +158,13 @@ Recon finds doors, these knock. In-scope targets and accounts you own only.
   `skills/curated/quantum-security-hunting/`,
   `skills/curated/solana-signature-vault-audit/`. Lab:
   `labs/quantum-audit/`.
+- `evm_quantum.py`: EVM extension of the quantum machine.
+  Draft precompile assumption checks (EIP-8051/8052/8355,
+  RIP-7212 is P-256 classical), ERC-4337 UserOp binding,
+  EIP-7702 classical control, hybrid legs, proxy admin,
+  CREATE2 pubkey binding, verify-gas griefing. Skill:
+  `skills/curated/evm-quantum-vault-audit/`. Lab:
+  `labs/evm-quantum-vault/`.
 - `dupe_predict.py`: local semantic dupe scoring, offline and
   deterministic. Word TF-IDF, a root-cause concept ontology (so
   paraphrases converge), and character trigrams blend over the

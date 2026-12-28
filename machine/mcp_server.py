@@ -34,6 +34,7 @@ import platform_dedup  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
+import evm_quantum  # noqa: E402
 import quantum_audit  # noqa: E402
 import race as race_mod  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
@@ -214,6 +215,8 @@ TOOLS = {
         a["a"], a["b"], a.get("threshold", 4.5)), ["a", "b"]),
     "quantum_cbom": (lambda a: quantum_audit.cbom_readiness(
         a["inventory"]), ["inventory"]),
+    "evm_quantum_check": (lambda a: evm_quantum.audit(
+        a["spec"]), ["spec"]),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

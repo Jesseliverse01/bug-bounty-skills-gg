@@ -6,11 +6,11 @@ only says where to start and which gates never get skipped.
 
 ## Start here
 
-- Skills: 608. Never load them all. Start at
+- Skills: 609. Never load them all. Start at
   `skills/curated/bug-bounty-preset-gacor/SKILL.md` and let it route
   by phase, ten to fifteen skills at a time.
 - Hunts run through `machine/hunt.py`. The MCP server is
-  `machine/mcp_server.py` (72 tools, no submit tool, on purpose).
+  `machine/mcp_server.py` (73 tools, no submit tool, on purpose).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
   `machine/quantum_audit.py` before deep reading. It detects the
   surface, checks parameter sets, binding, downgrade, and hybrid

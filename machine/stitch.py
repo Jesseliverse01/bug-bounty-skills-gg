@@ -328,7 +328,11 @@ def route_skills(phase, surface="", limit=15, root=None):
                 name in QUANTUM_SKILLS
                 or (name == "solana-signature-vault-audit"
                     and any(w in surface.lower() for w in
-                            ("solana", "pinocchio", "vault")))):
+                            ("solana", "pinocchio")))
+                or (name == "evm-quantum-vault-audit"
+                    and any(w in surface.lower() for w in
+                            ("evm", "ethereum", "vault",
+                             "4337", "7702")))):
             score += 60
             reasons.append("quantum-lane")
         score += {"deep": 6, "standard": 3, "thin": 0}[meta["depth"]]

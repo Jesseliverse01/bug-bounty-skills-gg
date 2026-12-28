@@ -7,6 +7,14 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- EVM quantum vault lane: `machine/evm_quantum.py` plus
+  curated own-written `evm-quantum-vault-audit` skill and
+  `labs/evm-quantum-vault/`. Draft precompile assumptions
+  (EIP-8051/8052/8355, EIP-8141 roadmap, RIP-7212 is P-256
+  classical), ERC-4337 UserOp binding, EIP-7702 classical
+  control, hybrid leg removal, proxy admin, CREATE2 pubkey
+  binding, verify-gas griefing, with NOT RUN denominator.
+  MCP grows to 73 tools (`evm_quantum_check`).
 - Quantum security machine (`machine/quantum_audit.py`): the
   post-quantum lane is callable, not just readable. Surface
   detection for ML-DSA, ML-KEM, SLH-DSA, hybrid schemes,

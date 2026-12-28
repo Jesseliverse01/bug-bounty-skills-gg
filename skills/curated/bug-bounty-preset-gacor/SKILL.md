@@ -208,6 +208,10 @@ Route by signal:
   `move-aptos-sui-deep`, `solana-anchor-deep`,
   `solana-signature-vault-audit` for signature-gated Solana vaults
   (dual Ed25519 plus ML-DSA, pinocchio, sysvar introspection),
+  `evm-quantum-vault-audit` for EVM quantum vaults and
+  quantum-resistant smart accounts (draft precompiles,
+  ERC-4337 binding, EIP-7702 classical control), run
+  `machine/evm_quantum.py` on the design spec first,
   `quantum-security-hunting` for any post-quantum surface
   (ML-DSA, ML-KEM, SLH-DSA, hybrid schemes); run
   `machine/quantum_audit.py` first, it detects the surface,
