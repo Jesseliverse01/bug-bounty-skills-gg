@@ -16,6 +16,14 @@ checked by release-qa/check.py.
   classifier. No working clang reports `skipped` cleanly.
 
 ### Added
+- Coverage push and slim install proof. 399 new machine tests
+  across four lanes (hypothesis, peer review, dupe prediction,
+  JS AST and mining, skill scan, hunt, scopeguard, evidence,
+  chain planning, and every module added this week) take total
+  machine coverage from 74% to 95%; the CI floor rises from 74
+  to 90. Slim profile fresh-install proof measured: empty HOME,
+  default profile, 15m41s, 419 MB installed, smoke 16/16, and
+  a loud named failure when Go is missing.
 - Sky critique fixes, six of them. Platform dedup adapters for
   HackerOne and Bugcrowd public known-issues plus manual import
   for Intigriti, wired into dupe prediction, fail-loud when a

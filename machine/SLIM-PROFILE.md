@@ -79,6 +79,18 @@ printed line already carries the right path.)
 
 ## Proof
 
+Fresh-install proof, measured 2026-12-28 on this box with an
+empty `HOME` and a new `HUNT_MACHINE_HOME`, default profile
+(no flags): exit 0 in 15m41s, 419 MB installed after cleanup
+(bin 367 MB, venv 51 MB), smoke 16/16 tools present. That
+beats the 0.45-0.7 GB estimate above; the estimate stays as
+the budget for slower or fatter toolchains. Go is a hard
+prerequisite: with no Go on PATH the same run fails loud in
+under a minute (`FAIL go not found on PATH`), installs the
+Python and release tools, and reports the 11 missing Go tools
+by name instead of pretending success. Install Go first on a
+small box, then run the script.
+
 ```bash
 python3 machine/slim_profile_check.py
 python3 machine/tests/test_slim_profile.py
