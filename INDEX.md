@@ -1,6 +1,6 @@
 # Skill index
 
-607 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
+608 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
 
 ## agentic-bug-hunter (26)
 - `agentic-bug-hunter/agentic-app-audit`
@@ -306,7 +306,7 @@
 - `claude-bughunter/cbh-web3-audit`
 - `claude-bughunter/overview`
 
-## curated (76)
+## curated (77)
 - `curated/account-abstraction-intents`
 - `curated/ai-agent-security-testing`
 - `curated/autocve-source-audit`
@@ -367,6 +367,7 @@
 - `curated/shuffledns`
 - `curated/skill-tool-retrieval`
 - `curated/solana-anchor-deep`
+- `curated/solana-signature-vault-audit`
 - `curated/soroban-stylus-fhe`
 - `curated/subdomain-permutation-recon`
 - `curated/sui-move-security`

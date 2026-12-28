@@ -205,7 +205,10 @@ Route by signal:
 - Bridge and governance: `web3-cross-chain-bridge`, `web3-dao-governance`
 - Specialist lanes: `zk-circuit-audit`, `account-abstraction-intents`,
   `restaking-avs`, `move-language-audit`, `sui-move-security`,
-  `move-aptos-sui-deep`, `solana-anchor-deep`, `l2-rollup-security`,
+  `move-aptos-sui-deep`, `solana-anchor-deep`,
+  `solana-signature-vault-audit` for signature-gated Solana vaults
+  (dual Ed25519 plus ML-DSA, pinocchio, sysvar introspection),
+  `l2-rollup-security`,
   `uniswap-v4-hooks`, `consensus-crypto-implementation`, `soroban-stylus-fhe`,
   `bytecode-reverse`, and `offchain-keeper-relayer`
 - Deployment first: `deployment-config-audit` census before code

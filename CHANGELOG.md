@@ -7,6 +7,15 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Solana signature vault lane: curated own-written
+  `solana-signature-vault-audit` skill (ML-DSA-44/FIPS 204
+  verification at crate level, pinocchio hand-written account
+  checks, instructions sysvar introspection, PDA derivation
+  binding, replay and close-reopen, token burn CPI, overflow
+  and rent edges) plus `labs/solana-signature-vault/`, a
+  deterministic mutation-harness model with ten cases and a
+  signature/order mutation sweep. Wired into the preset
+  specialist lanes and the skill router. Skills now 608.
 - Stitching layer (machine/stitch.py) closing the deep-audit
   seams. Honesty gate and platform dedup are now hunt.py phase
   gates (peer-review needs a recorded dedup check or skip
