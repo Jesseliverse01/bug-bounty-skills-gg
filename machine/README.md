@@ -165,6 +165,28 @@ Recon finds doors, these knock. In-scope targets and accounts you own only.
   CREATE2 pubkey binding, verify-gas griefing. Skill:
   `skills/curated/evm-quantum-vault-audit/`. Lab:
   `labs/evm-quantum-vault/`.
+- `quantum_recall.py`: automation entry for a quantum target.
+  Takes an address, a GitHub repo, or a local path; fetches
+  verified source and ABI read-only (Sourcify, then an
+  Etherscan-compatible API when configured, GitHub, or local);
+  infers the audit spec from evidence in the source, leaving
+  unproven fields NOT RUN; runs the EVM quantum lane and the
+  general quantum machine; returns one verdict with the
+  denominator named. Episodic memory is recalled before the run
+  and recorded after it. A failed fetch is incomplete with
+  `source-fetch` in NOT RUN, never a silent pass. Lab:
+  `labs/quantum-recall/`.
+- `quantum_system.py`: the orchestration system around the
+  recall entry. Eight stages in a state machine (detect, recall,
+  fetch, audit, mutate, verdict, record, next-deeper-plan),
+  stage order enforced, heartbeat and hash-locked checkpoint on
+  every transition. Gates reuse the existing modules: program
+  trust before fetch, budget governor before mutate, honesty
+  gate at verdict, dupe prediction before record. Routing picks
+  the EVM, Solana, or generic quantum lane from the fetched
+  surface, and the final stage turns failed and NOT RUN checks
+  into a deeper next plan checked against the repeat-hunting
+  rule. Read-only, no transaction, no submit path.
 - `dupe_predict.py`: local semantic dupe scoring, offline and
   deterministic. Word TF-IDF, a root-cause concept ontology (so
   paraphrases converge), and character trigrams blend over the
@@ -551,4 +573,4 @@ formerly lab-only modules to hunt phases, code skill routing
 scored by preset membership and measured depth, and preset
 reference validation. hunt.py enforces the honesty and
 platform-dedup gates at phase advance; MCP exposes the core
-lanes (79 tools, still no submit tool).
+lanes (82 tools, still no submit tool).

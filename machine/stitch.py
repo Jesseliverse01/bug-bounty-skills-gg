@@ -85,6 +85,20 @@ LANE_REGISTRY = {
                       "purpose": "post-quantum surface detection, "
                                  "parameter-set and hybrid "
                                  "checks, mutation harness"},
+    "quantum_recall": {"module": "machine/quantum_recall.py",
+                       "phase": "hunt",
+                       "purpose": "address/repo/path automation: "
+                                  "verified source and ABI fetch, "
+                                  "spec inference, verdict with "
+                                  "NOT RUN denominator, episodic "
+                                  "recall and record"},
+    "quantum_system": {"module": "machine/quantum_system.py",
+                       "phase": "hunt",
+                       "purpose": "orchestration state machine "
+                                  "detect-recall-fetch-audit-"
+                                  "mutate-verdict-record-next-plan "
+                                  "with trust, budget, honesty, "
+                                  "and dupe gates"},
 }
 
 # A quantum surface lifts its lane automatically; the agent does

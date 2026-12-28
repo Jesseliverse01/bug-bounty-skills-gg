@@ -7,6 +7,23 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Quantum audit system: `machine/quantum_recall.py` automation
+  (address, GitHub repo, or local path in; verified source and
+  ABI fetched read-only; spec inferred from source evidence with
+  unproven fields NOT RUN; EVM plus general quantum verdict with
+  denominator; episodic recall before, record after) and
+  `machine/quantum_system.py` orchestration over it: eight-stage
+  state machine (detect, recall, fetch, audit, mutate, verdict,
+  record, next-deeper-plan), heartbeat and hash-locked
+  checkpoint per transition, trust/budget/honesty/dupe gates
+  reusing the existing modules, EVM/Solana/generic routing, and
+  a deeper next plan checked against the repeat-hunting rule.
+  Lab `labs/quantum-recall/` with vulnerable and safe fixtures,
+  mocked address fetch, and offline-is-incomplete proof. MCP
+  grows to 82 tools (`quantum_recall_audit`,
+  `quantum_system_run`, `quantum_system_status`, still no submit
+  tool). Fixed: `quantum_audit.audit` no longer crashes on a
+  missing or non-FIPS artifact; those checks are NOT RUN.
 - EVM quantum vault lane: `machine/evm_quantum.py` plus
   curated own-written `evm-quantum-vault-audit` skill and
   `labs/evm-quantum-vault/`. Draft precompile assumptions

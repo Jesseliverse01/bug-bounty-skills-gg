@@ -248,7 +248,8 @@ def check_artifact(spec):
         return {"ok": False, "parameter_set": param,
                 "findings": findings, "checks_run": run,
                 "checks_not_run": ["sizes", "canonical",
-                                   "context", "message-binding"]}
+                                   "context", "message-binding"],
+                "denominator": 5}
     run.append("parameter-set-known")
     for field in ("public_key", "secret_key", "signature",
                   "ciphertext", "shared_secret"):
@@ -909,7 +910,16 @@ def audit(spec):
     """One call: detect, check artifact, check config, mutate."""
     spec = dict(spec or {})
     surface = detect_surface(spec.get("surface_text", ""))
-    artifact = check_artifact(spec.get("artifact") or {})
+    if spec.get("artifact"):
+        artifact = check_artifact(spec["artifact"])
+    else:
+        artifact = {"ok": False, "findings": [],
+                    "checks_run": [],
+                    "checks_not_run": ["parameter-set-known",
+                                       "sizes", "canonical",
+                                       "context",
+                                       "message-binding"],
+                    "denominator": 5}
     config = check_config(spec.get("config") or {})
     sweep = mutation_sweep(
         (spec.get("artifact") or {}).get(

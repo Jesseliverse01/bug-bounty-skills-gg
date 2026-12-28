@@ -36,6 +36,8 @@ import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
 import quantum_audit  # noqa: E402
+import quantum_recall  # noqa: E402
+import quantum_system  # noqa: E402
 import race as race_mod  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
@@ -231,6 +233,24 @@ TOOLS = {
     "quantum_tls_probes": (lambda a:
         quantum_audit.tls_ssh_probe_plan(a.get("host", "target")),
         []),
+    "quantum_recall_audit": (lambda a: quantum_recall.run_audit(
+        a["target"], chain=a.get("chain"),
+        episodic_path=a.get("episodic"),
+        hunt_id=a.get("hunt_id", ""),
+        explorer_api=a.get("explorer_api"),
+        spec_overrides=a.get("spec_overrides"),
+        record=a.get("record", True)), ["target"]),
+    "quantum_system_run": (lambda a: quantum_system.run_system(
+        a["target"], chain=a.get("chain"),
+        episodic_path=a.get("episodic"),
+        state_path=a.get("state"),
+        hunt_id=a.get("hunt_id", ""),
+        explorer_api=a.get("explorer_api"),
+        budget=a.get("budget"),
+        trust_signals=a.get("trust_signals"),
+        depth=a.get("depth", 2)), ["target"]),
+    "quantum_system_status": (lambda a: quantum_system.status(
+        a["state"]), ["state"]),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
