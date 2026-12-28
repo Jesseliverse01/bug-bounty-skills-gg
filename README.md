@@ -5,7 +5,7 @@ Most reports die before anyone reads the impact. Duplicate. Known
 issue. Out of scope. Informational. The finding was real, the work was
 real, and it still paid nothing.
 
-This repo is how I stopped wasting hunts. 602 agent skills, kept only
+This repo is how I stopped wasting hunts. 603 agent skills, kept only
 because they help find Critical and High bugs in programs that pay for
 them.
 
@@ -24,7 +24,7 @@ The entry point is `skills/curated/bug-bounty-preset-gacor/`. It routes
 by phase, so the agent loads ten or fifteen skills at a time. Serious
 hunts run through `machine/hunt.py`, which enforces scope, recon,
 hypothesis ranking, hunting, validation, peer review, reporting, and
-retest as separate gates. Nobody loads 602 skills at once and hunts well.
+retest as separate gates. Nobody loads 603 skills at once and hunts well.
 I tried.
 
 After recon, `machine/hypothesis.py` ranks the tests by value at risk,
@@ -144,7 +144,7 @@ skill, not copied wholesale.
 
 The rest: `skills/anthropic-picks/` (63) for the exploiting and testing
 skills worth keeping, `skills/artex/` (4) for API security and code
-audit, `skills/curated/` (71) for the router and the skills above,
+audit, `skills/curated/` (72) for the router and the skills above,
 plus Osmedeus, katana, and Blitz Strike. `skills/zazy-picks/` (78) covers the mobile, Active Directory, wireless, and privilege escalation classes the rest of the set was thin on. `INDEX.md` lists everything
 by group. `tools/` has short notes on the recon pipeline. `machine/` installs
 the recon tools and runs the pipeline end to end.

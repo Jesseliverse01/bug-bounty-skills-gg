@@ -70,7 +70,14 @@ service behind a device fleet. Load `wstg-mapping` when a
 program or report speaks OWASP WSTG: it maps the v4.2
 categories to these lanes and fixes the citation format. Load
 `post-exploit-sandbox-detection` only for isolated lab
-detection and hardening checks against local fixtures. Check hunt
+detection and hardening checks against local fixtures. Load
+`browser-fuzzing-hunting` when a program pays for memory
+corruption or sandbox escape, or the surface is a native parser,
+codec, or library: sanitizer build, harness and corpus,
+coverage-guided campaign under the budget governor, crash triage
+and stack dedupe through `machine/fuzz_pipeline.py`, payable
+classification before any report. Odds are low against research
+teams; timebox it and let the outcome ledger judge. Check hunt
 headers with `machine/self_fingerprint.py` before a run:
 attribution header where the program allows it, no framework
 or scanner-default markers. The autonomous blackboard

@@ -126,6 +126,14 @@ Recon finds doors, these knock. In-scope targets and accounts you own only.
   signals earn quarter credit and land on a missing-evidence list.
   The fee gate overrides any score. Skill:
   `skills/curated/program-trust-scoring/`.
+- `fuzz_pipeline.py`: browser/native fuzzing pipeline as a state
+  machine (build, seed, fuzz, triage, minimize, dedupe, reproduce,
+  classify; a stage advances only with its artifact). Parses
+  ASAN/UBSan crash logs into bug class, access, top frames, and a
+  stack hash for dedupe, then classifies payable band and verdict.
+  Triage and classification only, no weaponization. Skill:
+  `skills/curated/browser-fuzzing-hunting/`. Lab:
+  `labs/browser-fuzzing/`.
 - `dupe_predict.py`: local semantic dupe scoring, offline and
   deterministic. Word TF-IDF, a root-cause concept ontology (so
   paraphrases converge), and character trigrams blend over the

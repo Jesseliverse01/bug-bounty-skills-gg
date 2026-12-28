@@ -7,6 +7,15 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Browser and native fuzzing lane: curated
+  `browser-fuzzing-hunting` skill plus `machine/fuzz_pipeline.py`.
+  Sanitizer builds, harness and corpus design, coverage-guided
+  campaign as a stage state machine (build to classify, artifact
+  required per stage), ASAN/UBSan crash triage with stack-hash
+  dedupe and payable classification, sandbox boundary lane,
+  honest odds, and resource budgeting for a 6 GB box. Lab proof
+  on a deliberately vulnerable parser compiled with ASAN. MCP
+  tools now 45, still no submit tool. Skills now 603.
 - Workflow loop upgrades, eight of them. Outcome ledger feeding
   triage results back into hypothesis weights. Program trust as
   a hunt-init gate, not just a score. Budget governor for

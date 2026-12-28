@@ -18,6 +18,7 @@ import autonomous as auto  # noqa: E402
 import budget_governor  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import fp_taxonomy  # noqa: E402
+import fuzz_pipeline  # noqa: E402
 import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
 import outcome_ledger  # noqa: E402
@@ -135,6 +136,12 @@ TOOLS = {
     "submission_due": (lambda a: submission_tracker.due(
         submission_tracker.load(a["tracker"]), a.get("today")),
         ["tracker"]),
+    "fuzz_triage": (lambda a: fuzz_pipeline.triage(
+        a["log_text"], a.get("reachable", "unknown")), ["log_text"]),
+    "fuzz_dedupe": (lambda a: fuzz_pipeline.dedupe(a["log_texts"]),
+                    ["log_texts"]),
+    "fuzz_status": (lambda a: fuzz_pipeline.status(a["state"]),
+                    ["state"]),
 }
 
 
