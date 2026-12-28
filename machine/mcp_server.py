@@ -19,6 +19,7 @@ import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
 import budget_governor  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
+import cve_intel  # noqa: E402
 import dns_health  # noqa: E402
 import episodic_memory  # noqa: E402
 import evm_quantum  # noqa: E402
@@ -262,6 +263,26 @@ TOOLS = {
         quantum_proof.run_vector_file(
             a["path"], pinned_sha256=a.get("pinned_sha256"),
             verifier_cmd=a.get("verifier_cmd")), ["path"]),
+    "cve_intel_lookup": (lambda a: cve_intel.lookup(
+        a["cve_id"], fetch=a.get("fetch", False)), ["cve_id"]),
+    "cve_intel_audit": (lambda a: cve_intel.audit_inventory(
+        a["inventory"], fetch=a.get("fetch", False)),
+        ["inventory"]),
+    "cve_intel_eol": (lambda a: (
+        cve_intel.eol_status(
+            a["product"], a["version"],
+            cve_intel.fetch_eol(a["product"])["cycles"])
+        if a.get("fetch") else
+        {"product": a["product"], "status": "not_run",
+         "reason": "offline; pass fetch=true for the keyless "
+                   "endoflife.date API"}),
+        ["product", "version"]),
+    "cve_intel_refresh": (lambda a: cve_intel.refresh_feeds(
+        a.get("watch"), interval_hours=a.get("interval_hours", 6)),
+        []),
+    "cve_intel_auto": (lambda a: cve_intel.auto_pipeline(
+        a["inventory"], fetch=a.get("fetch", False)),
+        ["inventory"]),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

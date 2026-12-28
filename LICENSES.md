@@ -175,6 +175,20 @@ code, prompt text, playbooks, or dataset rows were vendored.
   enrichment. The MCP framework, server, tool list, and attack
   pattern lists were not taken or installed.
   Source: https://github.com/0x4m4/hexstrike-ai
+- CVE intelligence patterns, compared 2026-12-29 and adapted as
+  original code in `machine/cve_intel.py`, no code or text copied:
+  kijultzy/exploitpulse (MIT) for urgency scoring shape, EPSS
+  velocity, and the pre-KEV radar; offseq/threat-finder
+  (Apache-2.0) for exposure-aware ranking and ecosystem version
+  rules; patchorder (MIT) for inventory identity confidence, the
+  local version-range matcher, and transparent priority
+  arithmetic; endoflife-date/endoflife.date (MIT) for the public
+  end-of-life API. Feed data comes from CISA KEV, FIRST EPSS,
+  OSV, and endoflife.date at runtime and is never committed.
+  anchore/grype plus syft (Apache-2.0) and
+  vulnerability-lookup/vulnerability-lookup (AGPL-3.0) are
+  pointers only; no AGPL code or text is used anywhere in this
+  repo.
 - AntiFox (AGPL-3.0): idea-level review only. No AntiFox code or
   text is used anywhere in this repo, and nothing here is
   AGPL-licensed. Own-written implementations of three ideas live

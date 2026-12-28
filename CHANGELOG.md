@@ -7,6 +7,31 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- CVE intel lane: `machine/cve_intel.py` aggregates the free
+  keyless feeds behind the paid CVE platforms (CISA KEV, FIRST
+  EPSS, OSV, endoflife.date), cached, offline by default with
+  `--fetch` opt-in and failed sources labelled NOT RUN.
+  Fingerprinted inventory audit with identity confidence, local
+  version-range matcher (distro backport markers lower confidence
+  instead of false-flagging), end-of-life cycle check, urgency
+  scoring with itemised arithmetic (KEV due date and ransomware
+  flag, EPSS plus 7-day velocity, pre-KEV radar, CVSS, exposure,
+  EOL), exposure-aware ranking, and a known-issue signal wired
+  into the dupe check and `chain_plan.py cve --intel`. Patterns
+  own-written after exploitpulse (MIT), threat-finder
+  (Apache-2.0), patchorder (MIT), and endoflife.date (MIT);
+  grype/syft and vulnerability-lookup (AGPL) are pointers only.
+  Preset recon lane updated. Lab `labs/cve-intel/`. MCP grows
+  to 89 tools (`cve_intel_lookup`, `cve_intel_audit`,
+  `cve_intel_eol`, `cve_intel_refresh`, `cve_intel_auto`, still
+  no submit tool). Full automation: scheduled keyless feed
+  refresh (`cve_intel.py refresh --watch`, `daemon.py refresh`,
+  cron hint and next-refresh epoch in the result), a six-stage
+  workflow (fingerprint, match, urgency, exposure, dupe-signal,
+  verdict) with identity, honesty-denominator, and prioritise
+  gates, hunt init integration (`hunt.py init --cve-inventory`,
+  summary stored in state, incomplete verdict gates hypothesis),
+  and a daemon `cve-intel` stage between recon and hypothesis.
 - Quantum proof stage: `machine/quantum_proof.py` generates a
   runnable Foundry PoC from the inferred vault spec and
   executes eight mutations (truncated signature, amount

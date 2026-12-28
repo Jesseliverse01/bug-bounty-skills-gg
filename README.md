@@ -95,7 +95,12 @@ prompt to diff root causes, not a duplicate ruling.
 Recon facts route to tests through `machine/chain_plan.py`:
 a technology fingerprint from headers, content, and ports, chain
 planning with dependency order and critical-path time, and
-offline CVSS scoring with structured CVE enrichment. Evidence
+offline CVSS scoring with structured CVE enrichment.
+Fingerprinted versions go through `machine/cve_intel.py` before
+deep work: known-CVE match, end-of-life flag, and urgency and
+exposure ranking from the free keyless KEV, EPSS, OSV, and
+endoflife.date feeds, with a known-issue signal for the dupe
+check. Evidence
 packs link each step to its request and response packets, with a
 kill-chain delivery table and structured impact and fix fields.
 

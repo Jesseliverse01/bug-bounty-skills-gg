@@ -33,6 +33,7 @@ Usage:
   chain_plan.py plan steps.json          # {steps: [...]} or a list
   chain_plan.py cve CVE-2024-0000 --vector CVSS:3.1/AV:N/AC:L/...
   chain_plan.py cve CVE-2024-0000 --nvd  # opt-in NVD fetch
+  chain_plan.py cve CVE-2024-0000 --intel  # KEV/EPSS via cve_intel
   chain_plan.py self-test                # lab fixtures only
 
 Exit 0 ok, 1 on a dependency cycle or bad chain, 2 bad input.
@@ -377,6 +378,9 @@ def main(argv=None):
     p.add_argument("--vector")
     p.add_argument("--nvd", action="store_true",
                    help="opt-in live NVD fetch")
+    p.add_argument("--intel", action="store_true",
+                   help="opt-in KEV/EPSS urgency via "
+                        "machine/cve_intel.py")
     sub.add_parser("self-test")
     args = parser.parse_args(argv)
     try:
@@ -397,13 +401,25 @@ def main(argv=None):
             print(json.dumps(plan_chain(steps), indent=2))
             return 0
         if args.cmd == "cve":
+            if args.intel:
+                # Lazy: cve_intel imports this module for CVSS.
+                import cve_intel
+                intel = cve_intel.lookup(args.cve_id, fetch=True)
+                record = {"id": args.cve_id,
+                          "cvss_vector": args.vector,
+                          "kev": bool(intel.get("kev")),
+                          "epss": intel.get("epss")}
+                enriched = cve_enrich(record)
+                enriched["intel"] = intel
+                print(json.dumps(enriched, indent=2))
+                return 0
             if args.nvd:
                 record = fetch_nvd(args.cve_id)
             elif args.vector:
                 record = {"id": args.cve_id,
                           "cvss_vector": args.vector}
             else:
-                print("error: pass --vector or --nvd",
+                print("error: pass --vector, --nvd, or --intel",
                       file=sys.stderr)
                 return 2
             print(json.dumps(cve_enrich(record), indent=2))

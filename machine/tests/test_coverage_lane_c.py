@@ -1470,7 +1470,7 @@ class ChainCliTests(TmpCase):
         self.assertEqual(enriched["cvss"]["base_score"], 9.8)
         rc, _, err = capture(chain_plan.main, ["cve", "CVE-2026-0001"])
         self.assertEqual(rc, 2)
-        self.assertIn("--vector or --nvd", err)
+        self.assertIn("--vector, --nvd, or --intel", err)
         rc, _, err = capture(chain_plan.main, [
             "cve", "CVE-2026-0001", "--vector", "bogus"])
         self.assertEqual(rc, 2)

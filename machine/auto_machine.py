@@ -73,9 +73,12 @@ def hunt_init(state, target, scope_file, **kw):
     args = [HERE / "hunt.py", "init", "--state", state, "--target", target,
             "--scope-file", scope_file]
     for key in ("platform", "fee_status", "fee_decision",
-                "trust_signals", "trust_decision"):
+                "trust_signals", "trust_decision",
+                "cve_inventory"):
         if kw.get(key):
             args += ["--" + key.replace("_", "-"), str(kw[key])]
+    if kw.get("cve_fetch"):
+        args.append("--cve-fetch")
     result = run_tool(args)
     return {"ok": result["exit_code"] == 0, "gate": gate, "result": result}
 

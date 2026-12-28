@@ -8,8 +8,13 @@ Usage:
   daemon.py watch --queue q.json --inbox inbox/ --once
   daemon.py status --queue q.json
 
-Stages per job: scope -> recon -> hypothesis -> dispatch ->
-validate. State persists in the queue file after every stage, so a
+Stages per job: scope -> recon -> cve-intel -> hypothesis ->
+dispatch -> validate. The cve-intel stage runs the known-vuln
+pipeline over the job's fingerprinted inventory when one is
+supplied, records NOT RUN when none is, and never blocks the job
+on a known CVE; it prioritises. `daemon.py refresh` runs the
+scheduled keyless feed refresh into the cache. State persists in
+the queue file after every stage, so a
 restart resumes instead of repeating finished work. Recon here is
 scope-gated surface intake; live recon stays in recon.sh behind the
 same scope file. No submit stage exists.
@@ -22,9 +27,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auto_machine as am  # noqa: E402
+import cve_intel  # noqa: E402
 from observability import EventLog  # noqa: E402
 
-STAGES = ["scope", "recon", "hypothesis", "dispatch", "validate"]
+STAGES = ["scope", "recon", "cve-intel", "hypothesis",
+          "dispatch", "validate"]
 
 
 def load_queue(path):
@@ -71,6 +78,23 @@ def run_job(job):
                 return job
             job["surface_items"] = len(json.loads(
                 Path(surface).read_text()).get("assets", []))
+        elif stage == "cve-intel":
+            inventory = job.get("cve_inventory")
+            if inventory and Path(inventory).exists():
+                data = json.loads(Path(inventory).read_text())
+                summary = cve_intel.hunt_summary(
+                    data, fetch=bool(job.get("cve_fetch")))
+                job["cve_intel"] = summary
+                if summary["prioritise"]:
+                    am.notify(
+                        f"daemon job {job['id']}: cve_intel "
+                        f"prioritise {summary['top_finding']}",
+                        workdir)
+            else:
+                job["cve_intel"] = {
+                    "verdict": "not_run",
+                    "reason": "no cve_inventory on job; lane "
+                              "not claimed"}
         elif stage == "hypothesis":
             ranked = am.hypothesis_rank(job["surface"], top=10)
             job["hypotheses"] = ranked["hypotheses"]
@@ -103,14 +127,22 @@ def run_job(job):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
-    for name in ("enqueue", "run-once", "watch", "status"):
+    for name in ("enqueue", "run-once", "watch", "status",
+                 "refresh"):
         p = sub.add_parser(name)
+        if name == "refresh":
+            p.add_argument("--watch")
+            p.add_argument("--interval-hours", type=float,
+                           default=6)
+            continue
         p.add_argument("--queue", required=True)
         if name == "enqueue":
             p.add_argument("--target", required=True)
             p.add_argument("--scope-file", required=True)
             p.add_argument("--surface")
             p.add_argument("--findings")
+            p.add_argument("--cve-inventory")
+            p.add_argument("--cve-fetch", action="store_true")
             p.add_argument("--workdir", required=True)
             p.add_argument("--lab", action="store_true")
         if name == "watch":
@@ -118,12 +150,22 @@ def main(argv=None):
             p.add_argument("--once", action="store_true")
             p.add_argument("--interval", type=int, default=30)
     args = parser.parse_args(argv)
+    if args.cmd == "refresh":
+        watch = {}
+        if args.watch:
+            watch = json.loads(Path(args.watch).read_text())
+        result = cve_intel.refresh_feeds(
+            watch, interval_hours=args.interval_hours)
+        print(json.dumps(result, indent=2))
+        return 0 if result["ok"] else 1
     queue = load_queue(args.queue)
     if args.cmd == "enqueue":
         job = enqueue(queue, {"target": args.target,
                               "scope_file": args.scope_file,
                               "surface": args.surface,
                               "findings": args.findings,
+                              "cve_inventory": args.cve_inventory,
+                              "cve_fetch": args.cve_fetch,
                               "workdir": args.workdir, "lab": args.lab})
         save_queue(args.queue, queue)
         print(json.dumps(job, indent=2))

@@ -80,6 +80,12 @@ LANE_REGISTRY = {
                        "phase": "hunt",
                        "purpose": "adaptive rate limit, session "
                                   "health, SSO storageState"},
+    "cve_intel": {"module": "machine/cve_intel.py",
+                  "phase": "recon",
+                  "purpose": "known-CVE version match, EOL "
+                             "flag, urgency and exposure "
+                             "ranking, dupe known-issue "
+                             "signal from keyless feeds"},
     "quantum_audit": {"module": "machine/quantum_audit.py",
                       "phase": "hunt",
                       "purpose": "post-quantum surface detection, "

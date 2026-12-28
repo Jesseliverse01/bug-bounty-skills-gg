@@ -1,7 +1,7 @@
 # vulnexgg agent instructions
 
-Thin entry point for Codex, GPT, and any other coding agent working in
-this repo. The depth lives in the skills and the machine. This file
+Thin entry point for Codex, GPT, and any other coding agent working
+in this repo. Depth lives in the skills and the machine; this file
 only says where to start and which gates never get skipped.
 
 ## Start here
@@ -10,22 +10,22 @@ only says where to start and which gates never get skipped.
   `skills/curated/bug-bounty-preset-gacor/SKILL.md` and let it route
   by phase, ten to fifteen skills at a time.
 - Hunts run through `machine/hunt.py`. The MCP server is
-  `machine/mcp_server.py` (84 tools, no submit tool, on purpose).
+  `machine/mcp_server.py` (89 tools, no submit tool, on purpose).
+- Fingerprinted versions: `machine/cve_intel.py audit
+  inventory.json` before deep work (known-CVE match, EOL flag,
+  urgency/exposure ranking, dupe known-issue signal; offline
+  default, `--fetch` keyless and cached, unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
   `machine/quantum_system.py run <address|owner/repo|path>`
-  before deep reading. It orchestrates detect, recall, fetch,
-  audit, mutate, proof, verdict, record, next-deeper-plan with
-  trust, budget, honesty, and dupe gates, routing to the EVM,
-  Solana, or generic lane. `machine/quantum_recall.py` is the
-  single-target automation under it; `machine/quantum_audit.py`
-  and `machine/evm_quantum.py` are the check engines, and
-  `machine/quantum_proof.py` is the proof stage: it generates a
-  runnable Foundry PoC from the inferred spec, executes the
-  mutations locally or on a fork, and only upgrades potential
-  to proven on differential over-acceptance with balance-delta
-  impact and both controls passing.
-- Repo map: `INDEX.md`. Machine map: `machine/README.md`.
-  Eval map: `eval/README.md`.
+  before deep reading. Nine stages, detect to next-deeper-plan,
+  trust/budget/honesty/dupe gates, EVM/Solana/generic routing.
+  `quantum_recall.py` is the single-target automation under it,
+  `quantum_audit.py` and `evm_quantum.py` the check engines,
+  `quantum_proof.py` the proof stage: runnable Foundry PoC,
+  mutations executed locally or on a fork, potential upgrades
+  to proven only on differential over-acceptance with
+  balance-delta impact and both controls passing.
+- Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
 
 ## Gates that never get skipped
 

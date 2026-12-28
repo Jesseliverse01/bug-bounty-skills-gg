@@ -60,6 +60,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import checkpoint as checkpoint_mod  # noqa: E402
+import cve_intel  # noqa: E402
 import episodic_memory  # noqa: E402
 import honesty_gate  # noqa: E402
 import outcome_ledger  # noqa: E402
@@ -295,6 +296,22 @@ def trust_gate_problem(state):
     return None
 
 
+def cve_intel_problem(state):
+    """Pipeline gate: an inventory was supplied at init but the
+    known-vuln verdict is incomplete, so hypothesis ranking
+    would start from a partial map. No inventory means the lane
+    was never claimed; that does not block."""
+    summary = state.get("cve_intel")
+    if not summary:
+        return None
+    if summary.get("verdict") == "incomplete":
+        return ("cve_intel verdict incomplete, lanes not run: "
+                + ", ".join(summary.get("checks_not_run") or [])
+                + "; refresh feeds (cve_intel.py refresh) or "
+                  "record why the partial map is enough")
+    return None
+
+
 def contest_days_left(state, now=None):
     deadline = (state.get("platform") or {}).get("contest_deadline")
     if not deadline:
@@ -315,7 +332,8 @@ def new_state(target, scope_file="", attack_graph="", max_loops=3,
               prize_pool="", nsloc=None, fee_checked_at="",
               kyc_status="", kyc_decision="",
               trust_signals=None, trust_decision="", planned_lanes=None,
-              depth=1, repeat=None):
+              depth=1, repeat=None, cve_inventory=None,
+              cve_fetch=False):
     platform_name = (platform or "").strip().lower()
     gate_data = PLATFORM_GATE_DATA.get(platform_name, {})
     kyc = (kyc_status or "").strip().lower() \
@@ -330,6 +348,13 @@ def new_state(target, scope_file="", attack_graph="", max_loops=3,
                  "flags": scored["flags"],
                  "missing": scored["missing_evidence"],
                  "decision": (trust_decision or "").strip()}
+    cve_summary = None
+    if cve_inventory is not None:
+        # Known-vuln automation at init: fingerprinted versions
+        # are matched, ranked, and summarised before scope even
+        # closes, so hypothesis ranking starts from the map.
+        cve_summary = cve_intel.hunt_summary(
+            cve_inventory, fetch=cve_fetch)
     stamp = now_wib_iso()
     phases = {}
     for name in PHASES:
@@ -372,6 +397,7 @@ def new_state(target, scope_file="", attack_graph="", max_loops=3,
         "repeat": repeat or {"repeat": False},
         "recorded": {"episode": False, "outcome": False},
         "dedup_check": None,
+        "cve_intel": cve_summary,
         "heartbeats": [],
         "last_heartbeat": None,
         "overrides": [],
@@ -546,6 +572,10 @@ def advance(state, to=None, artifacts=(), note="", override_reason="",
             if problem:
                 waived.append(problem)
             problem = trust_gate_problem(state)
+            if problem:
+                waived.append(problem)
+        if to in ("hypothesis", "hunt"):
+            problem = cve_intel_problem(state)
             if problem:
                 waived.append(problem)
         if to in ("peer-review", "report", "retest"):
@@ -956,6 +986,16 @@ def cmd_init(args):
         print(f"error: state already exists: {path} "
               "(use --force to overwrite)", file=sys.stderr)
         return 2
+    cve_inventory = None
+    if getattr(args, "cve_inventory", ""):
+        try:
+            cve_inventory = json.loads(
+                Path(args.cve_inventory).read_text(
+                    encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"error: cve inventory unreadable: {exc}",
+                  file=sys.stderr)
+            return 2
     trust_signals = None
     if getattr(args, "trust_signals", ""):
         try:
@@ -987,7 +1027,10 @@ def cmd_init(args):
                                          (getattr(args, "planned_lanes",
                                                   "") or "").split(",")
                                          if x.strip()],
-                          depth=getattr(args, "depth", 1) or 1)
+                          depth=getattr(args, "depth", 1) or 1,
+                          cve_inventory=cve_inventory,
+                          cve_fetch=bool(getattr(
+                              args, "cve_fetch", False)))
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -1023,6 +1066,11 @@ def cmd_init(args):
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(f"Hunt {state['hunt_id']} created at phase scope: {path}")
+    if state.get("cve_intel"):
+        summary = state["cve_intel"]
+        print(f"cve_intel verdict: {summary['verdict']} "
+              f"({summary['findings']} known-vuln findings, "
+              f"prioritise={summary['prioritise']})")
     return 0
 
 
@@ -1316,6 +1364,13 @@ def main(argv=None):
                            "low-trust program anyway")
     init.add_argument("--planned-lanes", default="",
                       help="comma list; the honesty denominator")
+    init.add_argument("--cve-inventory", default="",
+                      help="JSON inventory of fingerprinted "
+                           "product versions; known-vuln audit "
+                           "runs at init and gates hypothesis")
+    init.add_argument("--cve-fetch", action="store_true",
+                      help="fetch keyless KEV/EPSS/OSV/EOL feeds "
+                           "for the cve inventory audit")
     init.add_argument("--episodic", default="",
                       help="episodic memory file; a repeat hunt "
                            "on this target must plan deeper")

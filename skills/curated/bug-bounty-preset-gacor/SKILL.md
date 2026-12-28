@@ -138,6 +138,20 @@ neighbours and match reasons attached, so a known-pattern surface
 gets its dupe-check before deep work, not after validation. Each hypothesis gets a test
 plan, negative control, and kill criteria before deep work starts.
 
+When recon fingerprints product versions, run `machine/cve_intel.py
+audit inventory.json` before deep work. It matches versions against
+known CVEs, flags end-of-life cycles, and ranks by urgency (KEV,
+EPSS and its velocity, CVSS, exposure) from the free keyless feeds
+behind the paid CVE platforms. A known CVE is a known issue: the
+verdict feeds target prioritisation and the dupe check, and the
+hunt goes to the chain or the variant, not the catalogued bug
+itself. Offline is the default; `--fetch` pulls and caches the
+feeds, and a source that did not run is labelled NOT RUN. The
+automation runs itself: `cve_intel.py refresh --watch watch.json`
+on a schedule, `hunt.py init --cve-inventory` stores the verdict
+in hunt state and gates hypothesis on an incomplete map, and the
+daemon carries a cve-intel stage between recon and hypothesis.
+
 Mine incident postmortems for the same protocol type during recon.
 A past exploit in a sibling system is a hypothesis with a proven
 payable class; `auditor-corpus` routes the search by protocol type.

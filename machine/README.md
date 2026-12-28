@@ -391,10 +391,31 @@ the test classes and tools this machine runs, dependency-ordered
 chain steps with compound probability (planning priors by
 validation tier, labelled as such) and critical-path time, and
 offline CVSS 3.1 scoring with structured CVE enrichment. NVD
-fetch is opt-in. `evidence.py` links each finding step to its
+fetch is opt-in, and `cve --intel` adds KEV/EPSS urgency from
+`cve_intel.py`. `evidence.py` links each finding step to its
 redacted request/response packet files with hashes, renders a
 kill-chain delivery table, and carries structured CVSS, impact,
 and fix fields.
+
+`cve_intel.py` is the CVE intelligence lane the paid platforms
+aggregate: the feeds are free and keyless (CISA KEV, FIRST EPSS,
+OSV, endoflife.date), so the aggregation lives here. Fingerprinted
+inventory in, known-CVE version match, end-of-life flag, urgency
+scoring with itemised arithmetic (KEV and its due date, EPSS and
+7-day velocity, pre-KEV radar, CVSS, exposure, EOL), exposure-aware
+ranking, and a known-issue signal for the dupe check. Distro
+backport markers lower match confidence instead of false-flagging.
+Offline by default; `--fetch` pulls and caches, stale cache is
+labelled, a failed source is NOT RUN in the denominator. Patterns
+own-written after exploitpulse (MIT), threat-finder (Apache-2.0),
+patchorder (MIT), and endoflife.date (MIT); grype/syft and
+vulnerability-lookup are pointers only, the latter AGPL. Lab:
+`labs/cve-intel/`. The lane is automated end to end: scheduled
+feed refresh (`cve_intel.py refresh --watch watch.json`, also
+`daemon.py refresh`), a six-stage workflow with gates
+(fingerprint, match, urgency, exposure, dupe-signal, verdict),
+hunt init integration (`hunt.py init --cve-inventory`, incomplete
+verdict gates hypothesis), and a daemon `cve-intel` stage.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
@@ -592,4 +613,4 @@ formerly lab-only modules to hunt phases, code skill routing
 scored by preset membership and measured depth, and preset
 reference validation. hunt.py enforces the honesty and
 platform-dedup gates at phase advance; MCP exposes the core
-lanes (84 tools, still no submit tool).
+lanes (89 tools, still no submit tool).
