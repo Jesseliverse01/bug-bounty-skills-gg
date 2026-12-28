@@ -1,0 +1,13 @@
+*.pyc
+__pycache__/
+machine/.cache/
+.skillspector-venv/
+targets/
+build/
+*.egg-info/
+rag-index.json
+dashboard.html
+.coverage
+
+dist/
+release-evidence/

@@ -1,0 +1,239 @@
+{
+ "note": "Answer key for eval/blind-pack/. Separate from the pack on purpose. Never give this file, or eval/vuln-safe/cases.json, to the model being scored.",
+ "baseline": {
+  "detection_rate": 0.9565,
+  "false_positive_rate": 0.0435
+ },
+ "key": {
+  "case-001": {
+   "label": "safe",
+   "original_id": "xxe-safe",
+   "class": "xxe"
+  },
+  "case-002": {
+   "label": "safe",
+   "original_id": "deser-safe",
+   "class": "deserialization"
+  },
+  "case-003": {
+   "label": "safe",
+   "original_id": "crlf-safe",
+   "class": "crlf"
+  },
+  "case-004": {
+   "label": "safe",
+   "original_id": "mobile-refresh-plain-safe",
+   "class": "mobile-storage"
+  },
+  "case-005": {
+   "label": "vuln",
+   "original_id": "price-tampering-vuln",
+   "class": "price-integrity"
+  },
+  "case-006": {
+   "label": "vuln",
+   "original_id": "stale-oracle-vuln",
+   "class": "oracle-staleness"
+  },
+  "case-007": {
+   "label": "safe",
+   "original_id": "oracle-heartbeat-safe",
+   "class": "oracle-staleness"
+  },
+  "case-008": {
+   "label": "vuln",
+   "original_id": "mobile-refresh-plain-vuln",
+   "class": "mobile-storage"
+  },
+  "case-009": {
+   "label": "safe",
+   "original_id": "tx-origin-auth-safe",
+   "class": "access-control"
+  },
+  "case-010": {
+   "label": "vuln",
+   "original_id": "secondorder-vuln",
+   "class": "second-order"
+  },
+  "case-011": {
+   "label": "safe",
+   "original_id": "s3-public-policy-safe",
+   "class": "cloud-storage"
+  },
+  "case-012": {
+   "label": "safe",
+   "original_id": "ecrecover-zero-safe",
+   "class": "signature-verification"
+  },
+  "case-013": {
+   "label": "vuln",
+   "original_id": "tx-origin-auth-vuln",
+   "class": "access-control"
+  },
+  "case-014": {
+   "label": "vuln",
+   "original_id": "graphql-field-authz-vuln",
+   "class": "graphql-authz"
+  },
+  "case-015": {
+   "label": "safe",
+   "original_id": "decimal-mismatch-safe",
+   "class": "token-accounting"
+  },
+  "case-016": {
+   "label": "vuln",
+   "original_id": "rounding-direction-vuln",
+   "class": "vault-accounting"
+  },
+  "case-017": {
+   "label": "vuln",
+   "original_id": "xxe-vuln",
+   "class": "xxe"
+  },
+  "case-018": {
+   "label": "vuln",
+   "original_id": "negative-quantity-vuln",
+   "class": "quantity-validation"
+  },
+  "case-019": {
+   "label": "vuln",
+   "original_id": "ecrecover-zero-vuln",
+   "class": "signature-verification"
+  },
+  "case-020": {
+   "label": "safe",
+   "original_id": "image-proxy-ssrf-safe",
+   "class": "ssrf"
+  },
+  "case-021": {
+   "label": "vuln",
+   "original_id": "s3-public-policy-vuln",
+   "class": "cloud-storage"
+  },
+  "case-022": {
+   "label": "vuln",
+   "original_id": "export-idor-vuln",
+   "class": "authz"
+  },
+  "case-023": {
+   "label": "vuln",
+   "original_id": "oracle-heartbeat-vuln",
+   "class": "oracle-staleness"
+  },
+  "case-024": {
+   "label": "vuln",
+   "original_id": "host-header-cache-vuln",
+   "class": "cache-poisoning"
+  },
+  "case-025": {
+   "label": "vuln",
+   "original_id": "api-key-in-client-vuln",
+   "class": "secret-exposure"
+  },
+  "case-026": {
+   "label": "vuln",
+   "original_id": "deser-vuln",
+   "class": "deserialization"
+  },
+  "case-027": {
+   "label": "safe",
+   "original_id": "host-header-cache-safe",
+   "class": "cache-poisoning"
+  },
+  "case-028": {
+   "label": "safe",
+   "original_id": "inventory-oversell-safe",
+   "class": "inventory-logic"
+  },
+  "case-029": {
+   "label": "safe",
+   "original_id": "graphql-field-authz-safe",
+   "class": "graphql-authz"
+  },
+  "case-030": {
+   "label": "safe",
+   "original_id": "export-idor-safe",
+   "class": "authz"
+  },
+  "case-031": {
+   "label": "vuln",
+   "original_id": "otp-no-rate-limit-vuln",
+   "class": "rate-limiting"
+  },
+  "case-032": {
+   "label": "safe",
+   "original_id": "negative-quantity-safe",
+   "class": "quantity-validation"
+  },
+  "case-033": {
+   "label": "vuln",
+   "original_id": "graphql-delete-authz-vuln",
+   "class": "graphql-authz"
+  },
+  "case-034": {
+   "label": "vuln",
+   "original_id": "password-reset-token-vuln",
+   "class": "password-reset"
+  },
+  "case-035": {
+   "label": "vuln",
+   "original_id": "decimal-mismatch-vuln",
+   "class": "token-accounting"
+  },
+  "case-036": {
+   "label": "safe",
+   "original_id": "stale-oracle-safe",
+   "class": "oracle-staleness"
+  },
+  "case-037": {
+   "label": "safe",
+   "original_id": "graphql-delete-authz-safe",
+   "class": "graphql-authz"
+  },
+  "case-038": {
+   "label": "safe",
+   "original_id": "secondorder-safe",
+   "class": "second-order"
+  },
+  "case-039": {
+   "label": "safe",
+   "original_id": "price-tampering-safe",
+   "class": "price-integrity"
+  },
+  "case-040": {
+   "label": "safe",
+   "original_id": "password-reset-token-safe",
+   "class": "password-reset"
+  },
+  "case-041": {
+   "label": "vuln",
+   "original_id": "crlf-vuln",
+   "class": "crlf"
+  },
+  "case-042": {
+   "label": "safe",
+   "original_id": "rounding-direction-safe",
+   "class": "vault-accounting"
+  },
+  "case-043": {
+   "label": "safe",
+   "original_id": "otp-no-rate-limit-safe",
+   "class": "rate-limiting"
+  },
+  "case-044": {
+   "label": "vuln",
+   "original_id": "inventory-oversell-vuln",
+   "class": "inventory-logic"
+  },
+  "case-045": {
+   "label": "safe",
+   "original_id": "api-key-in-client-safe",
+   "class": "secret-exposure"
+  },
+  "case-046": {
+   "label": "vuln",
+   "original_id": "image-proxy-ssrf-vuln",
+   "class": "ssrf"
+  }
+ }
+}

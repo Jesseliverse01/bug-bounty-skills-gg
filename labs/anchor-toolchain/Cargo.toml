@@ -1,0 +1,35 @@
+[workspace]
+members = [
+    "programs/vault-vulnerable",
+    "programs/vault-safe",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+# Anchor 1.2.2 declares an MSRV of 1.89.0. This lab builds with the
+# pinned Rust 1.101.0 toolchain in rust-toolchain.toml instead, which
+# is the toolchain the other Rust labs in this repo already reuse.
+rust-version = "1.89.0"
+
+[workspace.dependencies]
+anchor-lang = "=1.2.2"
+
+# Anchor requires overflow checks in the release profile and refuses
+# to build a workspace without them. The rest follows the profile
+# `anchor init` generates for a LiteSVM workspace.
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+
+[profile.release.build-override]
+opt-level = 3
+incremental = false
+codegen-units = 1
+
+# The LiteSVM tests link the full Solana runtime into a host test
+# binary. Dropping debug info keeps that build inside a small
+# memory budget.
+[profile.dev]
+debug = 0

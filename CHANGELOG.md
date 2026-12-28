@@ -1,0 +1,64 @@
+# Changelog
+
+All notable changes to vulnexgg land here before a release tag is cut.
+Format follows Keep a Changelog. Versions follow the static X.Y.Z policy
+checked by release-qa/check.py.
+
+## [Unreleased]
+
+### Added
+- Thin `AGENTS.md` for Codex/GPT-class agents: preset routing,
+  gates that never get skipped, hard lines, verify commands.
+  Plus a blind benchmark pack: the 46 held-out vuln-vs-safe cases
+  with anonymized shuffled IDs and no label fields, answer key
+  kept outside the pack, scorer in `eval/blind_pack.py` gated
+  against the recorded baseline (detection 0.9565, false
+  positives 0.0435).
+- WSTG mapping skill: OWASP Web Security Testing Guide v4.2
+  categories mapped to existing Web2 lanes, versioned
+  citation format, coverage gaps stated plainly. IDs and
+  category names only, no guide text copied. Skills now 601.
+- Cloud companion service audit skill: tenancy isolation,
+  account and device binding, resale and transfer, relay
+  impersonation and SSRF into the LAN, backup and restore,
+  sharing links, and token lifecycle. No product names.
+  Skills now 600.
+- NAS and appliance hunting skill: generic lane for storage,
+  home-server, and router-class appliance OS, management API
+  and session, header and environment injection, package
+  ecosystem, remote-access relay, file services, discovery
+  protocols, and firmware update mechanism. No product
+  names. Skills now 599.
+- Technical maturity stack: CI matrix proposal, coverage, ruff, packaging
+  checks, dependency pins, compatibility check, observability, and
+  reproducible-build proof.
+- Proof capsule with machine oracle, OPPLAN/RoE dispatch, model-tier
+  routing, AI agent security testing lane.
+- Self-fingerprint check, attribution header discipline, Cairn-style
+  blackboard view, AutoCVE source-audit lane, detection-behavior skill.
+  Skills now 595.
+- Security-logging audit skill: events that must be logged,
+  sensitive data in logs, CRLF log injection, transactional
+  audit trails, correlation IDs. Skills now 596.
+- Whitebox coverage state machine with enforced coverage decisions,
+  privacy gateway tokenization before cloud models, attack path
+  possible vs evidence-backed labels, signed RoE hash-lock with an
+  MCP enforcement hook on every tool call, and a post-exploit
+  sandbox detection lane for local fixtures only. Skills now 598.
+- Skill tier report: 131 Tier A proven core, 464 Tier B coverage,
+  36 overlap pairs flagged for review. Nothing deleted.
+
+### Changed
+- Test coverage raised from 31 to 40 percent; coverage floor ratcheted
+  from 28 to 38.
+
+## [1.0.0]
+
+### Added
+- Cloud companion service audit skill: tenancy isolation,
+  account and device binding, resale and transfer, relay
+  impersonation and SSRF into the LAN, backup and restore,
+  sharing links, and token lifecycle. No product names.
+  Skills now 600.
+- 592 skills, hunt machine, MCP server, daemon, autonomous pentest loop,
+  dashboard, packet recorder, knowledge RAG, human report generator.

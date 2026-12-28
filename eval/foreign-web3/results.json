@@ -1,0 +1,380 @@
+{
+  "summary": {
+    "cases": 16,
+    "primary_recall": 0.9375,
+    "primary_hits": 15,
+    "label_precision": 0.8333,
+    "true_positive_labels": 25,
+    "false_positive_labels": 5,
+    "per_class_recall": {
+      "access-control": "3/4",
+      "flash-loan": "4/4",
+      "oracle-manipulation": "4/4",
+      "reentrancy": "4/4"
+    }
+  },
+  "rows": [
+    {
+      "id": "cream-2021-08",
+      "primary": "reentrancy",
+      "expected": [
+        "flash-loan",
+        "reentrancy"
+      ],
+      "detected": [
+        "flash-loan",
+        "oracle-manipulation",
+        "reentrancy"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "uniswapV2Call"
+        ],
+        "reentrancy": [
+          "hook:tokensReceived",
+          "tokensReceived-body-calls-state-changing"
+        ],
+        "oracle-manipulation": [
+          "swap+value-move-in-flash-flow"
+        ]
+      }
+    },
+    {
+      "id": "dforce-2023-02",
+      "primary": "reentrancy",
+      "expected": [
+        "flash-loan",
+        "oracle-manipulation",
+        "reentrancy"
+      ],
+      "detected": [
+        "flash-loan",
+        "oracle-manipulation",
+        "reentrancy"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "executeOperation",
+          "flashLoan",
+          "receiveFlashLoan",
+          "uniswapV2Call"
+        ],
+        "reentrancy": [
+          "fallback-body-calls-state-changing"
+        ],
+        "oracle-manipulation": [
+          "price-source:getUnderlyingPrice+value-move",
+          "swap+value-move-in-flash-flow"
+        ]
+      }
+    },
+    {
+      "id": "conic-2023-07",
+      "primary": "reentrancy",
+      "expected": [
+        "flash-loan",
+        "reentrancy"
+      ],
+      "detected": [
+        "flash-loan",
+        "oracle-manipulation",
+        "reentrancy"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "executeOperation",
+          "flashLoan",
+          "flashLoanSimple",
+          "receiveFlashLoan"
+        ],
+        "reentrancy": [
+          "hook:reenter_1,reenter_2,reenter_3",
+          "receive-body-calls-state-changing"
+        ],
+        "oracle-manipulation": [
+          "price-source:Oracle+value-move",
+          "swap+value-move-in-flash-flow"
+        ]
+      }
+    },
+    {
+      "id": "penpie-2024-09",
+      "primary": "reentrancy",
+      "expected": [
+        "flash-loan",
+        "reentrancy"
+      ],
+      "detected": [
+        "flash-loan",
+        "oracle-manipulation",
+        "reentrancy"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "flashLoan",
+          "receiveFlashLoan"
+        ],
+        "reentrancy": [
+          "custom-transfer+reward-claim"
+        ],
+        "oracle-manipulation": [
+          "price-source:exchangeRate+value-move",
+          "swap+value-move-in-flash-flow"
+        ]
+      }
+    },
+    {
+      "id": "harvest-2020-10",
+      "primary": "oracle-manipulation",
+      "expected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "detected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "uniswapV2Call"
+        ],
+        "oracle-manipulation": [
+          "swap+value-move-in-flash-flow"
+        ]
+      }
+    },
+    {
+      "id": "cream-2021-10",
+      "primary": "oracle-manipulation",
+      "expected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "detected": [
+        "flash-loan",
+        "oracle-manipulation",
+        "reentrancy"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "executeOperation",
+          "flashLoan",
+          "onFlashLoan"
+        ],
+        "reentrancy": [
+          "value-call-in-withdraw-no-guard"
+        ],
+        "oracle-manipulation": [
+          "price-source:pricePerShare+value-move",
+          "swap+value-move-in-flash-flow"
+        ]
+      }
+    },
+    {
+      "id": "bonq-2023-02",
+      "primary": "oracle-manipulation",
+      "expected": [
+        "oracle-manipulation"
+      ],
+      "detected": [
+        "oracle-manipulation"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "oracle-manipulation": [
+          "price-source:TellorFlex+value-move"
+        ]
+      }
+    },
+    {
+      "id": "uwulend-2024-06",
+      "primary": "oracle-manipulation",
+      "expected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "detected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "executeOperation",
+          "flashLoan",
+          "flashloan_value",
+          "onFlashLoan"
+        ],
+        "oracle-manipulation": [
+          "swap+value-move-in-flash-flow"
+        ]
+      }
+    },
+    {
+      "id": "polynetwork-2021-08",
+      "primary": "access-control",
+      "expected": [
+        "access-control"
+      ],
+      "detected": [
+        "access-control"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "access-control": [
+          "privileged-call:verifyHeaderAndExecuteTx"
+        ]
+      }
+    },
+    {
+      "id": "nomad-2022-08",
+      "primary": "access-control",
+      "expected": [
+        "access-control"
+      ],
+      "detected": [
+        "access-control"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "access-control": [
+          "privileged-call:process"
+        ]
+      }
+    },
+    {
+      "id": "templedao-2022-10",
+      "primary": "access-control",
+      "expected": [
+        "access-control"
+      ],
+      "detected": [
+        "access-control"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "access-control": [
+          "privileged-call:migrateStake"
+        ]
+      }
+    },
+    {
+      "id": "olympusdao-2022-10",
+      "primary": "access-control",
+      "expected": [
+        "access-control"
+      ],
+      "detected": [],
+      "primary_hit": false,
+      "sha256_match": true,
+      "evidence": {}
+    },
+    {
+      "id": "euler-2023-03",
+      "primary": "flash-loan",
+      "expected": [
+        "flash-loan"
+      ],
+      "detected": [
+        "flash-loan"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "executeOperation",
+          "flashLoan"
+        ]
+      }
+    },
+    {
+      "id": "beanstalk-2022-04",
+      "primary": "flash-loan",
+      "expected": [
+        "flash-loan"
+      ],
+      "detected": [
+        "access-control",
+        "flash-loan"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "executeOperation",
+          "flashLoan"
+        ],
+        "access-control": [
+          "unguarded-privileged-def:sweep"
+        ]
+      }
+    },
+    {
+      "id": "pancakebunny-2021-05",
+      "primary": "flash-loan",
+      "expected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "detected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "executeOperation",
+          "flashloan",
+          "pancakeCall"
+        ],
+        "oracle-manipulation": [
+          "price-source:getReserves+value-move",
+          "swap+value-move-in-flash-flow"
+        ]
+      }
+    },
+    {
+      "id": "inverse-2022-06",
+      "primary": "flash-loan",
+      "expected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "detected": [
+        "flash-loan",
+        "oracle-manipulation"
+      ],
+      "primary_hit": true,
+      "sha256_match": true,
+      "evidence": {
+        "flash-loan": [
+          "executeOperation",
+          "flashLoan"
+        ],
+        "oracle-manipulation": [
+          "price-source:latestAnswer+value-move",
+          "swap+value-move-in-flash-flow"
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

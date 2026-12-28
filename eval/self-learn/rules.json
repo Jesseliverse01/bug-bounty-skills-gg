@@ -1,0 +1,11 @@
+{
+  "note": "Backport bundle from machine/self_learn.py. Only rules whose Aha Cards passed human review and the backport gate (evidence, safe-twin, validation, held-out) land here. The eval runner loads these as extra sink/guard patterns.",
+  "backported_from_cards": [
+    "cors-policy|exact-allowlist-guard-unrecognized|membership test against a literal Set allowlist before the sink",
+    "oauth-flow|exact-allowlist-guard-unrecognized|membership test against a literal Set allowlist before the sink"
+  ],
+  "sink_patterns": [],
+  "guard_patterns": [
+    "new Set\\(\\[[^\\]]*\\]\\);.*?\\.has\\("
+  ]
+}

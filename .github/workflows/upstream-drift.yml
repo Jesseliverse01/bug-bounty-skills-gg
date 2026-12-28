@@ -1,0 +1,21 @@
+name: upstream-drift
+
+"on":
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  upstream-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Offline self-test
+        run: python tools-ci/update_upstreams.py --self-test
+      - name: Upstream drift report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools-ci/update_upstreams.py --json

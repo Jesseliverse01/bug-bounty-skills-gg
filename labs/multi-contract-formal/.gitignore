@@ -1,0 +1,7 @@
+out/
+cache/
+.deps
+corpus-*/
+medusa-corpus/
+crytic-export/
+slither_results.json

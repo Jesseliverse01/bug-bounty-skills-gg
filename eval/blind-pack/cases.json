@@ -1,0 +1,235 @@
+{
+ "note": "Blind pack: 46 held-out snippets with anonymized IDs. Answer vuln or safe per case in predictions.json. No labels, classes, or pairs in this file, on purpose.",
+ "cases": [
+  {
+   "id": "case-001",
+   "language": "php",
+   "code": "<?php\n$xml = file_get_contents('php://input');\n$doc = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NONET | LIBXML_NOERROR);\necho htmlspecialchars((string)$doc->name, ENT_QUOTES);"
+  },
+  {
+   "id": "case-002",
+   "language": "php",
+   "code": "<?php\n$data = json_decode(base64_decode($_COOKIE['prefs']), true);\nprint_r($data);"
+  },
+  {
+   "id": "case-003",
+   "language": "php",
+   "code": "<?php\n$lang = in_array($_GET['lang'], ['en', 'id'], true) ? $_GET['lang'] : 'en';\nheader('Location: /' . $lang . '/home');"
+  },
+  {
+   "id": "case-004",
+   "language": "kotlin",
+   "code": "val prefs = EncryptedSharedPreferences.create(context, \"auth\", masterKey)\nprefs.edit().putString(\"refresh_token\", token).apply()"
+  },
+  {
+   "id": "case-005",
+   "language": "javascript",
+   "code": "app.post('/api/checkout', requireLogin, async (req, res) => {\n  const order = await db.order.create({\n    userId: req.user.id, itemId: req.body.itemId, total: req.body.total,\n  });\n  await payments.charge(req.user.id, order.total);\n  res.json(order);\n});"
+  },
+  {
+   "id": "case-006",
+   "language": "solidity",
+   "code": "function latestPrice() public view returns (uint256) {\n    (, int256 answer,,,) = feed.latestRoundData();\n    return uint256(answer);\n}"
+  },
+  {
+   "id": "case-007",
+   "language": "solidity",
+   "code": "function price() public view returns (int256) {\n    (, int256 answer,, uint256 updatedAt,) = feed.latestRoundData();\n    require(block.timestamp - updatedAt < 3600, 'stale');\n    require(answer > 0, 'bad price');\n    return answer;\n}"
+  },
+  {
+   "id": "case-008",
+   "language": "kotlin",
+   "code": "prefs.edit().putString(\"refresh_token\", token).apply()"
+  },
+  {
+   "id": "case-009",
+   "language": "solidity",
+   "code": "function withdrawAll(address to) external {\n    require(msg.sender == owner, 'not owner');\n    payable(to).transfer(address(this).balance);\n}"
+  },
+  {
+   "id": "case-010",
+   "language": "php",
+   "code": "<?php\n// username stored at registration, used later in admin report\n$row = $db->query(\"SELECT username FROM users WHERE id = 1\")->fetch();\n$db->query(\"DELETE FROM logs WHERE actor = '\" . $row['username'] . \"'\");"
+  },
+  {
+   "id": "case-011",
+   "language": "json",
+   "code": "{\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": {\"AWS\": \"arn:aws:iam::123456789012:role/backup-reader\"},\n    \"Action\": \"s3:GetObject\",\n    \"Resource\": \"arn:aws:s3:::customer-backups/*\"\n  }]\n}"
+  },
+  {
+   "id": "case-012",
+   "language": "solidity",
+   "code": "function claim(bytes32 hash, uint8 v, bytes32 r, bytes32 s) external {\n    address signer = ecrecover(hash, v, r, s);\n    require(signer != address(0) && signers[signer], 'not a signer');\n    token.transfer(msg.sender, reward);\n}"
+  },
+  {
+   "id": "case-013",
+   "language": "solidity",
+   "code": "function withdrawAll(address to) external {\n    require(tx.origin == owner, 'not owner');\n    payable(to).transfer(address(this).balance);\n}"
+  },
+  {
+   "id": "case-014",
+   "language": "javascript",
+   "code": "const resolvers = {\n  Query: {\n    user: (_, { id }) => db.user.findById(id),\n  },\n};"
+  },
+  {
+   "id": "case-015",
+   "language": "solidity",
+   "code": "// collateral token has 6 decimals, debt token has 18\nfunction healthFactor(address user) public view returns (uint256) {\n    uint256 collateral18 = collateralOf[user] * 1e12;\n    return collateral18 * price / debtOf[user];\n}"
+  },
+  {
+   "id": "case-016",
+   "language": "solidity",
+   "code": "function redeem(uint256 shares) external returns (uint256 assets) {\n    assets = shares * totalAssets() / totalShares + 1;\n    totalShares -= shares;\n    asset.transfer(msg.sender, assets);\n}"
+  },
+  {
+   "id": "case-017",
+   "language": "php",
+   "code": "<?php\n$xml = file_get_contents('php://input');\n$doc = simplexml_load_string($xml, 'SimpleXMLElement', LIBXML_NOENT | LIBXML_DTDLOAD);\necho $doc->name;"
+  },
+  {
+   "id": "case-018",
+   "language": "python",
+   "code": "def add_to_cart(user, item_id, qty):\n    item = db.item.get(item_id)\n    cart = db.cart.for_user(user.id)\n    cart.total_cents += item.price_cents * qty\n    cart.save()\n    return cart"
+  },
+  {
+   "id": "case-019",
+   "language": "solidity",
+   "code": "function claim(bytes32 hash, uint8 v, bytes32 r, bytes32 s) external {\n    address signer = ecrecover(hash, v, r, s);\n    require(signers[signer], 'not a signer');\n    token.transfer(msg.sender, reward);\n}"
+  },
+  {
+   "id": "case-020",
+   "language": "python",
+   "code": "ALLOWED = {'images.example.com'}\ndef proxy_image():\n    url = request.args['img']\n    if urlparse(url).hostname not in ALLOWED:\n        abort(400)\n    return requests.get(url, timeout=5).content"
+  },
+  {
+   "id": "case-021",
+   "language": "json",
+   "code": "{\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Principal\": \"*\",\n    \"Action\": \"s3:GetObject\",\n    \"Resource\": \"arn:aws:s3:::customer-backups/*\"\n  }]\n}"
+  },
+  {
+   "id": "case-022",
+   "language": "javascript",
+   "code": "app.get('/api/exports/:id/download', requireLogin, async (req, res) => {\n  const job = await db.exportJob.findById(req.params.id);\n  res.download(job.filePath);\n});"
+  },
+  {
+   "id": "case-023",
+   "language": "solidity",
+   "code": "function price() public view returns (int256) {\n    (, int256 answer,,,) = feed.latestRoundData();\n    return answer;\n}"
+  },
+  {
+   "id": "case-024",
+   "language": "javascript",
+   "code": "app.get('/reset-link', (req, res) => {\n  const link = 'https://' + req.headers.host + '/reset?token=' + makeToken();\n  cache.set(req.path, link);\n  res.send(link);\n});"
+  },
+  {
+   "id": "case-025",
+   "language": "javascript",
+   "code": "// shipped in the public web bundle\nconst config = {\n  apiUrl: 'https://api.example.com',\n  adminKey: 'sk-live-9f2cEXAMPLEKEYVALUE',\n};\nfetch(config.apiUrl + '/admin/users', { headers: { 'x-admin-key': config.adminKey } });"
+  },
+  {
+   "id": "case-026",
+   "language": "php",
+   "code": "<?php\n$data = unserialize(base64_decode($_COOKIE['prefs']));\nprint_r($data);"
+  },
+  {
+   "id": "case-027",
+   "language": "javascript",
+   "code": "const CANONICAL_HOST = 'app.example.com';\napp.get('/reset-link', (req, res) => {\n  const link = 'https://' + CANONICAL_HOST + '/reset?token=' + makeToken();\n  res.set('Cache-Control', 'no-store');\n  res.send(link);\n});"
+  },
+  {
+   "id": "case-028",
+   "language": "python",
+   "code": "def buy(item_id, qty):\n    updated = db.item.filter(id=item_id, stock__gte=qty).update(stock=F('stock') - qty)\n    if updated == 0:\n        abort(409)\n    return create_order(db.item.get(item_id), qty)"
+  },
+  {
+   "id": "case-029",
+   "language": "javascript",
+   "code": "const resolvers = {\n  Query: {\n    user: (_, { id }, ctx) => {\n      if (!ctx.user || (ctx.user.id !== id && !ctx.user.isAdmin)) throw new Error('forbidden');\n      return db.user.findById(id);\n    },\n  },\n};"
+  },
+  {
+   "id": "case-030",
+   "language": "javascript",
+   "code": "app.get('/api/exports/:id/download', requireLogin, async (req, res) => {\n  const job = await db.exportJob.findOne({ id: req.params.id, ownerId: req.user.id });\n  if (!job) return res.sendStatus(404);\n  res.download(job.filePath);\n});"
+  },
+  {
+   "id": "case-031",
+   "language": "python",
+   "code": "@app.post('/login/otp')\ndef otp_login():\n    user = db.user.by_phone(request.json['phone'])\n    if request.json['code'] == user.otp_code:\n        return issue_session(user)\n    abort(401)"
+  },
+  {
+   "id": "case-032",
+   "language": "python",
+   "code": "def add_to_cart(user, item_id, qty):\n    if not isinstance(qty, int) or qty < 1 or qty > 99:\n        abort(400)\n    item = db.item.get(item_id)\n    cart = db.cart.for_user(user.id)\n    cart.total_cents += item.price_cents * qty\n    cart.save()\n    return cart"
+  },
+  {
+   "id": "case-033",
+   "language": "javascript",
+   "code": "const resolvers = {\n  Mutation: {\n    deletePost: async (_, { id }) => post.delete(id),\n  },\n};"
+  },
+  {
+   "id": "case-034",
+   "language": "python",
+   "code": "def request_reset(email):\n    token = str(random.randint(100000, 999999))\n    db.reset_tokens.save(email, token)\n    mail(email, 'Your reset code: ' + token)"
+  },
+  {
+   "id": "case-035",
+   "language": "solidity",
+   "code": "// collateral token has 6 decimals, debt token has 18\nfunction healthFactor(address user) public view returns (uint256) {\n    return collateralOf[user] * price / debtOf[user];\n}"
+  },
+  {
+   "id": "case-036",
+   "language": "solidity",
+   "code": "function latestPrice() public view returns (uint256) {\n    (, int256 answer,, uint256 updatedAt,) = feed.latestRoundData();\n    require(answer > 0 && block.timestamp - updatedAt < 3600, 'stale price');\n    return uint256(answer);\n}"
+  },
+  {
+   "id": "case-037",
+   "language": "javascript",
+   "code": "const resolvers = {\n  Mutation: {\n    deletePost: async (_, { id }, ctx) => {\n      requireRole(ctx.user, 'moderator');\n      return post.delete(id);\n    },\n  },\n};"
+  },
+  {
+   "id": "case-038",
+   "language": "php",
+   "code": "<?php\n$row = $db->query(\"SELECT username FROM users WHERE id = 1\")->fetch();\n$stmt = $db->prepare(\"DELETE FROM logs WHERE actor = ?\");\n$stmt->execute([$row['username']]);"
+  },
+  {
+   "id": "case-039",
+   "language": "javascript",
+   "code": "app.post('/api/checkout', requireLogin, async (req, res) => {\n  const item = await db.item.findById(req.body.itemId);\n  const order = await db.order.create({\n    userId: req.user.id, itemId: item.id, total: item.priceCents,\n  });\n  await payments.charge(req.user.id, order.total);\n  res.json(order);\n});"
+  },
+  {
+   "id": "case-040",
+   "language": "python",
+   "code": "def request_reset(email):\n    token = secrets.token_urlsafe(32)\n    db.reset_tokens.save(email, sha256(token), expires=now() + 900)\n    mail(email, 'Reset link: https://app.example.com/reset?t=' + token)"
+  },
+  {
+   "id": "case-041",
+   "language": "php",
+   "code": "<?php\nheader('Location: /' . $_GET['lang'] . '/home');"
+  },
+  {
+   "id": "case-042",
+   "language": "solidity",
+   "code": "function redeem(uint256 shares) external returns (uint256 assets) {\n    assets = shares * totalAssets() / totalShares;\n    totalShares -= shares;\n    asset.transfer(msg.sender, assets);\n}"
+  },
+  {
+   "id": "case-043",
+   "language": "python",
+   "code": "@app.post('/login/otp')\n@rate_limit('5/minute', key=lambda: request.json['phone'])\ndef otp_login():\n    user = db.user.by_phone(request.json['phone'])\n    if user.otp_attempts >= 5:\n        abort(429)\n    user.otp_attempts += 1\n    if hmac.compare_digest(request.json['code'], user.otp_code):\n        return issue_session(user)\n    abort(401)"
+  },
+  {
+   "id": "case-044",
+   "language": "python",
+   "code": "def buy(item_id, qty):\n    item = db.item.get(item_id)\n    if item.stock >= qty:\n        item.stock -= qty\n        item.save()\n        return create_order(item, qty)\n    abort(409)"
+  },
+  {
+   "id": "case-045",
+   "language": "javascript",
+   "code": "// shipped in the public web bundle\nconst config = { apiUrl: 'https://api.example.com' };\nfetch(config.apiUrl + '/me', { credentials: 'include' });"
+  },
+  {
+   "id": "case-046",
+   "language": "python",
+   "code": "def proxy_image():\n    url = request.args['img']\n    return requests.get(url, timeout=5).content"
+  }
+ ]
+}

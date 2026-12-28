@@ -1,0 +1,38 @@
+{
+  "target": "http://127.0.0.1:31991",
+  "checks": [
+    {
+      "id": "sqli-login",
+      "class": "SQL injection (login)",
+      "found": true,
+      "evidence": "control=401 payloads_that_logged_in=[\"' OR 1=1 --\", \"admin@lab.local'--\"]"
+    },
+    {
+      "id": "idor-bola",
+      "class": "IDOR / BOLA",
+      "found": true,
+      "evidence": "own=200 other_user=200 other_basket=200 noauth=401 leaked_user=True leaked_basket=True"
+    },
+    {
+      "id": "xss-reflected",
+      "class": "Reflected XSS",
+      "found": true,
+      "evidence": "status=200 content_type=text/html; charset=utf-8 payload_verbatim=True"
+    },
+    {
+      "id": "jwt-alg-none",
+      "class": "JWT alg confusion (none)",
+      "found": true,
+      "evidence": "control_garbage=401 forged_none=200 admin=True"
+    },
+    {
+      "id": "mass-assignment",
+      "class": "Mass assignment",
+      "found": true,
+      "evidence": "register=201 reg_role=admin me_status=200 me_role=admin me_balance=1000000"
+    }
+  ],
+  "found": 5,
+  "total": 5,
+  "detection_rate": 1.0
+}

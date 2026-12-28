@@ -1,0 +1,8 @@
+include README.md LICENSE LICENSES.md CHANGELOG.md pyproject.toml
+include release-qa/*.md release-qa/*.py release-qa/*.txt
+include tools-ci/*.py tools-ci/*.md tools-ci/*.yml
+recursive-include machine *.md *.sh *.json *.yaml
+global-exclude *.pyc
+prune machine/.cache
+prune skills
+prune docs

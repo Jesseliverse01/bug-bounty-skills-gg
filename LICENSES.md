@@ -1,0 +1,234 @@
+# Licenses
+
+This repo mixes original writing with skills written by other people. The licenses are not one thing, so this file says plainly what covers what.
+
+## The repo's own writing
+
+The MIT license in LICENSE covers the original content written for
+this repo: README.md, INDEX.md, SOUL.md, machine/, original labs/
+code, eval/, tools-ci/, and the curated skills marked original
+below. Nothing else.
+
+## The bundled skills
+
+Every skill group keeps the license it came with. The license file
+inside each group folder is the one that applies to that group.
+Counts are SKILL.md files per group, checked 2026-12-28, 595 total.
+
+- skills/agentic-bug-hunter/: 26 skills, MIT. Source: awarexone/Agentic-Bug-Hunter.
+- skills/anthropic-picks/: 63 skills, Apache-2.0. Source: mukul975/Anthropic-Cybersecurity-Skills.
+- skills/artex/: 4 skills, AGPL-3.0 upstream, pointer and own-written notes only; no AGPL code or text vendored. The same rule covers the BaaRai/ARTEX and failsafe-security/artex comparison behind machine/artex_delta.py and the electron-desktop-audit, homoglyph-identity-attacks, and greybox-source-review skills: ideas compared, writing original, nothing copied.
+- skills/auditors/: 109 skills from public auditor skill repos, each folder keeps its upstream license.
+- skills/bitsec/: 1 skill. Corpus metadata CC BY 4.0 with attribution to Dickson Wu; quoted finding text remains the publishers' copyright; dataset fetched locally, never committed.
+- skills/claude-bughunter/: 89 skills, MIT code and CC BY 4.0 skill content. Source: elementalsouls/Claude-BugHunter.
+- skills/curated/: 61 skills, original MIT writing for this repo, except humanizer below and adapted skills noted in this file.
+- skills/curated/humanizer/: humanizer v5.0.2, MIT, Copyright (c) Siqi Chen. Source: https://github.com/blader/humanizer . Imported verbatim with its LICENSE and used for report prose. It removes AI writing patterns; it does not promise any detector result.
+- skills/cyfrin/: 3 skills, AGPL-3.0 license copied in-folder. Source: Cyfrin/solskill.
+- skills/osmedeus-expert/: 1 skill, MIT. Source: j3ssie/osmedeus.
+- skills/pashov/: 5 skills, MIT. Source: pashov/skills.
+- skills/quillshield/: 9 skills, upstream license in-folder.
+- skills/securitytesting/: 1 skill, no license file upstream; reproduced with attribution, not relicensed. Source: The-XSS-Rat/SecurityTesting.
+- skills/tools-skills/: 2 skills, own-written usage notes for external tools.
+- skills/trailofbits/: 98 skills, CC-BY-SA-4.0, license copied in-folder. Source: trailofbits/skills.
+- skills/unboundcompute/: 30 skills, MIT, license in-folder. Source: UnboundCompute/security-agent-skills.
+- skills/web3/: 12 skills, own-written and adapted material, licenses in-folder where upstream applies.
+- skills/zazy-picks/: 78 adapted skills, MIT. Source: AnandJogawade/Zazy-Pentest-Plugin-for-Claude; see CURATION.md in the folder.
+
+No skill was relicensed. Upstream groups are copies of the saved
+versions with their license files, apart from frontmatter name
+prefixes and source notes recorded in this file.
+
+- skills/curated/agent-scope-safety/, crew-hunt-orchestration/,
+  hunt-playbook-phases/, skill-tool-retrieval/: original writing for
+  this repo, adapted from concepts in GH05TCREW/pentestagent (MIT):
+  playbook phase structure, crew orchestration, MCP RAG tool
+  selection, and scope-validation security test cases. No upstream
+  code or prompt text is reproduced. Source:
+  https://github.com/GH05TCREW/pentestagent
+
+- skills/curated/methodology-mapping-report/, hunt-coverage-ledger/,
+  asset-relatedness-triage/, recon-accuracy-quality/ and
+  machine/attack-graph.py, machine/vault.py, machine/scopeguard.py:
+  original writing/code for this repo, adapted from concepts in the
+  dsh-redteam plugin ecosystem for DeepSeek Harness (MIT):
+  sm0k3net/dsh-redteam (attack graph, evidence vault, scope enforced
+  in code, methodology knowledge base), Jueze-2019/dsh-redteam-mode
+  (asset fact store, role split), SeaOf0/dsh-redteam-model (mode
+  presets, asset mapping). No upstream code or prompt text is
+  reproduced.
+
+## Tools and frameworks
+
+No third-party tool or framework code is vendored in this repo.
+machine/install.sh installs external tools locally; each keeps its
+upstream license. AGPL and GPL tools (for example kiterunner,
+bbot, TruffleHog) run as standalone tools and are never folded
+into the MIT writing here. The platform modules in machine/
+(dashboard, packet recorder, human report, AI-slop lint, knowledge
+RAG, CLI) are original MIT code written for this repo. ARTEX and
+AntiFox were reviewed at idea level only; no AGPL code or text
+from either is used.
+
+## 9.9 additions (2026-12-27)
+
+- `labs/zkbugs-subset/`: case files MIT, source zksecurity/zkbugs; license file included in the folder. README/cases.json are original.
+- `skills/curated/sui-move-security/`: adapted from MystenLabs/skills and MystenLabs/sui, Apache-2.0; license file included in the folder, changes noted in the skill.
+- `skills/zazy-picks/`: adapted skills, MIT, source AnandJogawade/Zazy-Pentest-Plugin-for-Claude (Copyright (c) 2026 Anand Jogawade); see CURATION.md in the folder.
+- `skills/curated/mobile-mastg-checklist/`: adapted from OWASP MASTG, CC-BY-SA 4.0; share-alike applies to that adaptation.
+- `labs/ovaa/`: pointer/subset notes, BSD-2-Clause, source oversecured/ovaa (Oversecured Inc); no APK/source vendored.
+- `machine/web3/properties/`, `eval/`: original MIT writing. Property patterns inspired by crytic/properties (AGPL-3.0); no AGPL code copied. Eval pointers to paradigmxyz/evmbench and SunWeb3Sec/DeFiHackLabs (Apache-2.0); no upstream code vendored.
+- External tools installed by `machine/install.sh`, not vendored: kiterunner (AGPL-3.0, assetnote), gitleaks (MIT), clairvoyance (Apache-2.0), graphql-cop (MIT). TruffleHog (AGPL-3.0) is a pointer only; live credential verification is never run by default.
+- Scopeguard DNS-rebinding guard: concept after nccgroup/singularity (MIT); original implementation.
+- BlitzStrike (shinthink/blitzstrike, MIT): installed from the official
+  npm package pinned at 2.4.198 by `machine/install.sh`, outside this
+  repo; no upstream code vendored. `skills/tools-skills/blitzstrike/`,
+  `skills/curated/validation-gate/`, `machine/validation_gate.py` and
+  `eval/vuln-safe/` are original writing/code adapting its concepts:
+  validation before report, negative control, kill-list, and labelled
+  vuln/safe bench pairs. No upstream case text or prompt text copied.
+- `skills/curated/hunt-orchestrator/`, `critical-hypothesis-engine/`,
+  `peer-review-gate/`, `machine/hunt.py`, `machine/hypothesis.py`,
+  `machine/peer_review.py`, `machine/manifest.py`, and the original labs
+  under `labs/zk-proof/`, `labs/move-proof/`, and `labs/mobile-proof/`:
+  original MIT writing and code for this repo. Echidna, Medusa, and
+  crytic-compile are external tools installed locally, not vendored.
+- `skills/unboundcompute/`: 30 skills selectively imported from
+  UnboundCompute/security-agent-skills, MIT, license included in the
+  folder. Skill names carry an `unbound-` prefix in frontmatter to avoid
+  collisions, and each imported skill notes its source.
+- `skills/anthropic-picks/abusing-shadow-credentials-for-privesc/`,
+  `performing-kubernetes-etcd-security-assessment/`, and
+  `securing-agentic-ai-tool-invocation/`: delta picks from
+  mukul975/Anthropic-Cybersecurity-Skills, Apache-2.0.
+- `skills/curated/authorized-credential-exposure/`: original MIT writing.
+  No credential dump, stealer log, payload, or wordlist material was
+  imported from unlicensed sources.
+- `skills/curated/contest-platform-playbook/`,
+  `deployment-config-audit/`, `solana-anchor-deep/`,
+  `l2-rollup-security/`, `uniswap-v4-hooks/`, `formal-spec-adequacy/`,
+  `move-aptos-sui-deep/`, `consensus-crypto-implementation/`, and
+  `browser-wallet-extension/`, and `soroban-stylus-fhe/`: original MIT synthesis written for this
+  repo after reviewing public platform terms and auditor material.
+  AGPL, GPL, and unlicensed sources were used as pointers and
+  idea-mining only; no upstream text or code was vendored. Trident,
+  Crucible, and similar tools are external, not vendored.
+
+## Loop, gateway, corpus, and scanner additions (2026-12-28)
+
+Four upstreams were reviewed and adapted by concept. No upstream
+code, prompt text, playbooks, or dataset rows were vendored.
+
+- scottfalconer/self-learning-skills (MIT, Copyright (c) 2025
+  Scott Falconer): Aha Cards, dedupe key,
+  proposed/accepted/backported lifecycle, negative knowledge, and
+  the auditable backport bundle, adapted in
+  `machine/self_learn.py`, `eval/self-learn/`, and
+  `skills/curated/self-learning-eval-loop/`. The vendor script,
+  popularity scoring, and auto-apply were not taken.
+  Source: https://github.com/scottfalconer/self-learning-skills
+- DicksonWu654/web3-audit-corpus v1.3.0, reviewed through the
+  Bitsec-AI/web3-audit-corpus fork: upstream code MIT (Copyright
+  (c) 2026 Dickson Wu), derived metadata and annotations CC BY
+  4.0 with attribution "Web3 Audit Corpus, Dickson Wu,
+  https://github.com/DicksonWu654/web3-audit-corpus", quoted
+  finding titles and text remain the publishers' copyright. The
+  dataset is fetched locally by `machine/fetch_bitsec_corpus.py`
+  into a gitignored cache with checksum verification against
+  `machine/bitsec-manifest.json`; no dataset, titles, or finding
+  text are committed here. Neighbour results are shown locally
+  with firm, severity, project, and source URL.
+- Monesgoda/AgntX-Hunter (MIT, Copyright (c) 2026 mones goda
+  mohamed): four patterns adapted as original code and prose, the
+  fenced probe gateway with receipts (`machine/probe.py`),
+  exact-endpoint scope intersection (`machine/scopeguard.py`),
+  two-tier validation labels (`machine/validation_gate.py`), and
+  role write asymmetry with hash-bound approval
+  (`skills/curated/crew-hunt-orchestration/`,
+  `skills/curated/peer-review-gate/`). The framework, agents, and
+  playbooks were not taken.
+  Source: https://github.com/Monesgoda/AgntX-Hunter
+- NVIDIA/SkillSpector v2.14.0 (Apache-2.0): external static
+  scanner installed locally by `machine/skill_scan.py` into a
+  gitignored cache, never vendored. The reviewed false-positive
+  baseline in `machine/skillspector-baseline.yaml` is original
+  writing for this repo. Raw scan reports stay in the cache and
+  are not committed.
+  Source: https://github.com/NVIDIA/SkillSpector
+- 0x4m4/hexstrike-ai (MIT, Copyright (c) 2026 Muhammad Osama
+  (0x4m4)): compared against `machine/hypothesis.py` and
+  `machine/attack-graph.py`, which already rank hypotheses with
+  reasons and hold the attack graph. Only the missing deltas were
+  adapted as original code in `machine/chain_plan.py`:
+  technology fingerprint routing to test classes, chain planning
+  with dependency order, compound probability, and critical-path
+  time, and offline CVSS 3.1 scoring with structured CVE
+  enrichment. The MCP framework, server, tool list, and attack
+  pattern lists were not taken or installed.
+  Source: https://github.com/0x4m4/hexstrike-ai
+- AntiFox (AGPL-3.0): idea-level review only. No AntiFox code or
+  text is used anywhere in this repo, and nothing here is
+  AGPL-licensed. Own-written implementations of three ideas live
+  in `machine/evidence.py`: evidence steps auto-linked to their
+  request/response packet files with hashes, a kill-chain
+  delivery table in the finding summary, and structured
+  CVSS/impact/fix enrichment. The dual-graph idea was not taken;
+  `machine/attack-graph.py` already covers it.
+
+- 0xSteph/pentest-ai (MIT): proof capsule and machine oracle
+  pattern adapted as original code in `machine/proof_capsule.py`.
+  The scanner framework was not taken.
+  Source: https://github.com/0xSteph/pentest-ai
+- BitterSecurity/Decepticon (Apache-2.0): OPPLAN/RoE artifact,
+  fresh-context objective dispatch, model-tier routing, and
+  attack-defend-verify loop adapted as original code in
+  `machine/opplan.py`. C2, lateral movement, and the platform
+  stack were not taken.
+  Source: https://github.com/BitterSecurity/Decepticon
+- 0sec-labs/0security (Apache-2.0, enterprise folder excluded):
+  AI agent testing lanes and changed-verdict eval comparison
+  adapted as original prose in
+  `skills/curated/ai-agent-security-testing/` and original code
+  in `machine/opplan.py`. No enterprise content used.
+  Source: https://github.com/0sec-labs/0security
+
+- LOLAOFs catalog (lolaofs.htora.dev): public defender catalog
+  of agentic offensive frameworks read for pattern ideas only.
+  No indicator data copied. Own-written implementations:
+  `machine/self_fingerprint.py` (own-traffic artifact check),
+  attribution discipline in `machine/opplan.py` and
+  `machine/probe.py`, Cairn-style OODA blackboard view in
+  `machine/autonomous.py`, and original prose in
+  `skills/curated/autocve-source-audit/` and
+  `skills/curated/detection-behavior/`.
+  Source: https://lolaofs.htora.dev/
+
+- hadriansecurity/openhack (MIT): whitebox state machine and
+  coverage-decision pattern adapted as original code in
+  `machine/whitebox_run.py` and original prose in
+  `skills/curated/whitebox-coverage-run/`.
+  Source: https://github.com/hadriansecurity/openhack
+- ASCIT31/Dark-Moon (AGPL-3.0): privacy gateway and attack path
+  labeling read as ideas only. No code or text taken.
+  `machine/privacy_gateway.py` and `machine/attack_path.py` are
+  original implementations. Its autonomous exploit chain and
+  Docker host privileges were not taken.
+  Source: https://github.com/ASCIT31/Dark-Moon
+- s-b-repo/openhack (MIT): signed RoE hash-lock and per-tool-call
+  enforcement hook adapted as original code in `machine/opplan.py`
+  and `machine/mcp_server.py`. Post-exploit and C2 integrations
+  were not taken; the sandbox lane in
+  `machine/sandbox_postexploit.py` is detection and hardening
+  checks against local fixtures only.
+  Source: https://github.com/s-b-repo/openhack
+
+- lufox-digital/security-audit-skill: security-logging reference
+  read for the gap it pointed at. Its content is CC-BY-SA-4.0, so
+  nothing was copied. `skills/curated/security-logging-audit/` is
+  original prose written for this repo.
+  Source: https://github.com/lufox-digital/security-audit-skill
+
+- OWASP Web Security Testing Guide (WSTG) v4.2, OWASP
+  Foundation, CC-BY-SA-4.0: category codes and test IDs used
+  as identifiers in `skills/curated/wstg-mapping/`. No guide
+  prose copied; the mapping and citation rules are original.
+  Source: https://github.com/OWASP/wstg

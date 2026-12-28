@@ -1,0 +1,16 @@
+{
+  "note": "Recorded with update_upstreams.py --record-baseline-synced after reviewing upstream drift. Only in-sync upstreams are baselined; drifted ones stay unbaselined until a human decides. Recording a baseline imports nothing.",
+  "recorded_at": "2026-12-27",
+  "upstreams": {
+    "Cyfrin/solskill": {
+      "branch": "main",
+      "sha": "d17bda028df073c61711a1fe156b5ca5dea91642",
+      "skill_count": 3
+    },
+    "pashov/skills": {
+      "branch": "main",
+      "sha": "e0a38a6910f754b752559ece28741fcc5c1e8934",
+      "skill_count": 5
+    }
+  }
+}

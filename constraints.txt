@@ -1,0 +1,9 @@
+# Constraints for reproducible dev installs. Keep in sync with
+# requirements-dev.txt and [project.optional-dependencies] dev.
+build==1.6.1
+coverage==7.18.1
+packaging==26.4
+pip-audit==2.10.1
+ruff==0.17.8
+setuptools==84.2.1
+tomli==2.5.0

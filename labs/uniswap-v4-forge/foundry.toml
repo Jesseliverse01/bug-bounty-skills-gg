@@ -1,0 +1,17 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+cache_path = "cache"
+solc = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+# Dependencies live outside the repo; run.sh clones them pinned into
+# a cache directory and symlinks .deps to it. Nothing under .deps is
+# vendored or committed.
+remappings = [
+    "v4-core/=.deps/v4-core/",
+    "forge-std/=.deps/forge-std/src/",
+    "solmate/=.deps/solmate/",
+]

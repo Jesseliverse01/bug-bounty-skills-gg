@@ -1,0 +1,17 @@
+{
+  "note": "Every dev failure case plus its twin. A learned rule that regresses any of these is rejected.",
+  "case_ids": [
+    "cors-credentials-safe",
+    "cors-credentials-vuln",
+    "oauth-redirect-uri-safe",
+    "oauth-redirect-uri-vuln",
+    "proto-safe",
+    "proto-vuln",
+    "uninitialized-proxy-safe",
+    "uninitialized-proxy-vuln",
+    "websocket-origin-safe",
+    "websocket-origin-vuln",
+    "wrongsanitizer-safe",
+    "wrongsanitizer-vuln"
+  ]
+}

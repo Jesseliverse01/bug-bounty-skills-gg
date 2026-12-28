@@ -1,0 +1,25 @@
+name: upstream-drift
+
+# Report only. This job never imports upstream content; it prints
+# the drift report so a human decides what, if anything, to copy in.
+# Copy to .github/workflows/upstream-drift.yml to enable.
+
+"on":
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  upstream-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Offline self-test
+        run: python tools-ci/update_upstreams.py --self-test
+      - name: Upstream drift report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools-ci/update_upstreams.py --json

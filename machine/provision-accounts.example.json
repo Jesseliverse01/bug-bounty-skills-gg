@@ -1,0 +1,54 @@
+{
+    "_comment": "Copy outside the repo and edit. auth_mode is password, magic_link, or oauth. Secrets never go in this file: the IMAP password comes from the environment variable named by password_env, and a provider password is never stored.",
+    "auth_mode": "password",
+    "base_url": "https://target.example",
+    "captcha": {
+        "enabled": true,
+        "field": "g-recaptcha-response",
+        "max_attempts_per_role": 8,
+        "solved_token_context": "signup",
+        "solved_token_env": "GG_CAPTCHA_TOKEN"
+    },
+    "email_alias_template": "you+{role}@example.com",
+    "endpoints": {
+        "alternate_signup": "/api/register",
+        "login": "/api/login",
+        "magic_link": "/auth/magic-link",
+        "me": "/api/me",
+        "signup": "/api/signup",
+        "verify": "/api/verify-email"
+    },
+    "fields": {
+        "email": "email",
+        "name": "name",
+        "password": "password",
+        "username": "username"
+    },
+    "inbox": {
+        "type": "manual"
+    },
+    "inbox_imap_example": {
+        "host": "imap.example.com",
+        "mailbox": "INBOX",
+        "password_env": "GG_INBOX_PASSWORD",
+        "port": 993,
+        "ssl": true,
+        "type": "imap",
+        "username": "you@example.com"
+    },
+    "inbox_local_dir_example": {
+        "path": "~/workspace/hunt-machine/inbox/target",
+        "type": "local_dir"
+    },
+    "inbox_wait_attempts": 6,
+    "max_accounts": 2,
+    "oauth": {
+        "authorize_url": "https://provider.example/oauth/authorize?client_id=YOUR_CLIENT_ID&response_type=code&redirect_uri=https://target.example/oauth/callback&scope=openid%20email",
+        "provider_name": "example"
+    },
+    "program_allows_security_testing": false,
+    "program_allows_test_accounts": true,
+    "rate_limit_seconds": 5,
+    "scope_file": "~/workspace/hunt-machine/scope/target.txt",
+    "state_dir": "~/workspace/hunt-machine/accounts/target"
+}
