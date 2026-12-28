@@ -4,13 +4,55 @@ name: validate
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate skills and counts
+        run: python tools-ci/validate.py
+      - name: Python 3.10 compatibility floor
+        run: python tools-ci/compat_check.py
+      - name: Machine tests and release-qa
+        run: python tools-ci/run_tests.py
+
+  quality:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate skills
-        run: python tools-ci/validate.py
+      - name: Install pinned dev toolchain
+        run: pip install -r requirements-dev.txt -c constraints.txt
+      - name: Lint
+        run: ruff check machine tools-ci release-qa
+      - name: Format check
+        run: >-
+          ruff format --check machine/observability.py
+          machine/vulnexgg_cli.py machine/tests/test_maturity.py
+          tools-ci/run_tests.py tools-ci/compat_check.py
+          tools-ci/check_wheel.py tools-ci/repro_build.py
+          tools-ci/audit_deps.py
+      - name: Coverage
+        run: python tools-ci/run_tests.py --coverage
+      - name: Release metadata
+        run: python release-qa/check.py
+      - name: Wheel and sdist contents
+        run: python tools-ci/check_wheel.py
+      - name: Reproducible build
+        run: python tools-ci/repro_build.py
+      - name: Dependency audit
+        run: python tools-ci/audit_deps.py
+      - name: Docs build check
+        run: python tools-ci/build_docs.py --check
