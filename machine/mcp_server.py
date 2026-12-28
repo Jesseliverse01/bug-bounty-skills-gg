@@ -34,6 +34,7 @@ import platform_dedup  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
+import quantum_audit  # noqa: E402
 import race as race_mod  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
@@ -200,6 +201,19 @@ TOOLS = {
     "hunt_record": (lambda a: _hunt_record(a),
                     ["state", "episodic", "ledger", "verdict",
                      "bug_class"]),
+    "quantum_detect": (lambda a: quantum_audit.detect_surface(
+        a.get("text", "")), []),
+    "quantum_check": (lambda a: quantum_audit.audit(a["spec"]),
+                      ["spec"]),
+    "quantum_mutate": (lambda a: quantum_audit.mutation_sweep(
+        a.get("parameter_set", "ML-DSA-44")), []),
+    "quantum_wycheproof": (
+        lambda a: quantum_audit.wycheproof_gate(a["document"]),
+        ["document"]),
+    "quantum_tvla": (lambda a: quantum_audit.tvla(
+        a["a"], a["b"], a.get("threshold", 4.5)), ["a", "b"]),
+    "quantum_cbom": (lambda a: quantum_audit.cbom_readiness(
+        a["inventory"]), ["inventory"]),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

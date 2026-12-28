@@ -14,6 +14,10 @@ kalil0321/reverse-api-engineer (MIT) behind machine/har_client.py
 and the reverse-api-hunting skill; hindsightai/hindsight (MIT)
 behind machine/episodic_memory.py; NVIDIA/NOCA (Apache-2.0)
 behind machine/approval_replay.py. No code or text copied.
+Wycheproof (Google, Apache-2.0): the vector-file format behind
+the machine/quantum_audit.py runner gate; no vector data is
+vendored, supply your own checkout. PQClean is archived
+upstream and is not used.
 
 ## The bundled skills
 

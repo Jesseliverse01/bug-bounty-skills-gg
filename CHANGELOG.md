@@ -7,6 +7,31 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Quantum security machine (`machine/quantum_audit.py`): the
+  post-quantum lane is callable, not just readable. Surface
+  detection for ML-DSA, ML-KEM, SLH-DSA, hybrid schemes,
+  parameter sets, and pre-standard names in text or a source
+  tree; implementation checks for exact FIPS 203/204/205
+  lengths, canonical encoding shape, context-string binding,
+  signed-message field coverage, parameter-set downgrade, and
+  hybrid leg removal; and a mutation harness generalized from
+  the signature-vault lab (truncate, extend, flip, context-swap,
+  field-swap, downgrade, leg-drop) with safe and vulnerable
+  shapes side by side. One audit call returns a verdict with the
+  checks-not-run denominator named. The skill router lifts the
+  quantum lane automatically, MCP grows to 72 tools
+  (`quantum_detect`, `quantum_check`, `quantum_mutate`,
+  `quantum_wycheproof`, `quantum_tvla`, `quantum_cbom`, still
+  no submit tool), and `labs/quantum-audit/` carries vulnerable
+  and safe fixtures. Deep-dive delta folded in: Wycheproof
+  PQC vector runner gate (Apache-2.0 format attribution, no
+  vectors vendored, SLH-DSA coverage labelled NOT RUN), TVLA
+  constant-time lane with the 4.5 t-statistic gate and the
+  KyberSlash/GoFetch taxonomy, hybrid downgrade probe plan,
+  CBOM quantum-readiness scoring with migration queue, formal
+  verification checklist in the mlkem-native/mldsa-native
+  shape, and a fault taxonomy. PQClean is archived upstream
+  and skipped.
 - Solana signature vault lane: curated own-written
   `solana-signature-vault-audit` skill (ML-DSA-44/FIPS 204
   verification at crate level, pinocchio hand-written account

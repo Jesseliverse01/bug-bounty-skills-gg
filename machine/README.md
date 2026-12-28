@@ -134,6 +134,30 @@ Recon finds doors, these knock. In-scope targets and accounts you own only.
   Triage and classification only, no weaponization. Skill:
   `skills/curated/browser-fuzzing-hunting/`. Lab:
   `labs/browser-fuzzing/`.
+- `quantum_audit.py`: post-quantum audit machine, callable
+  instead of read-only knowledge. Detects ML-DSA, ML-KEM,
+  SLH-DSA, hybrid schemes, parameter sets, and pre-standard
+  names in text or a source tree; checks exact FIPS 203/204/205
+  key, signature, and ciphertext lengths, canonical encoding
+  shape, context-string binding, signed-message field coverage,
+  parameter-set downgrade, and hybrid leg removal; and runs a
+  mutation sweep (truncate, extend, flip, context-swap,
+  field-swap, downgrade, leg-drop) against safe and vulnerable
+  verifier shapes. One `audit` call returns a verdict with the
+  checks-not-run denominator named. Also folded in: a
+  Wycheproof PQC vector runner gate (ML-KEM/ML-DSA supported,
+  SLH-DSA coverage labelled NOT RUN, Apache-2.0 attribution, no
+  vectors vendored), a TVLA constant-time lane gated at
+  |t| > 4.5 with the KyberSlash/GoFetch taxonomy, a hybrid
+  downgrade probe plan, CBOM readiness scoring with a migration
+  queue, a formal-verification checklist in the
+  mlkem-native/mldsa-native shape, and a fault taxonomy.
+  PQClean is archived upstream and skipped. The skill router
+  lifts the quantum lane automatically when the surface
+  appears. Skills:
+  `skills/curated/quantum-security-hunting/`,
+  `skills/curated/solana-signature-vault-audit/`. Lab:
+  `labs/quantum-audit/`.
 - `dupe_predict.py`: local semantic dupe scoring, offline and
   deterministic. Word TF-IDF, a root-cause concept ontology (so
   paraphrases converge), and character trigrams blend over the
@@ -520,4 +544,4 @@ formerly lab-only modules to hunt phases, code skill routing
 scored by preset membership and measured depth, and preset
 reference validation. hunt.py enforces the honesty and
 platform-dedup gates at phase advance; MCP exposes the core
-lanes (66 tools, still no submit tool).
+lanes (72 tools, still no submit tool).

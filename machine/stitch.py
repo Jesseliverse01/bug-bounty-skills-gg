@@ -80,7 +80,20 @@ LANE_REGISTRY = {
                        "phase": "hunt",
                        "purpose": "adaptive rate limit, session "
                                   "health, SSO storageState"},
+    "quantum_audit": {"module": "machine/quantum_audit.py",
+                      "phase": "hunt",
+                      "purpose": "post-quantum surface detection, "
+                                 "parameter-set and hybrid "
+                                 "checks, mutation harness"},
 }
+
+# A quantum surface lifts its lane automatically; the agent does
+# not have to remember the skill names.
+QUANTUM_TERMS = ("quantum", "ml-dsa", "ml-kem", "slh-dsa",
+                 "fn-dsa", "dilithium", "kyber", "sphincs",
+                 "falcon", "post-quantum")
+QUANTUM_SKILLS = ("quantum-security-hunting",
+                  "consensus-crypto-implementation")
 
 PHASE_KEYWORDS = {
     "scope": ("scope", "program", "trust", "fee", "contest"),
@@ -311,6 +324,13 @@ def route_skills(phase, surface="", limit=15, root=None):
         if meta["group"] == "curated":
             score += 5
             reasons.append("curated")
+        if any(t in surface.lower() for t in QUANTUM_TERMS) and (
+                name in QUANTUM_SKILLS
+                or (name == "solana-signature-vault-audit"
+                    and any(w in surface.lower() for w in
+                            ("solana", "pinocchio", "vault")))):
+            score += 60
+            reasons.append("quantum-lane")
         score += {"deep": 6, "standard": 3, "thin": 0}[meta["depth"]]
         if score > 0:
             scored.append({"name": name, "score": score,

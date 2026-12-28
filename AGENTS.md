@@ -10,7 +10,12 @@ only says where to start and which gates never get skipped.
   `skills/curated/bug-bounty-preset-gacor/SKILL.md` and let it route
   by phase, ten to fifteen skills at a time.
 - Hunts run through `machine/hunt.py`. The MCP server is
-  `machine/mcp_server.py` (66 tools, no submit tool, on purpose).
+  `machine/mcp_server.py` (72 tools, no submit tool, on purpose).
+- Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
+  `machine/quantum_audit.py` before deep reading. It detects the
+  surface, checks parameter sets, binding, downgrade, and hybrid
+  legs, and sweeps mutations; the router lifts the quantum lane
+  on its own.
 - Repo map: `INDEX.md`. Machine map: `machine/README.md`.
   Eval map: `eval/README.md`.
 

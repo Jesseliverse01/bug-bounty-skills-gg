@@ -208,6 +208,12 @@ Route by signal:
   `move-aptos-sui-deep`, `solana-anchor-deep`,
   `solana-signature-vault-audit` for signature-gated Solana vaults
   (dual Ed25519 plus ML-DSA, pinocchio, sysvar introspection),
+  `quantum-security-hunting` for any post-quantum surface
+  (ML-DSA, ML-KEM, SLH-DSA, hybrid schemes); run
+  `machine/quantum_audit.py` first, it detects the surface,
+  checks parameter sets, context and message binding, downgrade
+  and hybrid leg removal, and sweeps mutations before deep
+  reading starts,
   `l2-rollup-security`,
   `uniswap-v4-hooks`, `consensus-crypto-implementation`, `soroban-stylus-fhe`,
   `bytecode-reverse`, and `offchain-keeper-relayer`
