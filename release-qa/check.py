@@ -9,8 +9,30 @@ except ModuleNotFoundError:  # Python 3.10 floor
     import tomli as tomllib
 from pathlib import Path
 
-from packaging.specifiers import InvalidSpecifier, SpecifierSet
-from packaging.utils import InvalidName, canonicalize_name
+try:
+    from packaging.specifiers import InvalidSpecifier, SpecifierSet
+    from packaging.utils import InvalidName, canonicalize_name
+except ModuleNotFoundError:  # bare CI matrix job, no deps installed
+    class InvalidSpecifier(Exception):
+        pass
+
+    class InvalidName(Exception):
+        pass
+
+    def canonicalize_name(value, validate=False):
+        if validate and not re.fullmatch(
+            r"[A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9._-]*[A-Za-z0-9]", value
+        ):
+            raise InvalidName(value)
+        return re.sub(r"[-_.]+", "-", value).lower()
+
+    def SpecifierSet(value):
+        plain = r"(===|<=|>=|<|>|~=)\s*[A-Za-z0-9][A-Za-z0-9.+!_-]*"
+        star = r"(==|!=)\s*[A-Za-z0-9][A-Za-z0-9.*+!_-]*"
+        clause = f"({plain}|{star})"
+        if not re.fullmatch(clause + r"(\s*,\s*" + clause + r")*", value.strip()):
+            raise InvalidSpecifier(value)
+        return value
 
 
 def validate(doc, tag=None):
