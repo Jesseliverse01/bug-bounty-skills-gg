@@ -9,6 +9,12 @@
 #                   (default 20).
 #      INTERACTSH_DOMAIN  blind callback domain from interactsh-client;
 #                   when set, dalfox gets it as blind XSS callback.
+#      DNS_HEALTH   set to 0 to skip the DNS egress health check
+#                   (machine/dns_health.py). On degraded/down the
+#                   check warns loudly and exports
+#                   VULNEXGG_DOH_FALLBACK=1 so Python machine tools
+#                   resolve via DoH; external tools still use the
+#                   system resolver, so a dead one still hurts them.
 # Best-effort pipeline: a stage that finds nothing, or a tool that
 # fails, must never kill the stages after it.
 set -u
@@ -68,6 +74,27 @@ RES=${HUNT_RESOLVERS:-$HOME/workspace/hunt-machine/resolvers.txt}
 WORDLIST=${HUNT_WORDLIST:-$HOME/workspace/hunt-machine/wordlists/dirs.txt}
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 export PATH="$BIN:$PATH"
+
+# DNS egress health: broken DNS makes recon return empty, which
+# looks like a clean target. Check first, warn loud, never abort
+# (best-effort pipeline), but flag DoH fallback for machine tools.
+if [ "${DNS_HEALTH:-1}" != "0" ]; then
+  if command -v python3 >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/dns_health.py" ]; then
+    python3 "$SCRIPT_DIR/dns_health.py" check
+    dns_rc=$?
+    if [ "$dns_rc" -eq 2 ]; then
+      echo "!!! DNS EGRESS DOWN: results below are NOT trustworthy !!!" >&2
+      export VULNEXGG_DOH_FALLBACK=1
+    elif [ "$dns_rc" -eq 1 ]; then
+      echo "!!! DNS DEGRADED: DoH fallback on for machine tools !!!" >&2
+      export VULNEXGG_DOH_FALLBACK=1
+    elif [ "$dns_rc" -ne 0 ]; then
+      echo "dns health check errored (rc=$dns_rc), continuing" >&2
+    fi
+  else
+    echo "dns health check skipped (python3 or dns_health.py missing)" >&2
+  fi
+fi
 
 # Auth cookies from Playwright storageState. Value stays in a shell
 # variable, is only handed to tools, and is never echoed.

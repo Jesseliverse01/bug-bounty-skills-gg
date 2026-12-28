@@ -7,6 +7,16 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Sky critique fixes, six of them. Platform dedup adapters for
+  HackerOne and Bugcrowd public known-issues plus manual import
+  for Intigriti, wired into dupe prediction, fail-loud when a
+  platform is unreachable. DNS egress health check with DoH
+  fallback in recon. Authenticated tool hardening: adaptive
+  rate limiting, session health, SSO storageState, lab-proven
+  against a rate-limited auth server. Honesty gate forcing a
+  coverage denominator and NOT RUN labels before a report is
+  ready. Slim install profile as the default. Per-technology
+  lanes for Discourse, Moodle, and Keycloak. Skills now 606.
 - Browser and native fuzzing lane: curated
   `browser-fuzzing-hunting` skill plus `machine/fuzz_pipeline.py`.
   Sanitizer builds, harness and corpus design, coverage-guided

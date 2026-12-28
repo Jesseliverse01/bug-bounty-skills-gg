@@ -1,5 +1,43 @@
 #!/bin/bash
 # Install the hunt machine into ~/workspace/hunt-machine/bin/
+#
+# Profiles:
+#   bash machine/install.sh                  slim (the default)
+#   bash machine/install.sh --profile slim   same, said out loud
+#   bash machine/install.sh --profile full   the old default install
+#   bash machine/install.sh --dry-run        print the resolved
+#                                            profile, install nothing
+#   bash machine/install.sh --help
+# INSTALL_PROFILE=slim|full does the same as --profile; the flag
+# wins when both are set. INSTALL_SLIM=1 still works as a legacy
+# alias for slim (INSTALL_SLIM=0 alone means full).
+#
+# Slim is the recon and web core: subfinder, httpx, shuffledns,
+# katana, ffuf, gotator, gau, anew, waybackurls, dalfox,
+# interactsh-client, dnsgen, sqlmap, arjun, massdns, gitleaks,
+# plus resolvers and the ffuf wordlist. It skips nuclei and its
+# templates (the single biggest saving, about 191 MB of binary
+# plus 88 MB of templates), halmos, kr, heimdall, the GraphQL
+# lane, the formal fuzzers and slither, and blitzstrike. Heavy
+# opt-ins (hevm, multi-formal Foundry, Wake, Scribble, Mythril,
+# toolchain labs) never install on slim, even if their INSTALL_*
+# variable is set; slim wins and prints a note. Use --profile
+# full for those. recon.sh skips its nuclei stage cleanly when
+# nuclei is absent, so slim still runs the pipeline.
+# Rough disk budget, estimates not promises (basis and ranges in
+# machine/slim_profile_check.py): slim about 0.45-0.7 GB installed
+# after cache cleanup, 2.5-5 GB peak while Go builds; full about
+# 1.1-1.6 GB installed, 6-8.5 GB peak. Slim checks for 4 GB free
+# (MIN_FREE_GB overrides) and deletes the Go build and module
+# caches at the end. Full keeps its caches for faster rebuilds
+# and prints how to drop them.
+#
+# PATH note: this script puts $BIN on PATH for its own process
+# only. It never edits your shell startup files. The machine's
+# own scripts call tools by full path, so PATH is optional; to
+# use the tools by name in your shell, add the export line the
+# script prints at the end.
+#
 # Overrides, mostly for fresh-install proof in a clean HOME:
 #   HUNT_MACHINE_HOME=/tmp/fresh/workspace/hunt-machine
 #   GO_PACKAGES="github.com/tomnomnom/anew@latest"   (subset proof)
@@ -21,6 +59,38 @@
 #                 (Circom, Move, Soroban, Anchor; several GB, opt-in)
 set -u
 
+# --- profile resolution, before anything touches disk ---------
+PROFILE_FLAG=""
+DRY_RUN=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --profile)
+      [ $# -ge 2 ] || { echo "FAIL --profile needs slim or full" >&2; exit 2; }
+      PROFILE_FLAG=$2; shift 2 ;;
+    --profile=*) PROFILE_FLAG=${1#--profile=}; shift ;;
+    --dry-run) DRY_RUN=1; shift ;;
+    --help|-h)
+      awk 'NR==1{next} /^set -u/{exit} {sub(/^# ?/,""); print}' "$0"
+      exit 0 ;;
+    *) echo "FAIL unknown argument: $1 (try --help)" >&2; exit 2 ;;
+  esac
+done
+PROFILE=${PROFILE_FLAG:-${INSTALL_PROFILE:-}}
+if [ -z "$PROFILE" ]; then
+  case "${INSTALL_SLIM:-}" in
+    1) PROFILE=slim ;;
+    0) PROFILE=full ;;
+    "") PROFILE=slim ;;
+    *) echo "FAIL INSTALL_SLIM must be 0 or 1, got: $INSTALL_SLIM" >&2; exit 2 ;;
+  esac
+elif [ -n "${INSTALL_SLIM:-}" ]; then
+  echo "=== note: --profile/INSTALL_PROFILE=$PROFILE wins over INSTALL_SLIM=$INSTALL_SLIM"
+fi
+case "$PROFILE" in
+  slim|full) ;;
+  *) echo "FAIL unknown profile: $PROFILE (want slim or full)" >&2; exit 2 ;;
+esac
+
 BASE=${HUNT_MACHINE_HOME:-$HOME/workspace/hunt-machine}
 BIN=$BASE/bin
 export GOPATH=$BASE/gopath GOBIN=$BIN
@@ -31,26 +101,62 @@ export GOCACHE=$BASE/gocache GOTMPDIR=$BASE/gotmp
 # a per-user toolchain. A fresh HOME loses the second one, which is
 # why both are listed.
 export PATH=$BIN:/usr/local/go/bin:$HOME/go/bin:$HOME/.local/bin:$PATH
-mkdir -p "$BIN" "$GOPATH" "$GOBIN" "$GOCACHE" "$GOTMPDIR" "$BASE/tmp"
 # Foundry and friends unpack into $TMPDIR; a small tmpfs /tmp died
 # with "No space left" on a real install. Always unpack in workspace.
 export TMPDIR=$BASE/tmp
 SKIP_SECTIONS=${SKIP_SECTIONS:-}
-if [ "${INSTALL_SLIM:-0}" = "1" ]; then
-  SKIP_SECTIONS="${SKIP_SECTIONS:+$SKIP_SECTIONS,}blitzstrike,templates,toolchains,wake,scribble,mythril"
-  free_kb=$(df -Pk "$BASE" | awk 'NR==2{print $4}')
-  min_kb=$(( ${MIN_FREE_GB:-4} * 1024 * 1024 ))
-  echo "=== slim mode: $((free_kb/1024/1024)) GB free, need ${MIN_FREE_GB:-4} GB"
-  if [ "$free_kb" -lt "$min_kb" ]; then
-    echo "FAIL not enough free disk for slim install; free space first"
+# Keep in sync with machine/slim_profile_check.py; its --check
+# parses these two blocks and fails the contract on drift.
+SLIM_SKIP_SECTIONS="templates,heimdall,graphql,formal,blitzstrike,hevm,multiformal,scribble,toolchains,wake,mythril"
+if [ "$PROFILE" = "slim" ]; then
+  SKIP_SECTIONS="${SKIP_SECTIONS:+$SKIP_SECTIONS,}$SLIM_SKIP_SECTIONS"
+  for opt in INSTALL_HEVM INSTALL_MULTI_FORMAL INSTALL_WAKE \
+             INSTALL_SCRIBBLE INSTALL_MYTHRIL INSTALL_TOOLCHAINS; do
+    eval "opt_val=\${$opt:-0}"
+    if [ "$opt_val" = "1" ]; then
+      echo "=== note: $opt=1 ignored on slim; rerun with --profile full for opt-ins"
+    fi
+  done
+fi
+
+# Tool lists per profile, for the banner, dry-run, and smoke.
+if [ "$PROFILE" = "slim" ]; then
+  PROFILE_TOOLS="subfinder httpx shuffledns katana ffuf gotator gau anew waybackurls dalfox interactsh-client dnsgen sqlmap arjun massdns gitleaks"
+  EST_INSTALLED_MB="450-700"; EST_PEAK_MB="2500-5000"; DEFAULT_MIN_FREE_GB=4
+else
+  PROFILE_TOOLS="subfinder httpx nuclei shuffledns katana ffuf gotator gau anew waybackurls dalfox interactsh-client dnsgen sqlmap arjun halmos massdns heimdall kr gitleaks clairvoyance graphql-cop echidna medusa crytic-compile slither blitzstrike"
+  EST_INSTALLED_MB="1100-1600"; EST_PEAK_MB="6000-8500"; DEFAULT_MIN_FREE_GB=8
+fi
+echo "=== profile=$PROFILE tools=$(printf '%s' "$PROFILE_TOOLS" | wc -w) est_installed_mb=$EST_INSTALLED_MB est_peak_mb=$EST_PEAK_MB"
+echo "=== PATH note: tools land in $BIN; this script does not edit shell startup files"
+echo "=== PATH note: for use by name, run: export PATH=\"$BIN:\$PATH\""
+if [ "$DRY_RUN" = "1" ]; then
+  echo "profile=$PROFILE"
+  echo "tools=$(printf '%s' "$PROFILE_TOOLS" | tr ' ' ',')"
+  echo "skip_sections=${SKIP_SECTIONS:-none}"
+  echo "est_installed_mb=$EST_INSTALLED_MB"
+  echo "est_peak_mb=$EST_PEAK_MB"
+  echo "bin=$BIN"
+  echo "dry-run: nothing installed"
+  exit 0
+fi
+mkdir -p "$BIN" "$GOPATH" "$GOBIN" "$GOCACHE" "$GOTMPDIR" "$BASE/tmp"
+free_kb=$(df -Pk "$BASE" | awk 'NR==2{print $4}')
+min_free_gb=${MIN_FREE_GB:-$DEFAULT_MIN_FREE_GB}
+min_kb=$(( min_free_gb * 1024 * 1024 ))
+echo "=== disk: $((free_kb/1024/1024)) GB free, $PROFILE budget wants ${min_free_gb} GB"
+if [ "$free_kb" -lt "$min_kb" ]; then
+  if [ "$PROFILE" = "slim" ]; then
+    echo "FAIL not enough free disk for slim install; free space first (MIN_FREE_GB overrides)"
     exit 1
   fi
+  echo "=== warning: below the full-profile disk budget; Go builds may die with no space left"
 fi
 
 FAIL=0
 skip() { case ",$SKIP_SECTIONS," in *",$1,"*) return 0 ;; *) return 1 ;; esac; }
 
-DEFAULT_GO_PACKAGES="github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+FULL_GO_PACKAGES="github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
 github.com/projectdiscovery/httpx/cmd/httpx@latest
 github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
 github.com/projectdiscovery/shuffledns/cmd/shuffledns@v1.2.1
@@ -62,6 +168,25 @@ github.com/tomnomnom/anew@latest
 github.com/tomnomnom/waybackurls@latest
 github.com/hahwul/dalfox/v2@latest
 github.com/projectdiscovery/interactsh/cmd/interactsh-client@latest"
+# Slim drops nuclei only: biggest binary, and its templates are
+# skipped too, so the pair goes together. GO_PACKAGES still
+# overrides either list for subset proof runs.
+SLIM_GO_PACKAGES="github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+github.com/projectdiscovery/httpx/cmd/httpx@latest
+github.com/projectdiscovery/shuffledns/cmd/shuffledns@v1.2.1
+github.com/projectdiscovery/katana/cmd/katana@latest
+github.com/ffuf/ffuf/v2@latest
+github.com/Josue87/gotator@latest
+github.com/lc/gau/v2/cmd/gau@latest
+github.com/tomnomnom/anew@latest
+github.com/tomnomnom/waybackurls@latest
+github.com/hahwul/dalfox/v2@latest
+github.com/projectdiscovery/interactsh/cmd/interactsh-client@latest"
+if [ "$PROFILE" = "slim" ]; then
+  DEFAULT_GO_PACKAGES=$SLIM_GO_PACKAGES
+else
+  DEFAULT_GO_PACKAGES=$FULL_GO_PACKAGES
+fi
 if skip go; then
   echo "=== go tools skipped (SKIP_SECTIONS)"
 elif command -v go >/dev/null 2>&1; then
@@ -100,23 +225,26 @@ else
 fi
 
 if skip python; then echo "=== python venv tools skipped (SKIP_SECTIONS)"; else
-echo "=== dnsgen + sqlmap + arjun + halmos (venv)"
+# halmos is formal-lane weight; slim leaves it out. A slim venv
+# upgraded later with --profile full just gains halmos on rerun.
+if [ "$PROFILE" = "slim" ]; then PY_TOOLS="dnsgen sqlmap arjun"; else PY_TOOLS="dnsgen sqlmap arjun halmos"; fi
+echo "=== $PY_TOOLS (venv, profile=$PROFILE)"
 # Own venv: a user-site pip install breaks when the system Python
 # version moves. That already happened once.
-if [ -x "$BIN/dnsgen" ] && [ -x "$BIN/sqlmap" ] && [ -x "$BIN/arjun" ] \
-   && [ -x "$BIN/halmos" ]; then
-  echo "dnsgen/sqlmap/arjun/halmos already present, skipping (delete a link to reinstall)"
+py_present=1
+for t in $PY_TOOLS; do [ -x "$BIN/$t" ] && [ -x "$BASE/venv/bin/$t" ] || py_present=0; done
+if [ "$py_present" = "1" ]; then
+  echo "$PY_TOOLS already present, skipping (delete a link to reinstall)"
 elif python3 -m venv "$BASE/venv" \
-   && "$BASE/venv/bin/pip" install -q --upgrade dnsgen sqlmap arjun halmos \
-   && ln -sf "$BASE/venv/bin/dnsgen" "$BIN/dnsgen" \
-   && ln -sf "$BASE/venv/bin/sqlmap" "$BIN/sqlmap" \
-   && ln -sf "$BASE/venv/bin/arjun" "$BIN/arjun" \
-   && ln -sf "$BASE/venv/bin/halmos" "$BIN/halmos" \
-   && [ -x "$BASE/venv/bin/dnsgen" ] && [ -x "$BASE/venv/bin/sqlmap" ] \
-   && [ -x "$BASE/venv/bin/arjun" ] && [ -x "$BASE/venv/bin/halmos" ]; then
-  echo "dnsgen/sqlmap/arjun/halmos ok"
+   && "$BASE/venv/bin/pip" install -q --upgrade $PY_TOOLS; then
+  py_ok=1
+  for t in $PY_TOOLS; do
+    ln -sf "$BASE/venv/bin/$t" "$BIN/$t"
+    [ -x "$BASE/venv/bin/$t" ] || py_ok=0
+  done
+  if [ "$py_ok" = "1" ]; then echo "$PY_TOOLS ok"; else echo "FAIL $PY_TOOLS"; FAIL=1; fi
 else
-  echo "FAIL dnsgen/sqlmap/arjun/halmos"
+  echo "FAIL $PY_TOOLS"
   FAIL=1
 fi
 fi
@@ -222,7 +350,9 @@ elif [ "$(uname -m)" != "x86_64" ]; then
   echo "FAIL kiterunner/gitleaks: pinned release assets are x86_64 only, this box is $(uname -m)"
   FAIL=1
 else
-  if [ -x "$BIN/kr" ]; then echo "kr already present, skipping"; else
+  if [ "$PROFILE" = "slim" ]; then
+    echo "kr skipped (slim profile; --profile full installs it)"
+  elif [ -x "$BIN/kr" ]; then echo "kr already present, skipping"; else
     dl_release assetnote/kiterunner v1.0.2 \
       kiterunner_1.0.2_linux_amd64.tar.gz kiterunner_1.0.2_checksums.txt kr
   fi
@@ -493,20 +623,30 @@ else
   done
 fi
 
-if [ "${INSTALL_SLIM:-0}" = "1" ]; then
-  echo "=== slim cleanup: dropping Go build cache and temp"
-  rm -rf "$GOCACHE" "$GOTMPDIR" "$BASE/tmp"
-  mkdir -p "$BASE/tmp"
+if [ "$PROFILE" = "slim" ]; then
+  # The caches are the bulk of a slim install (see
+  # FRESH-INSTALL.md), so slim drops build and module cache.
+  # Binaries stay; a later rerun re-downloads what it needs.
+  # Guard the rm: BASE must be a real, non-root path.
+  case "$BASE" in
+    ""|"/"|"$HOME") echo "FAIL refusing cache cleanup for BASE=$BASE"; FAIL=1 ;;
+    *)
+      echo "=== slim cleanup: dropping Go build/module cache and temp"
+      rm -rf "$GOCACHE" "$GOTMPDIR" "$GOPATH/pkg/mod" "$BASE/tmp"
+      mkdir -p "$BASE/tmp" ;;
+  esac
   du -sh "$BASE" 2>/dev/null || true
+else
+  echo "=== full profile keeps Go caches for faster rebuilds;"
+  echo "=== drop them any time with: rm -rf \"$GOCACHE\" \"$GOPATH/pkg/mod\""
 fi
 ls -la "$BIN/"
-echo "=== smoke: core tools present in $BIN"
-for tool in subfinder httpx nuclei shuffledns katana ffuf gotator gau \
-            anew waybackurls dalfox interactsh-client dnsgen sqlmap \
-            arjun halmos massdns heimdall kr gitleaks clairvoyance \
-            graphql-cop echidna medusa crytic-compile slither blitzstrike; do
+echo "=== smoke: $PROFILE profile tools present in $BIN"
+for tool in $PROFILE_TOOLS; do
   if [ -x "$BIN/$tool" ]; then echo "present $tool"; else echo "missing $tool"; fi
 done
+echo "=== PATH note: add the tools to your shell with:"
+echo "export PATH=\"$BIN:\$PATH\"" 
 if [ "$FAIL" -ne 0 ]; then
   echo "install finished WITH FAILURES, see FAIL lines above"
   exit 1
