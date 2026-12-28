@@ -136,6 +136,17 @@ def check_links(root):
     return broken, checked
 
 
+def check_preset_refs(root):
+    """Preset skill references must resolve (machine/stitch.py)."""
+    sys.path.insert(0, str(root / "machine"))
+    try:
+        import stitch
+        return stitch.validate_preset_refs(root)
+    except Exception as exc:
+        return {"ok": False, "refs": 0, "skills": 0,
+                "missing": [f"stitch import failed: {exc}"]}
+
+
 def main(argv):
     if len(argv) > 1:
         root = Path(argv[1]).resolve()
@@ -194,6 +205,17 @@ def main(argv):
         print(
             "PASS links: %d relative link(s) checked, none broken" % checked
         )
+
+    # 4. Preset references (hard fail): a routed name that does
+    # not exist is a silent hole in the hunt.
+    preset = check_preset_refs(root)
+    if preset["ok"]:
+        print("PASS preset: %d references resolve to skills"
+              % preset["refs"])
+    else:
+        hard_fail = True
+        print("FAIL preset: unresolved references: %s"
+              % ", ".join(preset["missing"][:MAX_REPORTED]))
 
     print()
     if hard_fail:

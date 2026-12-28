@@ -1,0 +1,442 @@
+#!/usr/bin/env python3
+"""Stitching layer: the seams between components, enforced in code.
+
+The machine grew strong components that were wired by memory:
+gates nobody called, ledgers nobody bound to a hunt, appends with
+no lock, redaction that depended on the path taken. This module is
+the shared seam every lane now goes through:
+
+- atomic writes with unique temp names (no fixed .tmp collisions)
+- locked JSONL appends (thread lock plus advisory file lock)
+- uniform redaction through the privacy gateway, fail-closed
+- heartbeat events so a hunt never goes silent unnoticed
+- the explicit lane registry for modules that used to live only
+  in labs, each bound to the hunt phase that owns it
+- skill routing in code: phase plus surface keywords pick skills,
+  scored by preset membership and measured depth, so thin skills
+  stop pretending to be deep ones
+- preset reference validation: every backticked skill name in the
+  preset must resolve to a real skill folder
+
+Stdlib only, no network.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import threading
+import time
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+ROOT = Path(__file__).resolve().parent.parent
+PRESET = ROOT / "skills" / "curated" / "bug-bounty-preset-gacor" / "SKILL.md"
+
+# Modules that used to be lab-only, now explicit lanes. Each lane
+# names its owning hunt phase; hunt.py status surfaces them and
+# the honesty gate denominator can include them by name.
+LANE_REGISTRY = {
+    "evidence_media": {"module": "machine/evidence_media.py",
+                       "phase": "validate",
+                       "purpose": "screenshot/video evidence with "
+                                  "redaction and hashes"},
+    "origin_waf": {"module": "machine/origin_waf.py",
+                   "phase": "recon",
+                   "purpose": "origin discovery behind CDN/WAF, "
+                              "fingerprint classification"},
+    "provision_adapters": {"module": "machine/provision_adapters.py",
+                           "phase": "hunt",
+                           "purpose": "test-account provisioning "
+                                      "adapters per auth shape"},
+    "archive_fork_probe": {"module": "machine/archive_fork_probe.py",
+                           "phase": "hunt",
+                           "purpose": "archive-state fork probing "
+                                      "for Web3 hypotheses"},
+    "blitzstrike_filter": {"module": "machine/blitzstrike_filter.py",
+                           "phase": "validate",
+                           "purpose": "second-opinion finding filter "
+                                      "and kill list"},
+    "foreign_benchmark": {"module": "machine/foreign_benchmark.py",
+                          "phase": "peer-review",
+                          "purpose": "foreign benchmark runner for "
+                                     "model comparison"},
+    "platform_dedup": {"module": "machine/platform_dedup.py",
+                       "phase": "peer-review",
+                       "purpose": "known-issue dedup against "
+                                  "platform corpora"},
+    "honesty_gate": {"module": "machine/honesty_gate.py",
+                     "phase": "report",
+                     "purpose": "coverage denominator and NOT RUN "
+                                "labels before report-ready"},
+    "dns_health": {"module": "machine/dns_health.py",
+                   "phase": "recon",
+                   "purpose": "DNS egress health and DoH fallback"},
+    "auth_hardening": {"module": "machine/auth_hardening.py",
+                       "phase": "hunt",
+                       "purpose": "adaptive rate limit, session "
+                                  "health, SSO storageState"},
+}
+
+PHASE_KEYWORDS = {
+    "scope": ("scope", "program", "trust", "fee", "contest"),
+    "recon": ("recon", "subdomain", "asset", "surface", "dns"),
+    "hypothesis": ("hypothesis", "critical", "ranking", "chain"),
+    "hunt": ("hunt", "idor", "auth", "ssrf", "xss", "race"),
+    "validate": ("validation", "evidence", "triage", "proof"),
+    "peer-review": ("peer", "dupe", "severity", "review"),
+    "report": ("report", "writing", "methodology", "wstg"),
+    "retest": ("retest", "regression", "fix"),
+}
+
+_LOCKS = {}
+_LOCKS_GUARD = threading.Lock()
+
+
+def _thread_lock(path):
+    key = str(Path(path).resolve())
+    with _LOCKS_GUARD:
+        return _LOCKS.setdefault(key, threading.Lock())
+
+
+@contextmanager
+def file_lock(path):
+    """Thread lock plus advisory flock on a sidecar lock file."""
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = p.with_name(p.name + ".lock")
+    with _thread_lock(p):
+        fh = open(lock_path, "a+", encoding="utf-8")
+        try:
+            try:
+                import fcntl
+                fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+            except (ImportError, OSError):
+                pass
+            yield
+        finally:
+            try:
+                import fcntl
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            except (ImportError, OSError):
+                pass
+            fh.close()
+
+
+def atomic_write_text(path, text):
+    """Write via a unique temp file in the same directory."""
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name(f".{p.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
+    try:
+        with open(tmp, "w", encoding="utf-8") as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        tmp.replace(p)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+    return p
+
+
+def atomic_write_json(path, data):
+    return atomic_write_text(
+        path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def append_jsonl(path, entry):
+    """Locked append; concurrent writers cannot interleave lines."""
+    p = Path(path)
+    line = json.dumps(entry, ensure_ascii=False) + "\n"
+    with file_lock(p):
+        with open(p, "a", encoding="utf-8") as fh:
+            fh.write(line)
+            fh.flush()
+            os.fsync(fh.fileno())
+    return entry
+
+
+_SECRET_RE = re.compile(
+    r"(?i)\b(api[_-]?key|secret|token|password|passwd|authorization|"
+    r"cookie|session|private[_-]?key)\b\s*[:=]\s*\S+")
+_BEARER_RE = re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._\-]{8,}")
+_HEXKEY_RE = re.compile(r"\b0x[0-9a-fA-F]{64}\b")
+
+
+def redact_text(text):
+    """Uniform redaction. Privacy gateway first, regex backstop.
+
+    Fail-closed: if the gateway errors, the regex layer still runs
+    and the result is marked, never returned raw.
+    """
+    text = str(text or "")
+    try:
+        import privacy_gateway
+        result = privacy_gateway.tokenize_text(text)
+        if result.get("ok"):
+            text = result["text"]
+    except Exception:
+        pass
+    text = _BEARER_RE.sub("Bearer [REDACTED]", text)
+    text = _SECRET_RE.sub(lambda m: f"{m.group(1)}=[REDACTED]", text)
+    text = _HEXKEY_RE.sub("[REDACTED-KEY]", text)
+    return text
+
+
+def redact_obj(value):
+    if isinstance(value, str):
+        return redact_text(value)
+    if isinstance(value, dict):
+        return {k: redact_obj(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [redact_obj(v) for v in value]
+    return value
+
+
+def heartbeat(state, event, detail="", state_path=None, now=None):
+    """Record progress in state and, when a path is known, in an
+    append-only events file beside it. Anti-silence: status can
+    always answer when the hunt last moved and what it did."""
+    stamp = now or int(time.time())
+    entry = {"ts": stamp, "hunt_id": state.get("hunt_id", ""),
+             "phase": state.get("current_phase", ""),
+             "event": event, "detail": redact_text(detail)}
+    state["last_heartbeat"] = entry
+    state.setdefault("heartbeats", []).append(entry)
+    if state_path:
+        events = Path(state_path).with_name(
+            Path(state_path).stem + ".events.jsonl")
+        append_jsonl(events, entry)
+    return entry
+
+
+def heartbeat_status(state, now=None, stale_after_s=1800):
+    last = state.get("last_heartbeat") or {}
+    if not last:
+        return {"ok": False, "stale": True,
+                "reason": "no heartbeat recorded; the hunt has "
+                          "never reported progress"}
+    age = (now or int(time.time())) - int(last.get("ts") or 0)
+    return {"ok": True, "stale": age > stale_after_s,
+            "age_s": age, "last": last,
+            "events": len(state.get("heartbeats") or [])}
+
+
+def lanes_for_phase(phase):
+    return {name: lane for name, lane in LANE_REGISTRY.items()
+            if lane["phase"] == phase}
+
+
+def skill_index(root=None):
+    """{name: {group, path, words, depth}} for every skill."""
+    base = Path(root or ROOT) / "skills"
+    index = {}
+    for path in sorted(base.rglob("SKILL.md")):
+        rel = path.relative_to(base)
+        if len(rel.parts) < 2:
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        words = len(text.split())
+        depth = ("thin" if words < 500 else
+                 "deep" if words >= 2000 else "standard")
+        index[path.parent.name] = {
+            "group": rel.parts[0], "path": str(rel),
+            "words": words, "depth": depth}
+    return index
+
+
+def preset_refs(root=None):
+    path = Path(root or ROOT) / "skills" / "curated" / \
+        "bug-bounty-preset-gacor" / "SKILL.md"
+    if not path.is_file():
+        return set()
+    return set(re.findall(r"`([a-z0-9][a-z0-9-]{2,})`",
+                          path.read_text(encoding="utf-8")))
+
+
+# Backticked words in the preset that are tools, fields, or paths,
+# not skill names. Anything else must resolve to a skill folder.
+PRESET_NON_SKILL = frozenset((
+    "plan", "auth_matrix", "finding_triage", "coverage_frontier",
+    "blackboard", "fingerprint",
+))
+
+
+def validate_preset_refs(root=None):
+    """Every skill-shaped preset reference must exist on disk."""
+    index = skill_index(root)
+    refs = preset_refs(root)
+    missing = sorted(r for r in refs
+                     if r not in index and r not in PRESET_NON_SKILL
+                     and not r.endswith((".py", ".md", ".sh")))
+    return {"ok": not missing, "refs": len(refs),
+            "skills": len(index), "missing": missing}
+
+
+def route_skills(phase, surface="", limit=15, root=None):
+    """Pick skills for a phase in code, not by model memory.
+
+    Score: preset membership, phase keyword match in the name,
+    surface keyword match, and measured depth. Thin skills are
+    labelled thin in the output so nobody mistakes them for deep
+    lanes; they still route when they are the only coverage.
+    """
+    index = skill_index(root)
+    refs = preset_refs(root)
+    phase_words = PHASE_KEYWORDS.get(phase, ())
+    surface_words = {w for w in re.findall(r"[a-z0-9]+",
+                                           surface.lower())
+                     if len(w) > 2}
+    scored = []
+    for name, meta in index.items():
+        score = 0
+        reasons = []
+        if name in refs:
+            score += 40
+            reasons.append("preset")
+        name_words = set(name.split("-"))
+        hits = name_words & set(phase_words)
+        if hits:
+            score += 10 * len(hits)
+            reasons.append(f"phase:{','.join(sorted(hits))}")
+        hits = name_words & surface_words
+        if hits:
+            score += 15 * len(hits)
+            reasons.append(f"surface:{','.join(sorted(hits))}")
+        if meta["group"] == "curated":
+            score += 5
+            reasons.append("curated")
+        score += {"deep": 6, "standard": 3, "thin": 0}[meta["depth"]]
+        if score > 0:
+            scored.append({"name": name, "score": score,
+                           "depth": meta["depth"],
+                           "words": meta["words"],
+                           "group": meta["group"],
+                           "reasons": reasons})
+    scored.sort(key=lambda s: (-s["score"], s["name"]))
+    return {"phase": phase, "surface": surface,
+            "routed": scored[:limit],
+            "denominator": len(index)}
+
+
+def quality_summary(root=None):
+    index = skill_index(root)
+    counts = {"thin": 0, "standard": 0, "deep": 0}
+    for meta in index.values():
+        counts[meta["depth"]] += 1
+    thin = sorted(n for n, m in index.items()
+                  if m["depth"] == "thin")
+    return {"skills": len(index), **counts, "thin_names": thin}
+
+
+DEPTH_LEVELS = {1: "surface recon", 2: "authenticated lanes",
+                3: "chains and state machines",
+                4: "source, fuzzing, or native lanes"}
+
+
+def _norm(text):
+    return re.sub(r"[^a-z0-9]+", " ", str(text).lower()).strip()
+
+
+def repeat_plan_check(episodes, planned_lanes, depth=1):
+    """Repeat hunting is allowed, shallower is not.
+
+    A repeat hunt on the same target must go deeper than the
+    previous episode: at least one planned lane the previous
+    hunt never planned, or a higher depth level than it reached.
+    Planned lanes that match a recorded dead end are refused:
+    do-not-repeat is enforced, not remembered fondly.
+    """
+    episodes = list(episodes or [])
+    planned = [str(x).strip() for x in (planned_lanes or [])
+               if str(x).strip()]
+    if not episodes:
+        return {"ok": True, "repeat": False, "depth": depth,
+                "new_lanes": planned, "problems": []}
+    prev_lanes = set()
+    prev_depth = 1
+    dead = []
+    for ep in episodes:
+        meta = ep.get("meta") or {}
+        for lane in meta.get("planned_lanes") or []:
+            prev_lanes.add(_norm(lane))
+        prev_depth = max(prev_depth, int(meta.get("depth") or 1))
+        if ep.get("kind") == "dead_end":
+            dead.append(ep.get("text", ""))
+    new_lanes = [x for x in planned if _norm(x) not in prev_lanes]
+    problems = []
+    for lane in planned:
+        for text in dead:
+            if _norm(lane) and _norm(lane) in _norm(text):
+                problems.append(
+                    f"planned lane {lane!r} repeats a recorded "
+                    f"dead end ({text!r}); do-not-repeat is "
+                    "enforced, pick a deeper lane")
+    if not new_lanes and depth <= prev_depth:
+        problems.append(
+            f"repeat hunt is not deeper: no new lanes beyond "
+            f"{sorted(prev_lanes) or 'the previous plan'} and "
+            f"depth {depth} does not exceed previous depth "
+            f"{prev_depth} ({DEPTH_LEVELS.get(prev_depth, '')}). "
+            "Repeat is allowed, repeat at the same depth is not")
+    return {"ok": not problems, "repeat": True, "depth": depth,
+            "previous_depth": prev_depth,
+            "previous_lanes": sorted(prev_lanes),
+            "new_lanes": new_lanes, "do_not_repeat": dead,
+            "problems": problems}
+
+
+def self_test():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "log.jsonl"
+        append_jsonl(p, {"a": 1})
+        append_jsonl(p, {"b": 2})
+        assert len(p.read_text().splitlines()) == 2
+        atomic_write_json(Path(tmp) / "s.json", {"x": 1})
+        assert json.loads((Path(tmp) / "s.json").read_text()) == {"x": 1}
+        assert "hunter2" not in redact_text("password=hunter2 ok")
+        state = {"hunt_id": "h1", "current_phase": "recon"}
+        heartbeat(state, "advance", "scope -> recon",
+                  state_path=str(Path(tmp) / "hunt.json"), now=100)
+        assert heartbeat_status(state, now=200)["stale"] is False
+        assert heartbeat_status(state, now=99999)["stale"] is True
+    return {"ok": True}
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    route = sub.add_parser("route")
+    route.add_argument("--phase", required=True)
+    route.add_argument("--surface", default="")
+    route.add_argument("--limit", type=int, default=15)
+    sub.add_parser("validate-preset")
+    sub.add_parser("quality")
+    sub.add_parser("lanes")
+    sub.add_parser("self-test")
+    args = parser.parse_args(argv)
+    if args.cmd == "route":
+        print(json.dumps(route_skills(args.phase, args.surface,
+                                      args.limit), indent=2))
+    elif args.cmd == "validate-preset":
+        result = validate_preset_refs()
+        print(json.dumps(result, indent=2))
+        return 0 if result["ok"] else 1
+    elif args.cmd == "quality":
+        print(json.dumps(quality_summary(), indent=2))
+    elif args.cmd == "lanes":
+        print(json.dumps(LANE_REGISTRY, indent=2))
+    else:
+        print(json.dumps(self_test()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

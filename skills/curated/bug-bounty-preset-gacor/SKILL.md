@@ -18,6 +18,11 @@ reasons, tracks budgets and coverage, and keeps the hunt resumable.
 
 Rules that override everything: in-scope targets only, a finding without
 reproduction is a note, and Jesse submits while the agent prepares.
+The agent must remember to record. Repeat hunting on the same target is
+allowed only deeper than the previous episode: new lanes or a higher
+depth level, recorded dead ends enforced as do-not-repeat, and episode
+plus outcome auto-recorded before a hunt can complete. The gates live
+in `machine/hunt.py` and `machine/stitch.py`, not in memory.
 
 ## Always-on core (15)
 
@@ -153,7 +158,7 @@ keeps those sessions alive.
 
 Work in payable order:
 
-1. `cbh-hunt-idor` and `idor-testing` for broken access control.
+1. `cbh-hunt-idor` and `idor-critical-chain` for broken access control.
 2. `cbh-hunt-ato`, `cbh-hunt-auth-bypass`, `cbh-hunt-oauth`,
    `cbh-hunt-jwt-crypto`, `cbh-hunt-session`, `cbh-hunt-mfa-bypass`, and
    `cbh-hunt-forgot-password` for account takeover paths.
@@ -254,13 +259,13 @@ records open, fixed, retest, or closed status.
 When recon shows service accounts, workload identity, Kubernetes, CI OIDC,
 Firebase, AI agents, MCP tools, or a dependency-heavy build, route to
 `skills/unboundcompute/` before generic classes. Start with
-`unbound-hunting-non-human-identity-and-secret-reachability`,
-`unbound-mapping-pod-to-cloud-credential-reach`, and
-`unbound-mapping-service-account-impersonation-chains`. Agent surfaces load
-`unbound-auditing-ai-agent-permissions`,
-`unbound-testing-agents-for-indirect-prompt-injection`, and
-`unbound-red-teaming-multi-agent-systems`. Dependency findings need
-`unbound-adjudicating-dependency-cve-reachability` before severity claims.
+`hunting-non-human-identity-and-secret-reachability`,
+`mapping-pod-to-cloud-credential-reach`, and
+`mapping-service-account-impersonation-chains`. Agent surfaces load
+`auditing-ai-agent-permissions`,
+`testing-agents-for-indirect-prompt-injection`, and
+`red-teaming-multi-agent-systems`. Dependency findings need
+`adjudicating-dependency-cve-reachability` before severity claims.
 Authorized internal credential exposure uses
 `authorized-credential-exposure`, with reach and impact proven without
 collecting credential dumps.

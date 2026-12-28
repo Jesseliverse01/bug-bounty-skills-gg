@@ -16,7 +16,16 @@ import artex_delta as delta  # noqa: E402
 import attack_path  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
+import auth_hardening  # noqa: E402
 import budget_governor  # noqa: E402
+import deep_crawl  # noqa: E402
+import dns_health  # noqa: E402
+import honesty_gate  # noqa: E402
+import hunt as hunt_mod  # noqa: E402
+import idor as idor_mod  # noqa: E402
+import platform_dedup  # noqa: E402
+import race as race_mod  # noqa: E402
+import stitch  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import episodic_memory  # noqa: E402
 import fp_taxonomy  # noqa: E402
@@ -152,7 +161,83 @@ TOOLS = {
         a["path"], a["id"], a["payload"]), ["path", "id", "payload"]),
     "task_replay": (lambda a: approval_replay.replay(a["path"]),
                     ["path"]),
+    "honesty_check": (lambda a: honesty_gate.check(a["state"]),
+                      ["state"]),
+    "platform_dedup_check": (
+        lambda a: platform_dedup.check_candidate(
+            a["candidate"], a["records"]), ["candidate", "records"]),
+    "platform_dedup_search": (
+        lambda a: platform_dedup.search(
+            a["platform"], a.get("query", ""), a.get("program", "")),
+        ["platform"]),
+    "dns_health": (lambda a: dns_health.check_dns_health(),
+                   []),
+    "auth_session_health": (
+        lambda a: auth_hardening.check_session_health(
+            a["state"], a.get("probe_url"), a.get("domain")),
+        ["state"]),
+    "idor_judge": (lambda a: dict(zip(
+        ("candidate", "reason", "similarities"),
+        idor_mod.judge(a["attacker"], a["victim"], a["no_auth"],
+                       a.get("threshold", 0.9),
+                       a.get("min_body", 20),
+                       a.get("method", "GET")))),
+        ["attacker", "victim", "no_auth"]),
+    "race_rate_limit": (lambda a: race_mod.rate_limit_verdict(
+        a["results"]), ["results"]),
+    "skill_route": (lambda a: stitch.route_skills(
+        a["phase"], a.get("surface", ""), a.get("limit", 15)),
+        ["phase"]),
+    "preset_validate": (lambda a: stitch.validate_preset_refs(), []),
+    "skill_quality": (lambda a: stitch.quality_summary(), []),
+    "lane_registry": (lambda a: stitch.LANE_REGISTRY, []),
+    "heartbeat_status": (lambda a: stitch.heartbeat_status(
+        a["state"]), ["state"]),
+    "hunt_plan": (lambda a: _hunt_plan(a), ["state", "lanes"]),
+    "hunt_dedup_record": (lambda a: _hunt_dedup(a), ["state"]),
+    "repeat_plan_check": (lambda a: stitch.repeat_plan_check(
+        a["episodes"], a["planned_lanes"], a.get("depth", 1)),
+        ["episodes", "planned_lanes"]),
+    "hunt_record": (lambda a: _hunt_record(a),
+                    ["state", "episodic", "ledger", "verdict",
+                     "bug_class"]),
+    "episodic_record": (lambda a: episodic_memory.record(
+        a["path"], a["target"], a["kind"], a["text"],
+        a.get("meta"), hunt_id=a.get("hunt_id", "")),
+        ["path", "target", "kind", "text"]),
 }
+
+
+def _hunt_plan(a):
+    state = hunt_mod.load_state(a["state"])
+    state["planned_lanes"] = list(a["lanes"])
+    stitch.heartbeat(state, "plan", ", ".join(a["lanes"]),
+                     state_path=a["state"])
+    hunt_mod.save_state(a["state"], state)
+    return {"planned_lanes": state["planned_lanes"],
+            "hunt_id": state["hunt_id"]}
+
+
+def _hunt_dedup(a):
+    state = hunt_mod.load_state(a["state"])
+    record = hunt_mod.record_dedup(
+        state, a.get("candidate", ""), records=a.get("records"),
+        skip_reason=a.get("skip_reason", ""))
+    stitch.heartbeat(state, "dedup", record["band"],
+                     state_path=a["state"])
+    hunt_mod.save_state(a["state"], state)
+    return record
+
+
+def _hunt_record(a):
+    state = hunt_mod.load_state(a["state"])
+    result = hunt_mod.auto_record(
+        state, a["episodic"], a["ledger"], a["verdict"],
+        a["bug_class"], a.get("note", ""))
+    stitch.heartbeat(state, "record", a["bug_class"],
+                     state_path=a["state"])
+    hunt_mod.save_state(a["state"], state)
+    return result
 
 
 def _auto_pentest(a):

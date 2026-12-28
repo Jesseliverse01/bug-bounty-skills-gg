@@ -70,6 +70,25 @@ MAX_N = 50
 MAX_BODY_BYTES = 2_000_000
 USER_AGENT = "race-check/1.0 (authorized testing)"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auth_hardening  # noqa: E402
+
+LIMITER = auth_hardening.AdaptiveRateLimiter(rate_per_sec=2.0, burst=1)
+
+
+def rate_limit_verdict(results):
+    """429s poison a race verdict: the server throttled the burst,
+    so a clean result may mean rate limiting, not safety."""
+    limited = sum(1 for r in results if r.get("status") == 429)
+    for r in results:
+        LIMITER.observe(r.get("status"))
+    return {"rate_limited": limited,
+            "inconclusive": limited > 0,
+            "note": (f"{limited} of {len(results)} requests got 429; "
+                     "verdict inconclusive, lower concurrency or "
+                     "respect Retry-After before re-running"
+                     if limited else "no 429 observed")}
+
 
 def load_session(path):
     """Cookie header value from storageState JSON or cookie file.
@@ -659,6 +678,7 @@ def _report(args, method, results, wall_ms, success_status):
         "expect_max_success": args.expect_max_success,
         "success_count": success_count,
         "double_success": double_success,
+        "rate_limit": rate_limit_verdict(results),
         "status_distribution": dict(sorted(status_dist.items())),
         "unique_bodies": [
             {"sha256": h, "length": body_lengths[h], "count": c}
@@ -695,6 +715,8 @@ def _report(args, method, results, wall_ms, success_status):
             print(f"errors: {len(errors)} (first: {errors[0]['error']})")
         print(f"successes: {success_count} "
               f"(expected max {args.expect_max_success})")
+        if payload["rate_limit"]["inconclusive"]:
+            print("INCONCLUSIVE: " + payload["rate_limit"]["note"])
         if double_success:
             print("DOUBLE-SUCCESS: more successes than allowed. "
                   "Verify the side effect server-side before reporting.")

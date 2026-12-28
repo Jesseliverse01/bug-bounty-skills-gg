@@ -1539,6 +1539,12 @@ class HuntCliLifecycleTests(TmpCase):
         state = hunt.load_state(state_path)
         state["current_phase"] = "retest"
         hunt.save_state(state_path, state)
+        rc, _, _ = capture(hunt.main, [
+            "record", "--state", state_path,
+            "--episodic", str(self.dir / "episodes.jsonl"),
+            "--ledger", str(self.dir / "outcomes.jsonl"),
+            "--verdict", "informative", "--class", "idor"])
+        self.assertEqual(rc, 0)
         rc, out, _ = capture(hunt.main, [
             "complete", "--state", state_path,
             "--artifact", str(report), "--note", "retest clean"])

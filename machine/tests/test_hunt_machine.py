@@ -623,7 +623,8 @@ class EndToEndTests(unittest.TestCase):
 
             cli("hunt.py", "init", *state, "--target", "example.test",
                 "--scope-file", "scope.txt",
-                "--attack-graph", "graph.json")
+                "--attack-graph", "graph.json",
+                "--planned-lanes", "invoice API,checkout")
             # skipping straight to report must be refused
             cli("hunt.py", "advance", *state, "--to", "report", expect=1)
             cli("hunt.py", "advance", *state, "--note", "scope pinned")
@@ -636,7 +637,7 @@ class EndToEndTests(unittest.TestCase):
             cli("hunt.py", "cover", *state, "--area", "invoice API",
                 "--status", "covered", "--note", "crawl + js mine")
             cli("hunt.py", "cover", *state, "--area", "checkout",
-                "--status", "partial")
+                "--status", "partial", "--note", "payment step untested")
             cli("hunt.py", "advance", *state,
                 "--artifact", "surface.json")
 
@@ -658,6 +659,8 @@ class EndToEndTests(unittest.TestCase):
                 "--note", "one candidate")
             cli("validation_gate.py", "check", "findings.json",
                 "--scope", "scope.txt")
+            cli("hunt.py", "dedup", *state,
+                "--skip-reason", "dummy hunt, no platform corpus")
             cli("hunt.py", "advance", *state,
                 "--artifact", "findings.json",
                 "--note", "gate clean")
@@ -683,6 +686,11 @@ class EndToEndTests(unittest.TestCase):
                 "retest")
             cli("manifest.py", "set-status", "manifest.json", "F-1",
                 "closed", "--note", "retest clean")
+            cli("hunt.py", "record", *state,
+                "--episodic", "episodes.jsonl",
+                "--ledger", "outcomes.jsonl",
+                "--verdict", "accepted", "--class", "idor",
+                "--note", "dummy hunt closed")
             cli("hunt.py", "complete", *state,
                 "--artifact", "manifest.json",
                 "--note", "retest clean, finding closed")

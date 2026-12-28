@@ -1,8 +1,8 @@
 # Skill tiers (eval-based, no deletions)
 
-Total skills: 601 across 17 groups.
-Tier A proven core (curated or preset-routed): 137.
-Tier B coverage libraries: 464.
+Total skills: 607 across 17 groups.
+Tier A proven core (curated or preset-routed): 150.
+Tier B coverage libraries: 457.
 Tier C overlap candidates for human review: 36 pairs.
 
 Nothing here is deleted. Coverage is the point; the router loads a few skills per phase. Tier C pairs are named so Jesse can veto or keep each group with eyes open.
@@ -15,7 +15,7 @@ Nothing here is deleted. Coverage is the point; the router loads a few skills pe
 - auditors: 109
 - bitsec: 1
 - claude-bughunter: 89
-- curated: 70
+- curated: 76
 - cyfrin: 3
 - osmedeus-expert: 1
 - pashov: 5
@@ -26,6 +26,15 @@ Nothing here is deleted. Coverage is the point; the router loads a few skills pe
 - unboundcompute: 30
 - web3: 12
 - zazy-picks: 78
+
+## Depth (measured words per skill)
+
+- deep (>=2000 words): 160
+- standard (500-1999): 308
+- thin (<500): 135
+
+Thin is a label, not a deletion order. The router scores depth so a thin skill never outranks a deep lane on the same surface.
+
 
 ## Tier C overlap candidates (review only)
 

@@ -509,3 +509,15 @@ MCP clients get `outcome_record`, `outcome_weights`,
   recall wired to outcome-ledger weights.
 - `approval_replay.py`: hash-bound approval gate for mutating
   actions and a dry-run task replay log.
+
+
+## Stitching layer
+
+machine/stitch.py is the seam the lanes share: locked JSONL
+appends, atomic writes, uniform privacy-gateway redaction,
+hunt heartbeat events, the explicit lane registry binding
+formerly lab-only modules to hunt phases, code skill routing
+scored by preset membership and measured depth, and preset
+reference validation. hunt.py enforces the honesty and
+platform-dedup gates at phase advance; MCP exposes the core
+lanes (66 tools, still no submit tool).

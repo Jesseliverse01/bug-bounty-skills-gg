@@ -6,6 +6,34 @@ checked by release-qa/check.py.
 
 ## [Unreleased]
 
+### Added
+- Stitching layer (machine/stitch.py) closing the deep-audit
+  seams. Honesty gate and platform dedup are now hunt.py phase
+  gates (peer-review needs a recorded dedup check or skip
+  reason, report needs planned lanes all labeled RUN, PARTIAL,
+  or NOT RUN with reasons) and MCP tools. Auth hardening is
+  wired into the real testers: idor, apimap, and deep_crawl
+  retry 429 honoring Retry-After under the adaptive limiter,
+  race reports 429-poisoned verdicts as inconclusive. MCP
+  grows to 66 tools with the core lanes (honesty, dedup, DNS
+  health, session health, IDOR judge, skill router, lane
+  registry, heartbeat). Skill routing runs in code scored by
+  preset membership, phase and surface keywords, and measured
+  depth; the validator hard-fails unresolved preset references
+  (three stale names fixed). hunt_id binds outcome ledger,
+  episodic memory, and submission tracker. JSONL appends are
+  locked, state and checkpoint writes are atomic with unique
+  temp names. Redaction is uniform through the privacy gateway
+  on report, ledger, episodic, and tracker paths. Lab-only
+  modules are explicit lanes bound to hunt phases. Hunt
+  heartbeat events land in state plus an events file beside it,
+  with staleness in status. Repeat hunting on the same target
+  must plan deeper than the previous episode (new lanes or a
+  higher depth level, recorded dead ends enforced as
+  do-not-repeat), and complete refuses until episode plus
+  outcome are auto-recorded bound by hunt_id. Still no submit
+  tool.
+
 ### Fixed
 - Privacy gateway token numbering collapsed distinct values of
   one kind onto one token; jQuery call sites were invisible to

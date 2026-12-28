@@ -60,7 +60,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import checkpoint as checkpoint_mod  # noqa: E402
+import episodic_memory  # noqa: E402
+import honesty_gate  # noqa: E402
+import outcome_ledger  # noqa: E402
+import platform_dedup  # noqa: E402
 import program_trust  # noqa: E402
+import stitch  # noqa: E402
 
 try:
     from zoneinfo import ZoneInfo
@@ -309,7 +314,8 @@ def new_state(target, scope_file="", attack_graph="", max_loops=3,
               fee_status="", fee_decision="", contest_deadline="",
               prize_pool="", nsloc=None, fee_checked_at="",
               kyc_status="", kyc_decision="",
-              trust_signals=None, trust_decision=""):
+              trust_signals=None, trust_decision="", planned_lanes=None,
+              depth=1, repeat=None):
     platform_name = (platform or "").strip().lower()
     gate_data = PLATFORM_GATE_DATA.get(platform_name, {})
     kyc = (kyc_status or "").strip().lower() \
@@ -361,6 +367,13 @@ def new_state(target, scope_file="", attack_graph="", max_loops=3,
                     "time_budget_minutes": int(time_budget_minutes)},
         "phases": phases,
         "coverage": [],
+        "planned_lanes": list(planned_lanes or []),
+        "depth": int(depth),
+        "repeat": repeat or {"repeat": False},
+        "recorded": {"episode": False, "outcome": False},
+        "dedup_check": None,
+        "heartbeats": [],
+        "last_heartbeat": None,
         "overrides": [],
         "blocked": None,
         "history": [{"at_wib": stamp, "event": "init",
@@ -385,19 +398,15 @@ def save_state(path, data):
     data["updated_at_wib"] = now_wib_iso()
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_name(p.name + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n",
-                   encoding="utf-8")
-    tmp.replace(p)
+    stitch.atomic_write_json(p, data)
 
 
 def write_phase_checkpoint(state_path, state):
     """Hash-locked snapshot beside the state, one per hunt."""
     out = Path(state_path).with_name(
         Path(state_path).stem + ".checkpoint.json")
-    out.write_text(json.dumps(
-        checkpoint_mod.make_checkpoint(state), indent=2,
-        ensure_ascii=False) + "\n", encoding="utf-8")
+    stitch.atomic_write_json(
+        out, checkpoint_mod.make_checkpoint(state))
     return out
 
 
@@ -448,6 +457,52 @@ def _record_override(state, phase, reason, waived):
                             f"{'; '.join(waived)})")
 
 
+def honesty_problem(state):
+    """Report gate: denominator plus a label per planned lane."""
+    if not state.get("planned_lanes"):
+        return ("no planned_lanes recorded, so the coverage "
+                "denominator is unknown; record planned lanes at "
+                "init or with the plan command before report")
+    result = honesty_gate.check(state)
+    if result["report_ready"]:
+        return None
+    return ("honesty gate: " + "; ".join(result["problems"][:4]))
+
+
+def dedup_problem(state):
+    """Peer-review gate: platform dedup must have run, or the
+    skip must be recorded with a reason. Silence is not a check."""
+    record = state.get("dedup_check")
+    if not record:
+        return ("platform dedup not recorded; run platform_dedup "
+                "check against the program corpus, or record a "
+                "skip reason with the dedup command")
+    if record.get("band") in ("likely-duplicate", "duplicate"):
+        return (f"platform dedup band is {record['band']} "
+                f"(top score {record.get('top_score')}); kill or "
+                "differentiate the finding before report")
+    return None
+
+
+def record_dedup(state, candidate, records=None, skip_reason=""):
+    if skip_reason.strip():
+        state["dedup_check"] = {
+            "band": "skipped", "reason": stitch.redact_text(
+                skip_reason.strip()), "at_wib": now_wib_iso(),
+            "hunt_id": state["hunt_id"]}
+    else:
+        result = platform_dedup.check_candidate(candidate, records or [])
+        state["dedup_check"] = {
+            "band": result["band"], "top_score": result["top_score"],
+            "corpus_size": result["corpus_size"],
+            "platforms": result["platforms"],
+            "candidate": stitch.redact_text(candidate),
+            "at_wib": now_wib_iso(), "hunt_id": state["hunt_id"]}
+    _log(state, "dedup", state["dedup_check"]["band"])
+    stitch.heartbeat(state, "dedup", state["dedup_check"]["band"])
+    return state["dedup_check"]
+
+
 def advance(state, to=None, artifacts=(), note="", override_reason="",
             unblock=False, base_dir=".", now_epoch=None):
     """Move the hunt. Raises GateRefusal or ValueError."""
@@ -493,6 +548,14 @@ def advance(state, to=None, artifacts=(), note="", override_reason="",
             problem = trust_gate_problem(state)
             if problem:
                 waived.append(problem)
+        if to in ("peer-review", "report", "retest"):
+            problem = dedup_problem(state)
+            if problem:
+                waived.append(problem)
+        if to in ("report", "retest"):
+            problem = honesty_problem(state)
+            if problem:
+                waived.append(problem)
         days_left = contest_days_left(state)
         if days_left is not None and days_left < 0:
             waived.append(f"contest deadline passed "
@@ -533,6 +596,7 @@ def advance(state, to=None, artifacts=(), note="", override_reason="",
         state["status"] = "active"
     _log(state, "advance", f"{current} -> {to}"
          + (f" ({note})" if note else ""))
+    stitch.heartbeat(state, "advance", f"{current} -> {to}")
     sync_attack_graph(state, base_dir)
     return state
 
@@ -544,6 +608,7 @@ def block(state, reason):
                         "phase": state["current_phase"]}
     state["status"] = "blocked"
     _log(state, "block", reason.strip())
+    stitch.heartbeat(state, "block", reason.strip())
     return state
 
 
@@ -553,6 +618,12 @@ def complete(state, artifacts=(), note="", override_reason="",
         raise GateRefusal("complete is only allowed from the retest "
                           f"phase (currently {state['current_phase']})")
     waived = missing_criteria(state, "retest", artifacts, note, base_dir)
+    recorded = state.get("recorded") or {}
+    if not (recorded.get("episode") and recorded.get("outcome")):
+        waived.append(
+            "auto-record mandatory: episode and outcome must be "
+            "recorded before complete (hunt.py record), so the "
+            "next hunt starts from memory, not from zero")
     if waived and not override_reason.strip():
         raise GateRefusal("complete refused: " + "; ".join(waived) +
                           ". Pass --override-reason to record why.")
@@ -569,6 +640,7 @@ def complete(state, artifacts=(), note="", override_reason="",
     state["status"] = "completed"
     state["blocked"] = None
     _log(state, "complete", note or "hunt completed")
+    stitch.heartbeat(state, "complete", note or "hunt completed")
     sync_attack_graph(state, base_dir)
     return state
 
@@ -725,6 +797,16 @@ def status_dict(state, base_dir="."):
         "coverage_ledger": state["coverage"],
         "overrides": state["overrides"],
         "attack_graph_counts": graph_counts(state, base_dir),
+        "planned_lanes": state.get("planned_lanes") or [],
+        "depth": state.get("depth", 1),
+        "repeat": state.get("repeat") or {"repeat": False},
+        "recorded": state.get("recorded") or {},
+        "dedup_check": state.get("dedup_check"),
+        "heartbeat": stitch.heartbeat_status(state),
+        "lanes_this_phase": sorted(
+            stitch.lanes_for_phase(state["current_phase"])),
+        "honesty": (honesty_gate.check(state)
+                    if state.get("planned_lanes") else None),
         "next_gate_missing": missing_criteria(
             state, state["current_phase"], base_dir=base_dir)
         if state["status"] != "completed" else [],
@@ -769,6 +851,16 @@ def render_status(state, base_dir="."):
         counts = info["attack_graph_counts"]
         lines.append("Attack graph: " + ", ".join(
             f"{k}={v}" for k, v in counts.items()))
+    hb = info.get("heartbeat") or {}
+    if hb.get("ok"):
+        lines.append(f"Heartbeat: {hb['last']['event']} "
+                     f"{hb['age_s']}s ago"
+                     + (" STALE" if hb["stale"] else ""))
+    else:
+        lines.append(f"Heartbeat: {hb.get('reason', 'none')}")
+    if info.get("lanes_this_phase"):
+        lines.append("Lanes this phase: "
+                     + ", ".join(info["lanes_this_phase"]))
     for missing in info["next_gate_missing"]:
         lines.append(f"Gate: {missing}")
     return "\n".join(lines) + "\n"
@@ -809,6 +901,21 @@ def render_report(state, base_dir="."):
                          f"{entry['phase']} | {entry['note'] or '-'} |")
     else:
         lines.append("Nothing recorded. That is a gap, not coverage.")
+    honesty = info.get("honesty")
+    lines += ["", "## Coverage honesty", ""]
+    if honesty:
+        lines.append(honesty_gate.render(honesty).strip())
+    else:
+        lines.append("No planned lanes recorded. Denominator "
+                     "unknown; this report makes no coverage claim.")
+    dedup = info.get("dedup_check")
+    lines += ["", "## Platform dedup", "",
+              (f"Band: {dedup['band']}"
+               + (f", corpus {dedup.get('corpus_size')} records"
+                  if dedup.get("corpus_size") else "")
+               + (f", skip reason: {dedup['reason']}"
+                  if dedup.get("reason") else ""))
+              if dedup else "Not recorded. That is a gap."]
     lines += ["", "## Budgets and overrides", "",
               f"Loops used: {info['budgets']['loops_used']} of "
               f"{info['budgets']['max_loops']}. Elapsed: "
@@ -830,7 +937,7 @@ def render_report(state, base_dir="."):
     for event in state["history"]:
         lines.append(f"- {event['at_wib']} {event['event']}: "
                      f"{event['detail']}")
-    return "\n".join(lines) + "\n"
+    return stitch.redact_text("\n".join(lines) + "\n")
 
 
 # ---------------------------------------------------------------- CLI
@@ -875,10 +982,27 @@ def cmd_init(args):
                           kyc_decision=args.kyc_decision or "",
                           trust_signals=trust_signals,
                           trust_decision=getattr(
-                              args, "trust_decision", "") or "")
+                              args, "trust_decision", "") or "",
+                          planned_lanes=[x.strip() for x in
+                                         (getattr(args, "planned_lanes",
+                                                  "") or "").split(",")
+                                         if x.strip()],
+                          depth=getattr(args, "depth", 1) or 1)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    episodic_path = getattr(args, "episodic", "") or ""
+    if episodic_path:
+        episodes = [e for e in episodic_memory.load(episodic_path)
+                    if e.get("target") == args.target]
+        check = stitch.repeat_plan_check(
+            episodes, state["planned_lanes"],
+            depth=getattr(args, "depth", 1) or 1)
+        state["repeat"] = check
+        if not check["ok"]:
+            print("refused: " + "; ".join(check["problems"]),
+                  file=sys.stderr)
+            return 1
     trust_problem = trust_gate_problem(state)
     if trust_problem and trust_signals:
         print(f"refused: {trust_problem}", file=sys.stderr)
@@ -923,6 +1047,9 @@ def cmd_advance(args):
         advance(state, to=args.to, artifacts=args.artifact or (),
                 note=args.note, override_reason=args.override_reason,
                 unblock=args.unblock, base_dir=base)
+        stitch.heartbeat(state, "advance",
+                         f"phase {state['current_phase']}",
+                         state_path=args.state)
         save_state(args.state, state)
         write_phase_checkpoint(args.state, state)
     except GateRefusal as exc:
@@ -993,6 +1120,95 @@ def cmd_report(args):
         print(f"report -> {args.out}")
     else:
         sys.stdout.write(text)
+    return 0
+
+
+def auto_record(state, episodic_path, ledger_path, verdict,
+                bug_class, note=""):
+    """Mandatory memory: episode plus outcome, bound by hunt_id."""
+    episode = episodic_memory.record(
+        episodic_path, state["target"], "decision",
+        note or f"hunt {state['hunt_id']} closed at depth "
+                f"{state.get('depth', 1)}",
+        meta={"planned_lanes": state.get("planned_lanes") or [],
+              "depth": state.get("depth", 1),
+              "phase": state["current_phase"]},
+        hunt_id=state["hunt_id"])
+    outcome = outcome_ledger.record(ledger_path, {
+        "class": bug_class, "verdict": verdict,
+        "program": (state.get("platform") or {}).get("name", ""),
+        "hunt_id": state["hunt_id"], "note": note})
+    state["recorded"] = {"episode": True, "outcome": True,
+                         "episodic_path": str(episodic_path),
+                         "ledger_path": str(ledger_path)}
+    _log(state, "record", f"{bug_class}/{verdict}")
+    stitch.heartbeat(state, "record", f"{bug_class}/{verdict}")
+    return {"episode": episode, "outcome": outcome}
+
+
+def cmd_record(args):
+    state = _load_or_report(args.state)
+    if state is None:
+        return 2
+    try:
+        auto_record(state, args.episodic, args.ledger,
+                    args.verdict, args.bug_class, args.note or "")
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    stitch.heartbeat(state, "record", args.bug_class,
+                     state_path=args.state)
+    save_state(args.state, state)
+    print(f"recorded episode+outcome for {state['hunt_id']}")
+    return 0
+
+
+def cmd_plan(args):
+    state = _load_or_report(args.state)
+    if state is None:
+        return 2
+    lanes = [x.strip() for x in args.lanes.split(",") if x.strip()]
+    if not lanes:
+        print("error: --lanes needs at least one lane", file=sys.stderr)
+        return 2
+    state["planned_lanes"] = lanes
+    _log(state, "plan", ", ".join(lanes))
+    stitch.heartbeat(state, "plan", ", ".join(lanes),
+                     state_path=args.state)
+    save_state(args.state, state)
+    print(f"planned lanes ({len(lanes)}): {', '.join(lanes)}")
+    return 0
+
+
+def cmd_dedup(args):
+    state = _load_or_report(args.state)
+    if state is None:
+        return 2
+    try:
+        records = []
+        if args.corpus:
+            records = platform_dedup.load_records(args.corpus)
+        record = record_dedup(state, args.candidate or "",
+                              records=records,
+                              skip_reason=args.skip_reason or "")
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    stitch.heartbeat(state, "dedup", record["band"],
+                     state_path=args.state)
+    save_state(args.state, state)
+    print(f"dedup: {record['band']}")
+    return 0
+
+
+def cmd_heartbeat(args):
+    state = _load_or_report(args.state)
+    if state is None:
+        return 2
+    entry = stitch.heartbeat(state, args.event, args.note or "",
+                             state_path=args.state)
+    save_state(args.state, state)
+    print(f"heartbeat: {entry['event']} phase={entry['phase']}")
     return 0
 
 
@@ -1098,6 +1314,14 @@ def main(argv=None):
     init.add_argument("--trust-decision", default="",
                       help="owner's recorded decision to hunt a "
                            "low-trust program anyway")
+    init.add_argument("--planned-lanes", default="",
+                      help="comma list; the honesty denominator")
+    init.add_argument("--episodic", default="",
+                      help="episodic memory file; a repeat hunt "
+                           "on this target must plan deeper")
+    init.add_argument("--depth", type=int, default=1,
+                      help="1 surface, 2 authenticated, 3 chains, "
+                           "4 source/fuzz/native")
     init.add_argument("--max-loops", type=int, default=3)
     init.add_argument("--time-budget-minutes", type=int, default=480)
     init.add_argument("--force", action="store_true")
@@ -1137,6 +1361,36 @@ def main(argv=None):
                        required=True)
     cover.add_argument("--note", default="")
     cover.set_defaults(func=cmd_cover)
+
+    plan = sub.add_parser("plan", help="record planned lanes")
+    plan.add_argument("--state", required=True)
+    plan.add_argument("--lanes", required=True,
+                      help="comma list, the honesty denominator")
+    plan.set_defaults(func=cmd_plan)
+
+    dedup = sub.add_parser("dedup", help="record platform dedup")
+    dedup.add_argument("--state", required=True)
+    dedup.add_argument("--candidate", default="")
+    dedup.add_argument("--corpus", default="",
+                       help="known-issue records file")
+    dedup.add_argument("--skip-reason", default="")
+    dedup.set_defaults(func=cmd_dedup)
+
+    hb = sub.add_parser("heartbeat", help="report progress")
+    hb.add_argument("--state", required=True)
+    hb.add_argument("--event", default="progress")
+    hb.add_argument("--note", default="")
+    hb.set_defaults(func=cmd_heartbeat)
+
+    rec = sub.add_parser("record", help="record episode+outcome")
+    rec.add_argument("--state", required=True)
+    rec.add_argument("--episodic", required=True)
+    rec.add_argument("--ledger", required=True)
+    rec.add_argument("--verdict", required=True,
+                     choices=outcome_ledger.VERDICTS)
+    rec.add_argument("--class", dest="bug_class", required=True)
+    rec.add_argument("--note", default="")
+    rec.set_defaults(func=cmd_record)
 
     report = sub.add_parser("report", help="render hunt report")
     report.add_argument("--state", required=True)

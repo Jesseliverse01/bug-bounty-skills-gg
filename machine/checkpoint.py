@@ -21,6 +21,8 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 
 def _digest(state):
     blob = json.dumps(state, sort_keys=True,
@@ -78,9 +80,8 @@ def resume_plan(checkpoint, base_dir="."):
 def write_checkpoint(state_path, out_path):
     state = json.loads(Path(state_path).read_text(encoding="utf-8"))
     checkpoint = make_checkpoint(state)
-    Path(out_path).write_text(
-        json.dumps(checkpoint, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8")
+    import stitch
+    stitch.atomic_write_json(out_path, checkpoint)
     return checkpoint
 
 

@@ -97,6 +97,20 @@ def render(skills, tier_a, tier_b, candidates):
         "",
     ]
     lines += [f"- {g}: {n}" for g, n in sorted(groups.items())]
+    sys.path.insert(0, str(ROOT / "machine"))
+    try:
+        import stitch
+        quality = stitch.quality_summary(ROOT)
+        lines += ["", "## Depth (measured words per skill)", "",
+                  f"- deep (>=2000 words): {quality['deep']}",
+                  f"- standard (500-1999): {quality['standard']}",
+                  f"- thin (<500): {quality['thin']}",
+                  "",
+                  "Thin is a label, not a deletion order. The "
+                  "router scores depth so a thin skill never "
+                  "outranks a deep lane on the same surface.", ""]
+    except Exception as exc:
+        lines += ["", f"Depth unavailable: {exc}", ""]
     lines += ["", "## Tier C overlap candidates (review only)", ""]
     if candidates:
         lines += [f"- {a} / {b} (shared: {', '.join(s)})"

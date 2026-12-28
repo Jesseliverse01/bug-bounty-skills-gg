@@ -34,10 +34,18 @@ import argparse
 import csv
 import io
 import json
+import sys
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auth_hardening  # noqa: E402
+
+LIMITER = auth_hardening.AdaptiveRateLimiter(rate_per_sec=2.0, burst=1)
 
 METHODS = ("get", "put", "post", "delete", "options", "head", "patch", "trace")
 # Guard the common false friends that merely end in "id":
@@ -60,9 +68,26 @@ def is_idor_param(name):
 def load_input(source):
     """Return parsed spec dict from a local file or an explicit URL."""
     if re.match(r"^https?://", source):
-        req = urllib.request.Request(source, headers={"User-Agent": "apimap/1.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:  # noqa: S310 - explicit URL
-            raw = resp.read(10 * 1024 * 1024)
+        def send():
+            req = urllib.request.Request(
+                source, headers={"User-Agent": "apimap/1.0"})
+            try:
+                with urllib.request.urlopen(req, timeout=15) as resp:  # noqa: S310
+                    return resp.status, dict(resp.headers), \
+                        resp.read(10 * 1024 * 1024)
+            except urllib.error.HTTPError as exc:
+                return exc.code, dict(exc.headers or {}), \
+                    exc.read(10 * 1024 * 1024)
+        status, _h, raw, _e = auth_hardening.request_with_limiter(
+            LIMITER, send)
+        if status == 429:
+            raise ValueError(
+                "spec fetch rate-limited (429) after retries; "
+                "back off and retry later, do not hammer")
+        if status >= 400:
+            raise urllib.error.HTTPError(
+                source, status, f"spec fetch failed: {status}",
+                _h, None)
         name = source.split("?", 1)[0]
     else:
         with open(source, "rb") as fh:

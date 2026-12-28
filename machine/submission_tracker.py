@@ -27,6 +27,14 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+def _redact(text):
+    try:
+        import stitch
+        return stitch.redact_text(text)
+    except Exception:
+        return text
+
+
 STATUSES = ("submitted", "acknowledged", "triaged", "accepted",
             "duplicate", "informative", "rejected", "paid",
             "appeal_window", "closed")
@@ -64,7 +72,8 @@ def validate(entry):
             "submitted": submitted.isoformat(),
             "last_touch": str(last_touch),
             "appeal_deadline": str(appeal),
-            "note": str(entry.get("note") or "")}
+            "hunt_id": str(entry.get("hunt_id") or ""),
+            "note": _redact(str(entry.get("note") or ""))}
 
 
 def load(path):
@@ -77,10 +86,10 @@ def load(path):
 
 
 def save(path, entries):
-    Path(path).write_text(json.dumps(
-        {"tool": "submission_tracker.py",
-         "submissions": [validate(e) for e in entries]},
-        indent=2) + "\n", encoding="utf-8")
+    import stitch
+    stitch.atomic_write_json(path, {
+        "tool": "submission_tracker.py",
+        "submissions": [validate(e) for e in entries]})
 
 
 def add(entries, entry):

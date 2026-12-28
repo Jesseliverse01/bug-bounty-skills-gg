@@ -32,17 +32,17 @@ KINDS = ("surface", "hypothesis", "dead_end", "decision",
          "finding", "open_thread", "note")
 
 
-def record(path, target, kind, text, meta=None, ts=None):
+def record(path, target, kind, text, meta=None, ts=None, hunt_id=""):
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {', '.join(KINDS)}")
     if not str(target).strip() or not str(text).strip():
         raise ValueError("episode needs target and text")
+    import stitch
     entry = {"ts": ts or int(time.time()), "target": str(target),
-             "kind": kind, "text": str(text), "meta": meta or {}}
-    p = Path(path)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(entry) + "\n")
+             "kind": kind, "text": stitch.redact_text(str(text)),
+             "hunt_id": str(hunt_id or (meta or {}).get("hunt_id", "")),
+             "meta": stitch.redact_obj(meta or {})}
+    stitch.append_jsonl(path, entry)
     return entry
 
 
@@ -58,10 +58,13 @@ def load(path):
     return out
 
 
-def recall(path, target=None, ledger=None):
+def recall(path, target=None, ledger=None, hunt_id=None):
     episodes = load(path)
     if target:
         episodes = [e for e in episodes if e["target"] == target]
+    if hunt_id:
+        episodes = [e for e in episodes
+                    if e.get("hunt_id") == hunt_id]
     by_kind = {}
     for ep in episodes:
         by_kind.setdefault(ep["kind"], []).append(ep["text"])

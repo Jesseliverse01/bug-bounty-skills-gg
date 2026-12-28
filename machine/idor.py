@@ -54,6 +54,11 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auth_hardening  # noqa: E402
+
+LIMITER = auth_hardening.AdaptiveRateLimiter(rate_per_sec=5.0, burst=3)
+
 MAX_URLS = 500
 MAX_REQUESTS = 1500  # urls x methods x 3 roles
 METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
@@ -128,28 +133,33 @@ def fetch(url, cookie, timeout, method="GET", body=None, content_type=None):
         headers["Cookie"] = cookie
     if content_type and body is not None:
         headers["Content-Type"] = content_type
-    req = urllib.request.Request(url, data=body, headers=headers,
-                                 method=method)
-    try:
-        with _OPENER.open(req, timeout=timeout) as resp:
-            body = resp.read(MAX_BODY_BYTES)
-            status = resp.status
-    except urllib.error.HTTPError as exc:
-        # 3xx (redirect not followed), 4xx, 5xx all land here with a body.
+    def send():
+        req = urllib.request.Request(url, data=body, headers=headers,
+                                     method=method)
         try:
-            body = exc.read(MAX_BODY_BYTES)
-        except Exception:
-            body = b""
-        status = exc.code
+            with _OPENER.open(req, timeout=timeout) as resp:
+                return resp.status, dict(resp.headers), \
+                    resp.read(MAX_BODY_BYTES)
+        except urllib.error.HTTPError as exc:
+            try:
+                payload = exc.read(MAX_BODY_BYTES)
+            except Exception:
+                payload = b""
+            return exc.code, dict(exc.headers or {}), payload
+    try:
+        status, _headers, body, _event = \
+            auth_hardening.request_with_limiter(LIMITER, send)
     except Exception as exc:  # DNS, connect, TLS, timeout, bad URL, ...
         return {"status": None, "length": 0, "sha256": None,
-                "body_text": "", "error": f"{type(exc).__name__}: {exc}"}
+                "body_text": "", "error": f"{type(exc).__name__}: {exc}",
+                "rate_limited": False}
     return {
         "status": status,
         "length": len(body),
         "sha256": hashlib.sha256(body).hexdigest(),
         "body_text": body.decode("utf-8", errors="replace"),
         "error": None,
+        "rate_limited": status == 429,
     }
 
 

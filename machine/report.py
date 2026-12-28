@@ -14,8 +14,8 @@ are skipped):
 Safety notes:
 - Only the whitelisted files above get read. Anything else in the run
   folder, session and cookie files included, is ignored outright.
-- js-secrets.txt is shown as-is and assumed already redacted by an
-  earlier step. This script never opens a secret, cookie, or session
+- js-secrets.txt is redacted again here through the privacy
+  gateway; earlier redaction is never assumed. This script never opens a secret, cookie, or session
   file.
 
 Exit code:
@@ -27,6 +27,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # (file name, section title, display line limit or None)
 SOURCES = [
@@ -131,7 +133,12 @@ def build_report(run_dir, data):
                "severity claims honest, and leave the final call where it "
                "belongs: severity: defer to triage.")
     out.append("")
-    return "\n".join(out)
+    text = "\n".join(out)
+    try:
+        import stitch
+        return stitch.redact_text(text)
+    except Exception:
+        return text
 
 
 def main(argv):

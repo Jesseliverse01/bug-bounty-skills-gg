@@ -57,6 +57,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auth_hardening  # noqa: E402
+
+LIMITER = auth_hardening.AdaptiveRateLimiter(rate_per_sec=2.0, burst=1)
 
 _LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 MAX_PAGES = 60
@@ -174,14 +177,24 @@ class Crawler:
         return origin_of(url) == self.origin
 
     def fetch(self, url):
-        request = urllib.request.Request(
-            url, headers={"User-Agent": "deep-crawl/1.0", **self.headers})
+        def send():
+            request = urllib.request.Request(
+                url, headers={"User-Agent": "deep-crawl/1.0",
+                              **self.headers})
+            try:
+                with urllib.request.urlopen(request,
+                                            timeout=10) as response:
+                    return (response.status, dict(response.headers),
+                            (response.headers.get_content_type(),
+                             response.read(MAX_BYTES).decode(
+                                 "utf-8", "replace")))
+            except urllib.error.HTTPError as exc:
+                return exc.code, dict(exc.headers or {}), \
+                    ("", exc.read(MAX_BYTES).decode("utf-8", "replace"))
         try:
-            with urllib.request.urlopen(request, timeout=10) as response:
-                body = response.read(MAX_BYTES).decode("utf-8", "replace")
-                return response.status, response.headers.get_content_type(), body
-        except urllib.error.HTTPError as exc:
-            return exc.code, "", exc.read(MAX_BYTES).decode("utf-8", "replace")
+            status, _h, (ctype, body), _e = \
+                auth_hardening.request_with_limiter(LIMITER, send)
+            return status, ctype, body
         except Exception as exc:
             return None, "", f"{type(exc).__name__}: {exc}"
 
@@ -373,17 +386,26 @@ def graphql_http(url, headers, query, scope_file=None):
         url, data=body, method="POST",
         headers={"Content-Type": "application/json",
                  "User-Agent": "deep-crawl/1.0", **headers})
+    def send():
+        try:
+            with urllib.request.urlopen(request, timeout=10) as response:
+                return response.status, dict(response.headers), \
+                    response.read(MAX_BYTES)
+        except urllib.error.HTTPError as exc:
+            return exc.code, dict(exc.headers or {}), exc.read(MAX_BYTES)
     try:
-        with urllib.request.urlopen(request, timeout=10) as response:
-            return {"status": response.status,
-                    "body": json.loads(response.read(MAX_BYTES) or b"{}")}
-    except urllib.error.HTTPError as exc:
-        raw = exc.read(MAX_BYTES).decode("utf-8", "replace")
+        status, _h, raw_bytes, _e = \
+            auth_hardening.request_with_limiter(LIMITER, send)
+        if status != 429 and status < 400:
+            return {"status": status,
+                    "body": json.loads(raw_bytes or b"{}")}
+        raw = raw_bytes.decode("utf-8", "replace")
         try:
             parsed = json.loads(raw)
         except json.JSONDecodeError:
             parsed = {"raw": raw[:500]}
-        return {"status": exc.code, "body": parsed}
+        return {"status": status, "body": parsed,
+                "rate_limited": status == 429}
     except Exception as exc:
         return {"status": None, "error": f"{type(exc).__name__}: {exc}"}
 

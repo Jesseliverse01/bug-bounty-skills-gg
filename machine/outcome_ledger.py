@@ -26,6 +26,14 @@ import json
 import sys
 from pathlib import Path
 
+def _redact(text):
+    try:
+        import stitch
+        return stitch.redact_text(text)
+    except Exception:
+        return text
+
+
 VERDICTS = ("accepted", "paid", "duplicate", "informative",
             "rejected", "not_applicable")
 POSITIVE = ("accepted", "paid")
@@ -50,15 +58,14 @@ def validate_outcome(entry):
             "severity": str(entry.get("severity") or "").lower(),
             "payout_usd": float(payout),
             "hypothesis_score": entry.get("hypothesis_score"),
-            "note": str(entry.get("note") or "")}
+            "hunt_id": str(entry.get("hunt_id") or ""),
+            "note": _redact(str(entry.get("note") or ""))}
 
 
 def record(path, entry):
     clean = validate_outcome(entry)
-    p = Path(path)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    with p.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(clean) + "\n")
+    import stitch
+    stitch.append_jsonl(path, clean)
     return clean
 
 
