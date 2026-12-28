@@ -236,7 +236,7 @@ def parse_version(version):
     backport = any(m in raw for m in BACKPORT_MARKERS)
     core = raw.split(":", 1)[-1]          # drop epoch
     core = core.split("+", 1)[0]          # drop build metadata
-    core = re.split(r"[-~]", core, 1)[0]  # drop packaging suffix
+    core = re.split(r"[-~]", core, maxsplit=1)[0]
     parts = []
     for chunk in core.split("."):
         digits = re.match(r"\d+", chunk)
