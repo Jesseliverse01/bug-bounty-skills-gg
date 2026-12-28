@@ -778,6 +778,133 @@ def fault_plan():
                     "NOT RUN label with a reason"}
 
 
+CLASSICAL_VULN = {
+    "rsa": "Shor breaks RSA key transport and signatures",
+    "ecdsa": "Shor breaks ECDSA signatures",
+    "ecdh": "Shor breaks ECDH key agreement",
+    "x25519": "classical leg only, needs hybrid PQ leg",
+    "ed25519": "Shor breaks Ed25519 signatures",
+    "dsa": "Shor breaks DSA",
+    "diffie-hellman": "Shor breaks finite-field DH",
+    "secp256k1": "Shor breaks secp256k1 keys",
+    "p-256": "Shor breaks P-256 keys",
+    "sha1": "weak hash, collision-broken classically",
+    "md5": "weak hash, collision-broken classically",
+    "des": "weak cipher, brute-forceable classically",
+    "3des": "weak cipher, deprecated",
+    "rc4": "weak cipher, biased keystream",
+}
+
+
+def classical_exposure(text):
+    """Inventory quantum-vulnerable classical crypto in text."""
+    low = (text or "").lower()
+    hits = [{"algorithm": k, "risk": v}
+            for k, v in CLASSICAL_VULN.items() if k in low]
+    pq = detect_surface(text)["quantum_surface"]
+    return {"exposed": hits, "count": len(hits),
+            "pq_present": pq,
+            "verdict": ("fail" if hits and not pq else
+                        "warn" if hits else "pass")}
+
+
+def hndl_score(data_lifetime_years, migration_years,
+               quantum_threat_years):
+    """Mosca inequality: X + Y > Z means already too late."""
+    x, y, z = (float(data_lifetime_years), float(migration_years),
+               float(quantum_threat_years))
+    margin = z - (x + y)
+    band = ("critical" if margin < 0 else
+            "urgent" if margin < 3 else
+            "plan" if margin < 7 else "monitor")
+    return {"x_lifetime": x, "y_migration": y, "z_threat": z,
+            "margin_years": margin, "band": band,
+            "harvest_now_decrypt_later": margin < 0}
+
+
+def acvp_gate(document, runner=None):
+    """ACVP/KAT vector gate, same honesty shape as Wycheproof."""
+    groups = (document or {}).get("testGroups") or []
+    tests = [t for g in groups for t in g.get("tests", [])]
+    if not tests:
+        return {"verdict": "warn", "coverage": "NOT RUN: no vectors",
+                "total": 0}
+    if runner is None:
+        return {"verdict": "warn", "total": len(tests),
+                "coverage": "NOT RUN: schema only, no runner"}
+    bad = [t.get("tcId") for t in tests
+           if bool(runner(t)) != (t.get("result") == "valid")]
+    return {"verdict": "fail" if bad else "pass",
+            "total": len(tests), "mismatches": bad,
+            "coverage": "executed"}
+
+
+CT_PATTERNS = [
+    ("secret-branch", r"if\s*\([^)]*\b(secret|sk|key|seed)\b"),
+    ("secret-division", r"\b(secret|sk|coeff)\w*\s*/\s*\w"),
+    ("secret-index", r"\[\s*(secret|sk|key)\w*\s*\]"),
+    ("early-exit-compare", r"memcmp|strcmp|==\s*expected"),
+    ("variable-time-mod", r"%\s*(3329|8380417)"),
+]
+
+
+def ct_source_lint(text):
+    """Heuristic constant-time lint over source text.
+
+    Flags secret-dependent branch/division/index shapes
+    (KyberSlash class). Heuristic only: a clean lint is not
+    proof, TVLA measurement decides.
+    """
+    import re
+    hits = []
+    for name, pat in CT_PATTERNS:
+        for m in re.finditer(pat, text or ""):
+            hits.append({"pattern": name,
+                         "excerpt": m.group(0)[:60]})
+    return {"hits": hits, "count": len(hits),
+            "verdict": "warn" if hits else "pass",
+            "note": "heuristic; confirm with TVLA"}
+
+
+def rng_check(config):
+    """Entropy source check for PQ key generation."""
+    config = dict(config or {})
+    findings = []
+    src = str(config.get("entropy_source", "")).lower()
+    findings.append(_finding(
+        "csprng-source",
+        any(k in src for k in ("getrandom", "arc4random",
+                               "os.urandom", "secrets",
+                               "getentropy", "drbg")),
+        f"entropy_source={src or 'unstated'}"))
+    findings.append(_finding(
+        "no-seeded-prng",
+        not config.get("seeded_prng_for_keys"),
+        "seeded PRNG must not generate PQ keys"))
+    findings.append(_finding(
+        "hedged-signing",
+        bool(config.get("hedged_signing", True)),
+        "ML-DSA hedged signing preferred over deterministic",
+        severity="medium"))
+    failed = [f for f in findings if not f["ok"]]
+    return {"findings": findings,
+            "verdict": "fail" if failed else "pass",
+            "denominator": len(findings)}
+
+
+def tls_ssh_probe_plan(host="target"):
+    """Live-surface probe plan, plan only, no traffic sent."""
+    return {"host": host, "count": 6, "probes": [
+        "TLS hybrid-first ClientHello (X25519MLKEM768) accepted?",
+        "TLS classical-only offered: server still picks classical?",
+        "TLS explicit curve list silently drops hybrid default?",
+        "cert chain signature algorithm quantum-vulnerable?",
+        "SSH kex offers sntrup761x25519 or mlkem768 hybrid?",
+        "SSH host key algorithm classical-only with no PQ plan?",
+    ], "note": "plan only; run inside signed scope"}
+
+
+
 def audit(spec):
     """One call: detect, check artifact, check config, mutate."""
     spec = dict(spec or {})
@@ -810,6 +937,19 @@ def audit(spec):
     if spec.get("formal_evidence") is not None:
         extras["formal"] = formal_checklist(
             spec["formal_evidence"])
+    extras["classical_exposure"] = classical_exposure(
+        spec.get("surface_text", ""))
+    if spec.get("hndl"):
+        h = spec["hndl"]
+        extras["hndl"] = hndl_score(h.get("lifetime", 0),
+                                    h.get("migration", 0),
+                                    h.get("threat", 0))
+    if spec.get("source_text"):
+        extras["ct_lint"] = ct_source_lint(spec["source_text"])
+    if spec.get("rng"):
+        extras["rng"] = rng_check(spec["rng"])
+        if extras["rng"]["verdict"] == "fail":
+            failed.append({"check": "rng"})
     extras["downgrade_probes"] = hybrid_downgrade_probes(
         spec.get("config") or {})
     verdict = ("fail" if failed else
@@ -882,6 +1022,13 @@ def self_test():
     assert hybrid_downgrade_probes()["count"] >= 6
     assert formal_checklist()["denominator"] == 8
     assert fault_plan()["count"] == 10
+    assert classical_exposure("RSA ECDSA")["verdict"] == "fail"
+    assert hndl_score(10, 5, 12)["band"] == "critical"
+    assert acvp_gate({})["verdict"] == "warn"
+    assert ct_source_lint("if (secret) x();")["count"] >= 1
+    assert rng_check({"entropy_source": "getrandom"})[
+        "verdict"] == "pass"
+    assert tls_ssh_probe_plan()["count"] == 6
     return {"ok": True, "parameter_sets": len(PARAMETER_SETS)}
 
 
@@ -905,6 +1052,11 @@ def main(argv=None):
     cbom.add_argument("file", help="JSON inventory list")
     sub.add_parser("formal")
     sub.add_parser("faults")
+    sub.add_parser("probes-tls")
+    hndl = sub.add_parser("hndl")
+    hndl.add_argument("--lifetime", type=float, default=10)
+    hndl.add_argument("--migration", type=float, default=5)
+    hndl.add_argument("--threat", type=float, default=12)
     sub.add_parser("example")
     sub.add_parser("self-test")
     args = parser.parse_args(argv)
@@ -930,6 +1082,11 @@ def main(argv=None):
     elif args.cmd == "cbom":
         result = cbom_readiness(json.loads(
             Path(args.file).read_text(encoding="utf-8")))
+    elif args.cmd == "probes-tls":
+        result = tls_ssh_probe_plan()
+    elif args.cmd == "hndl":
+        result = hndl_score(args.lifetime, args.migration,
+                            args.threat)
     elif args.cmd == "formal":
         result = formal_checklist()
     elif args.cmd == "faults":

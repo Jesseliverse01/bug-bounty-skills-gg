@@ -551,4 +551,4 @@ formerly lab-only modules to hunt phases, code skill routing
 scored by preset membership and measured depth, and preset
 reference validation. hunt.py enforces the honesty and
 platform-dedup gates at phase advance; MCP exposes the core
-lanes (72 tools, still no submit tool).
+lanes (79 tools, still no submit tool).

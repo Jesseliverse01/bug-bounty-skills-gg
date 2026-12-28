@@ -15,6 +15,12 @@ checked by release-qa/check.py.
   control, hybrid leg removal, proxy admin, CREATE2 pubkey
   binding, verify-gas griefing, with NOT RUN denominator.
   MCP grows to 73 tools (`evm_quantum_check`).
+- Quantum repo scrap delta (`eval/quantum-repo-scrap.md` ranked
+  evidence): classical-exposure inventory, Mosca HNDL scoring,
+  ACVP vector gate, constant-time source lint, RNG source check,
+  and TLS/SSH probe plan folded into `machine/quantum_audit.py`
+  own-written. MCP grows to 79 tools. PQClean skipped, archived
+  upstream.
 - Quantum security machine (`machine/quantum_audit.py`): the
   post-quantum lane is callable, not just readable. Surface
   detection for ML-DSA, ML-KEM, SLH-DSA, hybrid schemes,

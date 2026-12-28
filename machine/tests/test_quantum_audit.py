@@ -270,3 +270,26 @@ class AuditAndWiringTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_top1_deltas():
+    assert qa.classical_exposure("RSA ECDSA")["verdict"] == "fail"
+    assert qa.classical_exposure(
+        "ML-DSA-44 only")["verdict"] == "pass"
+    assert qa.hndl_score(10, 5, 12)["band"] == "critical"
+    assert qa.hndl_score(1, 1, 20)["band"] == "monitor"
+    assert qa.acvp_gate({})["verdict"] == "warn"
+    doc = {"testGroups": [{"tests": [
+        {"tcId": 1, "result": "valid"}]}]}
+    assert qa.acvp_gate(doc, runner=lambda t: True)[
+        "verdict"] == "pass"
+    assert qa.ct_source_lint(
+        "if (secret) x();")["count"] >= 1
+    assert qa.rng_check(
+        {"entropy_source": "getrandom"})["verdict"] == "pass"
+    assert qa.rng_check({})["verdict"] == "fail"
+    assert qa.tls_ssh_probe_plan()["count"] == 6
+    out = qa.audit({**qa.example(),
+                    "hndl": {"lifetime": 10, "migration": 5,
+                             "threat": 12}})
+    assert out["hndl"]["band"] == "critical"

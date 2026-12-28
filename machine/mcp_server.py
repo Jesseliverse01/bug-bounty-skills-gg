@@ -217,6 +217,20 @@ TOOLS = {
         a["inventory"]), ["inventory"]),
     "evm_quantum_check": (lambda a: evm_quantum.audit(
         a["spec"]), ["spec"]),
+    "quantum_exposure": (lambda a:
+        quantum_audit.classical_exposure(a.get("text", "")), []),
+    "quantum_hndl": (lambda a: quantum_audit.hndl_score(
+        a.get("lifetime", 10), a.get("migration", 5),
+        a.get("threat", 12)), []),
+    "quantum_ct_lint": (lambda a:
+        quantum_audit.ct_source_lint(a.get("text", "")), []),
+    "quantum_rng": (lambda a: quantum_audit.rng_check(
+        a.get("config") or {}), []),
+    "quantum_acvp": (lambda a: quantum_audit.acvp_gate(
+        a["document"]), ["document"]),
+    "quantum_tls_probes": (lambda a:
+        quantum_audit.tls_ssh_probe_plan(a.get("host", "target")),
+        []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
