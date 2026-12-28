@@ -176,9 +176,28 @@ Recon finds doors, these knock. In-scope targets and accounts you own only.
   and recorded after it. A failed fetch is incomplete with
   `source-fetch` in NOT RUN, never a silent pass. Lab:
   `labs/quantum-recall/`.
+- `quantum_proof.py`: the proof stage. Generates a runnable
+  Foundry PoC from the inferred vault spec, executes eight
+  mutations (truncated signature, amount field-swap, context
+  swap, hybrid leg-drop, nonce replay, cross-chain replay,
+  cross-protocol replay, weak-key registration without proof
+  of possession) against the target model and a safe reference
+  verifier, local forge or fork simulation, never a live
+  transaction. Potential upgrades to proven only on
+  differential over-acceptance with balance-delta impact
+  asserted, honest control passing, and the garbage negative
+  control rejected; either-leg acceptance masks the PQ-leg
+  attacks it hides. Evidence bundle hashes PoC sources,
+  results, and forge output, with a provenance manifest beside
+  the PoC. Wycheproof and CCTV vector runner with pinned
+  SHA-256 corpus check, over-acceptance exits nonzero,
+  crypto-condor adapter, Falcon boundary lengths, degenerate
+  weak-key family. No forge means NOT RUN and the finding
+  stays potential. Lab: `labs/quantum-proof/`.
 - `quantum_system.py`: the orchestration system around the
-  recall entry. Eight stages in a state machine (detect, recall,
-  fetch, audit, mutate, verdict, record, next-deeper-plan),
+  recall entry. Nine stages in a state machine (detect, recall,
+  fetch, audit, mutate, proof, verdict, record,
+  next-deeper-plan),
   stage order enforced, heartbeat and hash-locked checkpoint on
   every transition. Gates reuse the existing modules: program
   trust before fetch, budget governor before mutate, honesty
@@ -573,4 +592,4 @@ formerly lab-only modules to hunt phases, code skill routing
 scored by preset membership and measured depth, and preset
 reference validation. hunt.py enforces the honesty and
 platform-dedup gates at phase advance; MCP exposes the core
-lanes (82 tools, still no submit tool).
+lanes (84 tools, still no submit tool).

@@ -217,7 +217,11 @@ Route by signal:
   `machine/quantum_audit.py` first, it detects the surface,
   checks parameter sets, context and message binding, downgrade
   and hybrid leg removal, and sweeps mutations before deep
-  reading starts,
+  reading starts. Potential quantum findings go through
+  `machine/quantum_proof.py` before any report: executed
+  differential over-acceptance against the reference verifier
+  with balance-delta impact and both controls is what makes a
+  finding proven, everything else stays potential,
   `l2-rollup-security`,
   `uniswap-v4-hooks`, `consensus-crypto-implementation`, `soroban-stylus-fhe`,
   `bytecode-reverse`, and `offchain-keeper-relayer`

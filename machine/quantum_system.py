@@ -5,8 +5,8 @@ quantum_recall.py fetches and audits one target. This module is
 the system around it, so the pieces hold each other up instead of
 sitting side by side:
 
-    detect -> recall -> fetch -> audit -> mutate -> verdict
-           -> record -> next-deeper-plan
+    detect -> recall -> fetch -> audit -> mutate -> proof
+           -> verdict -> record -> next-deeper-plan
 
 Each stage is a state-machine transition; a stage cannot run out
 of order, and every transition heartbeats and checkpoints when a
@@ -37,11 +37,12 @@ import evm_quantum  # noqa: E402
 import honesty_gate  # noqa: E402
 import program_trust  # noqa: E402
 import quantum_audit  # noqa: E402
+import quantum_proof  # noqa: E402
 import quantum_recall as recall_mod  # noqa: E402
 import stitch  # noqa: E402
 
 STAGES = ("detect", "recall", "fetch", "audit", "mutate",
-          "verdict", "record", "next_plan")
+          "proof", "verdict", "record", "next_plan")
 DEEPER = {
     "source-fetch": "verified-source recovery via explorer API "
                     "or repo mirror",
@@ -79,7 +80,8 @@ class QuantumSystem:
 
     def __init__(self, target, chain=None, episodic_path=None,
                  state_path=None, hunt_id="", budget=None,
-                 trust_signals=None, dupe_docs=None, depth=2):
+                 trust_signals=None, dupe_docs=None, depth=2,
+                 proof_dir=None, fork_url=None):
         self.target = target
         self.chain = chain
         self.episodic_path = episodic_path
@@ -88,6 +90,8 @@ class QuantumSystem:
         self.trust_signals = trust_signals
         self.dupe_docs = dupe_docs
         self.depth = depth
+        self.proof_dir = proof_dir
+        self.fork_url = fork_url
         self.state = {
             "hunt_id": hunt_id or f"quantum-{int(time.time())}",
             "target": str(target), "current_phase": "detect",
@@ -225,6 +229,31 @@ class QuantumSystem:
                           "done" if "safe_rejected" in sweep
                           else "not-run", detail)
         self.ctx.update(budget=budget, sweep=sweep)
+        # proof: potential findings get executed against the
+        # model vault and the reference verifier. Only executed
+        # over-acceptance with impact and controls upgrades a
+        # finding to proven; no forge means NOT RUN, potential.
+        proof = None
+        if budget["state"] == "spent":
+            self._advance("proof", "not-run",
+                          "budget spent; governor refused")
+        elif not text:
+            self._advance("proof", "not-run",
+                          "no source fetched; nothing to prove")
+        else:
+            proof = quantum_proof.run_proof(
+                spec, out_dir=self.proof_dir,
+                fork_url=self.fork_url, target=target_key)
+            if proof["status"] == "run":
+                detail = (f"{proof['level']}, over-acceptance "
+                          f"{proof['differential']['over_acceptance']}"
+                          f", evidence "
+                          f"{proof['evidence_sha256'][:12]}")
+                self._advance("proof", "done", detail)
+            else:
+                self._advance("proof", "not-run",
+                              proof["reason"])
+        self.ctx.update(proof=proof)
         # verdict with honesty gate
         failed = ([f["check"] for f in evm["failed"]] if evm
                   else []) + [f"quantum:{c}" for c in
@@ -240,9 +269,12 @@ class QuantumSystem:
                     for c in quantum["checks_not_run"]]
         if sweep is None:
             not_run.append("mutation-sweep")
+        proof = self.ctx.get("proof")
+        if not proof or proof["status"] != "run":
+            not_run.append("proof-execution")
         not_run += self.ctx.get("extra_not_run", [])
         planned = (2 + (len(evm_quantum.CHECKS) if evm else 0)
-                   + quantum["denominator"] + 1)
+                   + quantum["denominator"] + 2)
         verdict = ("fail" if failed else
                    "incomplete" if not_run else "pass")
         lane_rows = []
@@ -301,8 +333,8 @@ class QuantumSystem:
             if step and step not in plan:
                 plan.append(step)
         if not plan:
-            plan = ["fork proof of the strongest hypothesis",
-                    "Wycheproof vectors against the real verifier"]
+            plan = ["Wycheproof vectors against the real verifier",
+                    "fork proof against the deployed verifier"]
         repeat = stitch.repeat_plan_check(
             self.ctx["episodes"], plan, depth=self.depth + 1)
         self.ctx.update(next_plan=plan, repeat=repeat)
@@ -323,7 +355,7 @@ class QuantumSystem:
                         inferred={"surface": {}, "evidence": {},
                                   "abi_functions": []},
                         spec={}, evm=None, quantum={},
-                        budget=None, sweep=None,
+                        budget=None, sweep=None, proof=None,
                         fetch_error=reason)
         return self._result()
 
@@ -346,6 +378,13 @@ class QuantumSystem:
             "evm": ctx["evm"],
             "quantum_verdict": ctx["quantum"].get("verdict"),
             "mutation_sweep": ctx.get("sweep"),
+            "proof": ctx.get("proof"),
+            "finding_level": (ctx["proof"]["level"]
+                              if ctx.get("proof")
+                              else "potential"),
+            "proven_attacks": (
+                ctx["proof"]["upgrade"].get("proven_attacks", [])
+                if ctx.get("proof") else []),
             "gates": {"trust": ctx.get("trust"),
                       "budget": ctx.get("budget"),
                       "honesty": ctx.get("honesty"),
@@ -428,6 +467,8 @@ def main(argv=None):
     run.add_argument("--budget-json")
     run.add_argument("--trust-json")
     run.add_argument("--depth", type=int, default=2)
+    run.add_argument("--proof-dir")
+    run.add_argument("--fork-url")
     stat = sub.add_parser("status")
     stat.add_argument("state")
     sub.add_parser("self-test")
@@ -447,7 +488,8 @@ def main(argv=None):
                 if args.budget_json else None),
         trust_signals=(json.loads(args.trust_json)
                        if args.trust_json else None),
-        depth=args.depth)
+        depth=args.depth, proof_dir=args.proof_dir,
+        fork_url=args.fork_url)
     print(json.dumps(result, indent=2, default=str))
     return 0 if result["verdict"] not in ("fail", "blocked") else 1
 

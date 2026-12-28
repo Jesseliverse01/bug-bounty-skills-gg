@@ -36,6 +36,7 @@ import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
 import quantum_audit  # noqa: E402
+import quantum_proof  # noqa: E402
 import quantum_recall  # noqa: E402
 import quantum_system  # noqa: E402
 import race as race_mod  # noqa: E402
@@ -248,9 +249,19 @@ TOOLS = {
         explorer_api=a.get("explorer_api"),
         budget=a.get("budget"),
         trust_signals=a.get("trust_signals"),
-        depth=a.get("depth", 2)), ["target"]),
+        depth=a.get("depth", 2),
+        proof_dir=a.get("proof_dir"),
+        fork_url=a.get("fork_url")), ["target"]),
     "quantum_system_status": (lambda a: quantum_system.status(
         a["state"]), ["state"]),
+    "quantum_proof_run": (lambda a: quantum_proof.run_proof(
+        a.get("spec") or {}, out_dir=a.get("out_dir"),
+        fork_url=a.get("fork_url"), target=a.get("target")),
+        []),
+    "quantum_proof_vectors": (lambda a:
+        quantum_proof.run_vector_file(
+            a["path"], pinned_sha256=a.get("pinned_sha256"),
+            verifier_cmd=a.get("verifier_cmd")), ["path"]),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

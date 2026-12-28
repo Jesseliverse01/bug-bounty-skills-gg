@@ -7,6 +7,24 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Quantum proof stage: `machine/quantum_proof.py` generates a
+  runnable Foundry PoC from the inferred vault spec and
+  executes eight mutations (truncated signature, amount
+  field-swap, context swap, hybrid leg-drop, nonce replay,
+  cross-chain and cross-protocol replay, weak-key
+  registration without proof of possession) against the
+  target model and a safe reference verifier, local forge or
+  fork simulation, never a live transaction. Potential
+  upgrades to proven only on differential over-acceptance
+  with balance-delta impact, honest control passing, and the
+  garbage negative control rejected. Evidence hash plus
+  provenance manifest, Wycheproof/CCTV vector runner with
+  pinned SHA-256 and nonzero exit on over-acceptance,
+  crypto-condor adapter, Falcon boundary lengths. Wired into
+  `quantum_system.py` as the proof stage between mutate and
+  verdict (nine stages). Lab `labs/quantum-proof/`. MCP grows
+  to 84 tools (`quantum_proof_run`, `quantum_proof_vectors`,
+  still no submit tool).
 - Quantum audit system: `machine/quantum_recall.py` automation
   (address, GitHub repo, or local path in; verified source and
   ABI fetched read-only; spec inferred from source evidence with
