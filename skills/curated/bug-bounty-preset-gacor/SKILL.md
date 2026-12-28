@@ -87,7 +87,12 @@ testing. `contest-platform-playbook` settles the platform first: fee or
 stake platforms are skipped unless Jesse records a fee decision, an
 unstated fee is not proof of $0, and contest mode records deadline,
 prize pool, and nSLOC. `machine/hunt.py init --platform <name>` enforces
-the fee gate. `machine/scopeguard.py` fails closed, exclusions win, and
+the fee gate. Then `program-trust-scoring` prices whether the program
+pays at all: platform mediation versus self-hosted triage with no
+referee, payout history, escrow, dup-close pattern, reward-table
+clarity. Score it with `machine/program_trust.py` from verified
+signals. Under 35 the program is skipped however good the surface
+looks; 35 to 54 is timeboxed to cheap bugs only. `machine/scopeguard.py` fails closed, exclusions win, and
 an in-scope hostname resolving to loopback, metadata, or private space
 is rejected. `machine/manifest.py` records commit or tag, chain and
 block, contract addresses, artifact hashes, tool versions, the scope

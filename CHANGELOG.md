@@ -7,6 +7,13 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Program trust scoring: curated skill plus `machine/program_trust.py`
+  scorer. Platform mediation versus self-hosted triage with no
+  referee, payout history, escrow, dup-close scam patterns,
+  reward-table clarity, response behaviour, triager identity, safe
+  harbor, program age. Fee gate overrides any score; upfront KYC
+  costs points. Wired into the preset and contest playbook.
+  Skills now 602.
 - Lightweight Android runtime lane for mobile hunting: decision
   tree in `labs/mobile-proof/tinydroid_lab.py` (lightweight
   triage versus AVD versus device, Play Integrity / root /

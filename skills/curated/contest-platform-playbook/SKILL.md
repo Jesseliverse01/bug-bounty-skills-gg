@@ -36,6 +36,16 @@ Checked 2026-12-27, recheck before relying on it:
 stake platform refuses to start without a recorded owner decision.
 An unknown fee status blocks closing the scope phase.
 
+The fee gate settles what hunting costs. Whether the program pays
+is the next question, and it is not the same on a platform as it is
+self-hosted: a platform holds the triage record and mediates
+disputes, a small self-hosted program judges its own reports and
+can close a valid one as a duplicate nobody can check. Score that
+with `program-trust-scoring` and `machine/program_trust.py` before
+recon. Trust never overrides the fee gate, and KYC timing feeds
+both: payout-only KYC is normal, upfront KYC before triage costs
+trust points.
+
 ## Severity calibration
 
 Calibrate as an independent researcher: quantified impact,

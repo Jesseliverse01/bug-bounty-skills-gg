@@ -6,7 +6,7 @@ only says where to start and which gates never get skipped.
 
 ## Start here
 
-- Skills: 601. Never load them all. Start at
+- Skills: 602. Never load them all. Start at
   `skills/curated/bug-bounty-preset-gacor/SKILL.md` and let it route
   by phase, ten to fifteen skills at a time.
 - Hunts run through `machine/hunt.py`. The MCP server is

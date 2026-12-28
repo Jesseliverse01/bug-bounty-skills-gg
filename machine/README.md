@@ -119,6 +119,13 @@ Recon finds doors, these knock. In-scope targets and accounts you own only.
 - `race.py`: coupon/limit race tester with thread burst, HTTP/1.1
   last-byte sync, and HTTP/2 single-packet modes. Needs
   `--i-confirm-scope`, capped at 50.
+- `program_trust.py`: scores whether a program will actually pay,
+  from verified signals. Referee and appeal path, payout history,
+  escrow, dup-close pattern, reward-table clarity, response
+  behaviour, triager identity, safe harbor, program age. Unknown
+  signals earn quarter credit and land on a missing-evidence list.
+  The fee gate overrides any score. Skill:
+  `skills/curated/program-trust-scoring/`.
 - `dupe_predict.py`: local semantic dupe scoring, offline and
   deterministic. Word TF-IDF, a root-cause concept ontology (so
   paraphrases converge), and character trigrams blend over the
