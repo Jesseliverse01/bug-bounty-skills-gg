@@ -14,31 +14,30 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import approval_replay  # noqa: E402
 import artex_delta as delta  # noqa: E402
 import attack_path  # noqa: E402
+import auth_hardening  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
-import auth_hardening  # noqa: E402
 import budget_governor  # noqa: E402
-import deep_crawl  # noqa: E402
-import dns_health  # noqa: E402
-import honesty_gate  # noqa: E402
-import hunt as hunt_mod  # noqa: E402
-import idor as idor_mod  # noqa: E402
-import platform_dedup  # noqa: E402
-import race as race_mod  # noqa: E402
-import stitch  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
+import dns_health  # noqa: E402
 import episodic_memory  # noqa: E402
 import fp_taxonomy  # noqa: E402
 import fuzz_pipeline  # noqa: E402
 import har_client  # noqa: E402
+import honesty_gate  # noqa: E402
+import hunt as hunt_mod  # noqa: E402
+import idor as idor_mod  # noqa: E402
 import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
 import outcome_ledger  # noqa: E402
+import platform_dedup  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
+import race as race_mod  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
+import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
 
@@ -181,7 +180,7 @@ TOOLS = {
         idor_mod.judge(a["attacker"], a["victim"], a["no_auth"],
                        a.get("threshold", 0.9),
                        a.get("min_body", 20),
-                       a.get("method", "GET")))),
+                       a.get("method", "GET")), strict=True)),
         ["attacker", "victim", "no_auth"]),
     "race_rate_limit": (lambda a: race_mod.rate_limit_verdict(
         a["results"]), ["results"]),

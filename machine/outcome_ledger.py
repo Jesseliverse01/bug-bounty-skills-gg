@@ -26,6 +26,7 @@ import json
 import sys
 from pathlib import Path
 
+
 def _redact(text):
     try:
         import stitch

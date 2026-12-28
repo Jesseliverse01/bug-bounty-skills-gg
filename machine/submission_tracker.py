@@ -27,6 +27,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+
 def _redact(text):
     try:
         import stitch
