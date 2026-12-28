@@ -13,7 +13,12 @@ storage/keychain, deep links/IPC, biometric, WebView bridges),
 `mobile-pentest` (runtime-first API testing), `cbh-apk-redteam-pipeline`
 / `cbh-ios-redteam-pipeline` (acquisition/decompile), auditors
 `mobile-audit`, and the `zazy-picks/android-*` / `ios-*` leaves for
-single-surface depth. Lab practice: `labs/ovaa/` (OVAA pointer).
+single-surface depth. Lab practice: `labs/ovaa/` (OVAA pointer)
+and `labs/mobile-proof/` (static fixture plus the lightweight
+Android runtime decision lab). Runtime lane choice, lightweight
+triage versus AVD versus device, lives in `mobile-deep-audit`;
+record which lane each checklist item was tested in, because
+Play Integrity, root, and debuggable limits differ per lane.
 
 ## Wiring to mobile-deep-audit (coordinator note)
 Suggested one-line addition to `curated/mobile-deep-audit` companions

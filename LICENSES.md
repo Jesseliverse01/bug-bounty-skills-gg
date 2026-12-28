@@ -232,3 +232,9 @@ code, prompt text, playbooks, or dataset rows were vendored.
   as identifiers in `skills/curated/wstg-mapping/`. No guide
   prose copied; the mapping and citation rules are original.
   Source: https://github.com/OWASP/wstg
+
+- zhinea/tinydroid (AGPL-3.0): lightweight Android runtime
+  referenced as a pointer in `skills/curated/mobile-deep-audit/`
+  and `labs/mobile-proof/tinydroid_lab.py`. No code or text
+  taken; the decision tree and lab script are original.
+  Source: https://github.com/zhinea/tinydroid

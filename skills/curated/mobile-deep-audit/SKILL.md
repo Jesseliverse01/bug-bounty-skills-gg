@@ -210,9 +210,42 @@ Own device/emulator, own accounts, in-scope build only.
 - Old app version bugs: confirm the current store build still has it;
   programs pay on the current release.
 
+## Runtime lane: lightweight first, heavy only when forced
+
+Pick the runtime from what the test needs, not from habit. On a
+6 GB RAM / 50 GB disk VPS a stock AVD works, it just takes roughly
+half the box for one APK, so triage belongs in the lightweight lane
+and the heavy lanes get reserved for what only they can do.
+Decision logic and lab: `labs/mobile-proof/tinydroid_lab.py`.
+
+- Lightweight compatibility runtime (tinydroid pointer,
+  https://github.com/zhinea/tinydroid, AGPL-3.0, referenced only,
+  never vendored): Android 11 apps in one process, tens of MB of
+  RAM, no virtualization, ADB for install, logcat, run-as, and
+  port forward/reverse. Use it for install-and-launch triage,
+  logcat secret sweeps, deep-link and exported-component poking,
+  and storage pulls from debuggable builds. One instance per box,
+  which is fine for hunting.
+- Its hard limits decide the escalation: no root, no Google Play
+  services, Android 11 ceiling, no camera/Bluetooth/32-bit.
+  Production APKs are not debuggable, so run-as and a Frida server
+  stop there; the routes are a gadget repack of a build you own,
+  an AVD, or a real device.
+- AVD when the app needs a newer Android, root plus Frida server
+  on a production build, or snapshot/repro control. Budget the
+  RAM honestly and run it headless on a VPS.
+- Real device when Play Integrity or App Attest verdicts gate the
+  flow, hardware features matter, or the finding needs proof on
+  hardware a triager will accept. Emulator-only proof of an
+  integrity bypass is weak evidence; say which lane produced it.
+- Record the lane in the finding notes. A bug that only reproduces
+  in the lightweight lane because Play services are absent is a
+  lab artifact until it reproduces where users actually run.
+
 ## Tools
 
 - Static: jadx, apktool, MobSF, class-dump/Hopper/Ghidra (iOS + native libs), `aapt2 dump xmltree`, `plutil`, codesign entitlements dump.
+- Lightweight runtime: tinydroid (pointer only, AGPL-3.0) for ADB triage on small boxes; decision tree in `labs/mobile-proof/tinydroid_lab.py`.
 - Runtime: Frida + objection, frida-trace, custom crypto/auth/storage hooks; SSL Kill Switch / objection pinning modules as needed.
 - IPC/deep-link: adb (`am start`, `content query`), Drozer-style component enumeration, minimal PoC app, `assetlinks.json`/AASA compare.
 - Storage: run-as/adb backup extraction on test device, sqlite3, keychain-dumper (jailbroken test device), Frida keychain/keystore hooks.

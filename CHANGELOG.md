@@ -7,6 +7,13 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Lightweight Android runtime lane for mobile hunting: decision
+  tree in `labs/mobile-proof/tinydroid_lab.py` (lightweight
+  triage versus AVD versus device, Play Integrity / root /
+  debuggable limits stated plainly), wired into
+  `mobile-deep-audit` and `mobile-mastg-checklist`. tinydroid
+  is an AGPL-3.0 pointer only, nothing vendored. Fixture proof
+  only; no runtime binary ran in this environment.
 - Thin `AGENTS.md` for Codex/GPT-class agents: preset routing,
   gates that never get skipped, hard lines, verify commands.
   Plus a blind benchmark pack: the 46 held-out vuln-vs-safe cases
