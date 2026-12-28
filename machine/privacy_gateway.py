@@ -48,7 +48,7 @@ class PrivacyGateway:
     def _token(self, kind, value):
         if value in self.reverse:
             return self.reverse[value]
-        n = sum(1 for t in self.mapping if t.startswith(kind)) + 1
+        n = sum(1 for t in self.mapping if t.startswith("<" + kind + "-")) + 1
         token = f"<{kind}-{n}>"
         self.mapping[token] = value
         self.reverse[value] = token

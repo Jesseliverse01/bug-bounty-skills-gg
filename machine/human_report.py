@@ -49,6 +49,7 @@ def build(f, lang="en"):
         out.append("")
     if f.get("severity_basis"):
         out += [f"## {t['basis']}", "", f["severity_basis"], ""]
+    out += ["I can share the raw requests and responses behind each step on request.", ""]
     return "\n".join(out)
 
 

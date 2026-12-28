@@ -304,10 +304,10 @@ class JsastAnalyzeOwnTest(unittest.TestCase):
             ("GET", "/api/list", "axios.get"),
             ("GET", "/api/plain", "axios"),
             ("GET", "/api/concat", "fetch"),
+            ("GET", "/api/jquery-get", "$.get"),
+            ("POST", "/api/jquery-post", "$.post"),
         })
-        # The wrapped literal is still mined as a plain literal, as are
-        # the jQuery URLs (their call sites are not recorded: the
-        # call-site regex anchors $ with a word boundary).
+        # The wrapped literal is still mined as a plain literal.
         self.assertIn("/api/wrapped", report["endpoints"])
         self.assertIn("/api/jquery-get", report["endpoints"])
         self.assertIn("/api/jquery-post", report["endpoints"])

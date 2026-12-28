@@ -9,6 +9,12 @@ this repo: README.md, INDEX.md, SOUL.md, machine/, original labs/
 code, eval/, tools-ci/, and the curated skills marked original
 below. Nothing else.
 
+Adapted patterns, ideas only, writing original:
+kalil0321/reverse-api-engineer (MIT) behind machine/har_client.py
+and the reverse-api-hunting skill; hindsightai/hindsight (MIT)
+behind machine/episodic_memory.py; NVIDIA/NOCA (Apache-2.0)
+behind machine/approval_replay.py. No code or text copied.
+
 ## The bundled skills
 
 Every skill group keeps the license it came with. The license file

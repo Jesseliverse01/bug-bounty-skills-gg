@@ -7,6 +7,9 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Fixed
+- Privacy gateway token numbering collapsed distinct values of
+  one kind onto one token; jQuery call sites were invisible to
+  jsast; human_report output could fail its own slop lint.
 - Browser fuzzing lab libFuzzer campaign now builds and runs.
   The lab probes versioned clang candidates (`clang-18` first)
   instead of bare `clang`, whose compiler-rt fuzzer/ASAN
@@ -16,6 +19,13 @@ checked by release-qa/check.py.
   classifier. No working clang reports `skipped` cleanly.
 
 ### Added
+- Tools trio from the 697097 catalog, own-written: HAR to typed
+  API client with IDOR and auth-matrix plans
+  (machine/har_client.py, reverse-api-hunting skill), episodic
+  per-target memory wired to the outcome ledger
+  (machine/episodic_memory.py), and approval gate plus task
+  replay (machine/approval_replay.py). MCP now 49 tools.
+  Skills now 607.
 - Coverage push and slim install proof. 399 new machine tests
   across four lanes (hypothesis, peer review, dupe prediction,
   JS AST and mining, skill scan, hunt, scopeguard, evidence,

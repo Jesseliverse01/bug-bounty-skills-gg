@@ -328,7 +328,7 @@ def analyze_own(source):
                                  source):
             value = folder.decoder_value(name, int(match.group(1), 0))
             if value and "/" in value:
-                folded.setdefault(value, f"decoder:{name}")
+                folded[value] = f"decoder:{name}" if folded.get(value) in (None, "literal") else folded[value]
 
     # String-array members are fragments of glued endpoints, not
     # endpoints on their own; the folded forms above carry the truth.
@@ -342,7 +342,7 @@ def analyze_own(source):
 
     call_sites = []
     call_re = re.compile(
-        r"\b(fetch|axios(?:\.(get|post|put|patch|delete))?|\$\.(?:get|post|ajax))"
+        r"(?:\b(fetch|axios(?:\.(get|post|put|patch|delete))?)|(\$\.(?:get|post|ajax)))"
         r"\s*\(")
     for match in call_re.finditer(source):
         end = _matching(source, match.end() - 1, "(", ")")
@@ -353,9 +353,9 @@ def analyze_own(source):
         value = folder.fold(first) if first else None
         if value:
             for endpoint in endpoints_from_text(value):
-                method = (match.group(2) or "GET").upper()
+                method = (match.group(2) or ("POST" if match.group(3) and match.group(3).endswith("post") else "GET")).upper()
                 call_sites.append({"method": method, "endpoint": endpoint,
-                                   "via": match.group(1)})
+                                   "via": match.group(1) or match.group(3)})
                 endpoints.setdefault(endpoint, "call-site")
     return {
         "string_arrays": {k: len(v) for k, v in arrays.items()},

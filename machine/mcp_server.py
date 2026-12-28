@@ -11,14 +11,17 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approval_replay  # noqa: E402
 import artex_delta as delta  # noqa: E402
 import attack_path  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
 import budget_governor  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
+import episodic_memory  # noqa: E402
 import fp_taxonomy  # noqa: E402
 import fuzz_pipeline  # noqa: E402
+import har_client  # noqa: E402
 import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
 import outcome_ledger  # noqa: E402
@@ -142,6 +145,13 @@ TOOLS = {
                     ["log_texts"]),
     "fuzz_status": (lambda a: fuzz_pipeline.status(a["state"]),
                     ["state"]),
+    "har_plan": (lambda a: har_client.plan(a["har"]), ["har"]),
+    "episodic_recall": (lambda a: episodic_memory.recall(
+        a["path"], a.get("target"), a.get("ledger")), ["path"]),
+    "approval_check": (lambda a: approval_replay.check(
+        a["path"], a["id"], a["payload"]), ["path", "id", "payload"]),
+    "task_replay": (lambda a: approval_replay.replay(a["path"]),
+                    ["path"]),
 }
 
 

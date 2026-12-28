@@ -502,3 +502,10 @@ MCP clients get `outcome_record`, `outcome_weights`,
 `program_trust_score`, `budget_check`, `checkpoint_verify`,
 `checkpoint_resume_plan`, `multi_model_review`, `fp_classify`,
 `fp_rules`, and `submission_due` tools. Still no submit tool.
+
+- `har_client.py`: HAR capture to typed API client plus IDOR and
+  auth-matrix test plans. Auth values never enter generated code.
+- `episodic_memory.py`: per-target episode log across hunts,
+  recall wired to outcome-ledger weights.
+- `approval_replay.py`: hash-bound approval gate for mutating
+  actions and a dry-run task replay log.
