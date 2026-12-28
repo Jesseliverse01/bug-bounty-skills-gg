@@ -21,6 +21,7 @@ import budget_governor  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import dns_health  # noqa: E402
 import episodic_memory  # noqa: E402
+import evm_quantum  # noqa: E402
 import fp_taxonomy  # noqa: E402
 import fuzz_pipeline  # noqa: E402
 import har_client  # noqa: E402
@@ -34,7 +35,6 @@ import platform_dedup  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
-import evm_quantum  # noqa: E402
 import quantum_audit  # noqa: E402
 import race as race_mod  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
