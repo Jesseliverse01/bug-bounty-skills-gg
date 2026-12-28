@@ -5,8 +5,11 @@ import sys
 
 try:
     import tomllib
-except ModuleNotFoundError:  # Python 3.10 floor
-    import tomli as tomllib
+except ModuleNotFoundError:  # Python 3.10 floor, tomli from requirements
+    try:
+        import tomli as tomllib
+    except ModuleNotFoundError:
+        tomllib = None
 from pathlib import Path
 
 try:
@@ -75,6 +78,10 @@ def main():
     parser.add_argument("file", nargs="?", type=Path, default=Path("pyproject.toml"))
     parser.add_argument("--tag")
     args = parser.parse_args()
+    if tomllib is None:
+        print("Python 3.10 needs tomli: pip install -r release-qa/requirements.txt",
+              file=sys.stderr)
+        return 2
     try:
         with args.file.open("rb") as source:
             doc = tomllib.load(source)
