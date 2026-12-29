@@ -51,6 +51,7 @@ import self_fingerprint as fingerprint  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
 import swarm_scheduler  # noqa: E402
+import traffic_native  # noqa: E402
 import web_critical  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
 
@@ -348,6 +349,17 @@ TOOLS = {
     "egress_plan": (lambda a: egress_guard.dial_plan(
         a["host"], a["scope_file"], port=a.get("port", 443)),
         ["host", "scope_file"]),
+    "session_graph": (lambda a: traffic_native.build_graph(
+        a.get("exchanges"), a.get("har"),
+        a.get("account", "anonymous"), a.get("role")), []),
+    "traffic_rule_eval": (lambda a: traffic_native.evaluate_rule(
+        a["rule"], a["exchange"]), ["rule", "exchange"]),
+    "traffic_canary": (lambda a: traffic_native.canary_verify(
+        a["rule"], a.get("baseline"), a.get("attack")), ["rule"]),
+    "node_pair_verify": (lambda a: traffic_native.verify_pairing(
+        a["request"], a.get("expected_fingerprint")), ["request"]),
+    "traffic_auto": (lambda a: traffic_native.auto_pipeline(
+        a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

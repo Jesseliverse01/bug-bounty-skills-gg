@@ -72,6 +72,13 @@ rest. Before any prober dials, `machine/egress_guard.py`
 resolves once, pins the IP, refuses rebinding and special
 ranges; probe dials the pinned IP itself and jail executes
 the network-namespace isolation proof instead of planning it.
+Traffic from every account lands in one live map:
+`machine/traffic_native.py auto` builds the session graph
+(accounts, roles, credential fingerprints, normalized
+endpoints), names auth-matrix missing cells as the swap test
+plan, verifies rules-as-data canaries on attack, baseline, and
+response diff, and pairs remote vantage nodes by pinned
+Ed25519 fingerprint with signed task and result envelopes.
 Benchmark numbers quote the denominator from
 `machine/benchmark_lab.py`: runnable and total rates together,
 never runnable alone; public labs (Juice Shop, crAPI, local

@@ -301,3 +301,11 @@ code, prompt text, playbooks, or dataset rows were vendored.
   and `labs/mobile-proof/tinydroid_lab.py`. No code or text
   taken; the decision tree and lab script are original.
   Source: https://github.com/zhinea/tinydroid
+
+- CyberStrikeus/CyberStrike (AGPL-3.0): traffic-native live
+  session graph, rules-as-data canary verification, and remote
+  node pairing read as ideas only. No code or text taken.
+  `machine/traffic_native.py` is an original implementation;
+  its post-exploitation tooling and Pro-locked agents were not
+  taken.
+  Source: https://github.com/cyberstrikeus/cyberstrike

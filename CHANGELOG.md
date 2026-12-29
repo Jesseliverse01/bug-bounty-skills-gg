@@ -7,6 +7,20 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- CyberStrike delta 1-3, own-written:
+  `machine/traffic_native.py` live session graph (accounts,
+  roles, credential fingerprints, normalized endpoints, auth
+  matrix proven and missing cells, HAR ingest), rules-as-data
+  DSL with three-gate canary verification (attack fires,
+  baseline silent, response differs; missing evidence NOT
+  RUN), and Ed25519 remote node pairing with pinned
+  fingerprint, signed task/result envelopes, expiry and
+  replay refusal, allowlisted local execution, transport
+  labelled NOT RUN. Automation pipeline, stitch lane, preset
+  wired, MCP grows to 117 tools, still no submit tool.
+  Skills stay 616. Lab `labs/traffic-native/`. Patterns after
+  CyberStrikeus/CyberStrike (AGPL-3.0, pointer only),
+  attribution in `LICENSES.md`; no code or text copied.
 - Swarm/benchmark/egress gap fixes: `swarm_scheduler.py run`
   dispatches awakened lanes to a parallel worker pool over a
   thread-safe blackboard (measured max_in_flight, redeposit loop

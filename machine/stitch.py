@@ -147,6 +147,16 @@ LANE_REGISTRY = {
                               "harness dual-run attack/control; "
                               "source-fingerprint resume binding "
                               "with partial labels"},
+    "traffic_native": {"module": "machine/traffic_native.py",
+                        "phase": "hunt",
+                        "purpose": "live session graph of accounts, "
+                                   "roles, credential fingerprints "
+                                   "and endpoints with auth-matrix "
+                                   "missing cells; rules-as-data "
+                                   "canary three-gate verify; "
+                                   "Ed25519 remote node pairing, "
+                                   "signed task/result envelopes, "
+                                   "replay refusal"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

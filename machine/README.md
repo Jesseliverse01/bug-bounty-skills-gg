@@ -510,6 +510,26 @@ only); no code or text copied. Lab: `labs/repro-gate/`. MCP:
 `repro_evaluate`, `repro_dual_run`, `source_fingerprint`,
 `resume_verdict`.
 
+`traffic_native.py` is the traffic-native seam. Exchanges
+from every account ingest into a thread-safe live session graph:
+accounts, roles, credential fingerprints (hashes only, raw
+secrets never stored), normalized endpoints, and the auth
+matrix cell each exchange proves. Missing cells are emitted as
+the swap test plan; a low role succeeding on a privileged
+endpoint is a potential candidate, never a finding. HAR ingest
+is supported per account. Rules are versioned JSON data over
+method, path, status, headers, and body; canary verification
+is three gates (attack fires, baseline silent, responses
+differ) with missing evidence NOT RUN. Remote nodes pair by
+Ed25519 identity and pinned fingerprint, tasks and results
+travel as signed envelopes with expiry and replay refusal, and
+execution is allowlisted local handlers only; transport to a
+real remote node is labelled NOT RUN, not claimed. Patterns
+own-written after CyberStrikeus/CyberStrike (AGPL-3.0, pointer
+only); no code or text copied. Lab: `labs/traffic-native/`.
+MCP: `session_graph`, `traffic_rule_eval`, `traffic_canary`,
+`node_pair_verify`, `traffic_auto`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`
