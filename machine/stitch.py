@@ -122,20 +122,24 @@ LANE_REGISTRY = {
                                     "denominator"},
     "swarm_scheduler": {"module": "machine/swarm_scheduler.py",
                         "phase": "hunt",
-                        "purpose": "stigmergic lane scheduling: "
+                        "purpose": "stigmergic swarm: parallel worker pool "
+                                   "on a shared blackboard, "
                                    "pheromone decay, trigger "
                                    "predicates, emergent chains, "
                                    "budget cap"},
     "benchmark_lab": {"module": "machine/benchmark_lab.py",
                       "phase": "peer-review",
                       "purpose": "public benchmark lab runner "
-                                 "with honest denominator, "
-                                 "partial-headline refusal"},
+                                 "lifecycle (build/start/health/"
+                                 "probe/teardown) with honest "
+                                 "denominator, NOT RUN labs stay "
+                                 "in the total"},
     "egress_guard": {"module": "machine/egress_guard.py",
                      "phase": "recon",
                      "purpose": "resolve-once pinned dial "
                                 "guard, rebinding recheck, "
-                                "kernel jail plan NOT RUN"},
+                                "prober dials pinned IP, "
+                                   "executed netns jail proof"},
     "repro_gate": {"module": "machine/repro_gate.py",
                    "phase": "validate",
                    "purpose": "independent reproduction gate: "

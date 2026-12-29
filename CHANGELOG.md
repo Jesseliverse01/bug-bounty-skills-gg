@@ -7,6 +7,19 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Swarm/benchmark/egress gap fixes: `swarm_scheduler.py run`
+  dispatches awakened lanes to a parallel worker pool over a
+  thread-safe blackboard (measured max_in_flight, redeposit loop
+  wakes further lanes, handler errors isolated, no re-run on the
+  same trigger set). `benchmark_lab.py public` runs real lab
+  lifecycles for Juice Shop (docker), crAPI (compose), and local
+  command labs; labs that cannot build or start stay in the
+  denominator as NOT RUN. `egress_guard.py probe` dials the
+  pinned IP itself; `jail` executes the network-namespace
+  isolation proof instead of emitting a plan. MCP grows to 112
+  tools (`swarm_run`, `benchmark_public`, `egress_probe`,
+  `egress_jail`), still no submit tool. Skills stay 616. Lab
+  `labs/public-benchmark/`.
 - Independent reproduction gate: `machine/repro_gate.py`
   confirms a finding only when a second agent with fresh
   context reproduces it and the harness executes the

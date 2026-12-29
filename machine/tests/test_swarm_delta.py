@@ -1,6 +1,11 @@
 """Pentest-Swarm delta: swarm scheduler, benchmark, egress guard."""
+import json
+import shutil
 import sys
+import threading
+import time
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -100,6 +105,173 @@ class EgressTest(unittest.TestCase):
             "example.com", self.rules,
             resolver=lambda h: ["10.0.0.5"])
         self.assertEqual(plan["verdict"], "refused")
+
+
+class SwarmParallelTest(unittest.TestCase):
+    FINDINGS = [
+        {"id": "f1", "asset": "api", "classes": ["idor"],
+         "severity": "critical"},
+        {"id": "f2", "asset": "api", "classes": ["jwt"],
+         "severity": "critical"},
+        {"id": "f3", "asset": "web", "classes": ["ssrf"],
+         "severity": "critical"}]
+
+    def test_workers_run_in_parallel(self):
+        def slow(row, entries, board):
+            time.sleep(0.3)
+            return {"lane": row["lane"]}
+        handlers = {lane: slow for lane in
+                    ("idor", "auth-bypass", "ssrf")}
+        t0 = time.monotonic()
+        r = swarm.run_swarm(self.FINDINGS, handlers=handlers,
+                            workers=3, now=1000.0)
+        elapsed = time.monotonic() - t0
+        self.assertEqual(r["verdict"], "swarm-complete")
+        self.assertGreaterEqual(r["max_in_flight"], 2)
+        self.assertTrue(r["parallel_proven"])
+        self.assertLess(elapsed, 0.85)  # serial would be >= 0.9
+        self.assertEqual(len(r["lane_results"]), 3)
+
+    def test_deposit_wakes_next_lane_next_round(self):
+        def idor_handler(row, entries, board):
+            return {"findings": [
+                {"id": "f9", "asset": "api", "classes": ["rce"],
+                 "severity": "critical"}]}
+        r = swarm.run_swarm(self.FINDINGS[:1],
+                            handlers={"idor": idor_handler},
+                            workers=2, now=1000.0)
+        lanes = [x["lane"] for x in r["lane_results"]]
+        self.assertEqual(lanes, ["idor", "rce"])
+        self.assertEqual(r["lane_results"][1]["round"], 2)
+        self.assertEqual(r["board_entries"], 2)
+
+    def test_handler_error_isolated(self):
+        def boom(row, entries, board):
+            raise RuntimeError("lane exploded")
+        r = swarm.run_swarm(self.FINDINGS[:2],
+                            handlers={"idor": boom},
+                            workers=2, now=1000.0)
+        by_lane = {x["lane"]: x for x in r["lane_results"]}
+        self.assertEqual(by_lane["idor"]["status"], "error")
+        self.assertEqual(by_lane["auth-bypass"]["status"], "ok")
+        self.assertEqual(r["verdict"], "swarm-complete")
+
+    def test_no_rerun_same_triggers(self):
+        calls = []
+        def counting(row, entries, board):
+            calls.append(row["lane"])
+            return {"findings": [
+                {"id": "fx", "asset": "api", "classes": ["idor"],
+                 "severity": "low"}]}
+        swarm.run_swarm(self.FINDINGS[:1],
+                        handlers={"idor": counting},
+                        workers=1, max_rounds=4, now=1000.0)
+        # Round 2 sees a new trigger set, round 3 repeats it: stop.
+        self.assertLessEqual(calls.count("idor"), 2)
+
+
+class PublicBenchmarkTest(unittest.TestCase):
+    def test_docker_lab_not_run_stays_in_denominator(self):
+        manifest = {"labs": [
+            {"id": "juice-shop", "kind": "docker",
+             "image": "bkimminich/juice-shop", "port": 0,
+             "cases": [{"id": "j1", "path": "/"},
+                       {"id": "j2", "path": "/#/login"}]},
+            {"id": "crapi", "kind": "compose", "compose_file": None,
+             "port": 8888,
+             "cases": [{"id": "c1", "path": "/"}]}]}
+        out = benchmark_lab.run_public_lab(manifest,
+                                           allow_docker=False)
+        self.assertEqual(out["denominator"]["total"], 3)
+        self.assertEqual(out["denominator"]["build_failed"], 3)
+        self.assertEqual(out["denominator"]["solved"], 0)
+        self.assertTrue(out["headline_refused_partial"])
+        self.assertIn("NOT RUN", out["labs"][0]["reason"])
+
+    def test_local_lab_lifecycle_real(self):
+        root = Path(__file__).resolve().parents[2]
+        manifest = json.loads(
+            (root / "labs/public-benchmark/manifest.json")
+            .read_text(encoding="utf-8"))
+        manifest["labs"] = [lab for lab in manifest["labs"]
+                            if lab["kind"] == "command"]
+        for lab in manifest["labs"]:
+            lab["command"] = [
+                a.replace("labs/public-benchmark/local_lab.py",
+                          str(root / "labs/public-benchmark"
+                              / "local_lab.py"))
+                for a in lab["command"]]
+        out = benchmark_lab.run_public_lab(manifest,
+                                           health_timeout_s=10)
+        self.assertEqual(out["denominator"]["total"], 3)
+        self.assertEqual(out["denominator"]["solved"], 3)
+        self.assertEqual(out["labs"][0]["outcome"], "ran")
+
+    def test_health_failure_is_start_failed(self):
+        manifest = {"labs": [
+            {"id": "dead", "kind": "command",
+             "command": ["python3", "-c", "pass"], "port": 0,
+             "cases": [{"id": "d1", "path": "/"}]}]}
+        out = benchmark_lab.run_public_lab(manifest,
+                                           health_timeout_s=1.0)
+        self.assertEqual(out["denominator"]["start_failed"], 1)
+        self.assertEqual(out["denominator"]["solved"], 0)
+
+
+class _LabHandler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def do_GET(self):
+        body = b"pinned-ok"
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+class EgressProbeTest(unittest.TestCase):
+    def setUp(self):
+        self.server = HTTPServer(("127.0.0.1", 0), _LabHandler)
+        self.port = self.server.server_address[1]
+        self.thread = threading.Thread(
+            target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+        self.rules = scopeguard.Scope.from_text(
+            "lab.local\n127.0.0.1\n")
+
+    def tearDown(self):
+        self.server.shutdown()
+
+    def test_probe_dials_pinned_ip(self):
+        out = egress_guard.probe_pinned(
+            "lab.local", self.rules, port=self.port,
+            resolver=lambda h: ["127.0.0.1"])
+        self.assertEqual(out["verdict"], "probed")
+        self.assertEqual(out["status"], 200)
+        self.assertEqual(out["dialed_ip"], "127.0.0.1")
+        self.assertFalse(out["tls"])
+
+    def test_refused_plan_opens_no_socket(self):
+        out = egress_guard.probe_pinned(
+            "evil.com", self.rules, port=self.port,
+            resolver=lambda h: ["127.0.0.1"])
+        self.assertEqual(out["verdict"], "refused")
+        self.assertEqual(out["stages"]["dial"], "NOT RUN")
+
+    @unittest.skipUnless(shutil.which("unshare"),
+                         "unshare not installed")
+    def test_jail_executes_and_isolates(self):
+        out = egress_guard.jail_verify(
+            "lab.local", self.rules, port=self.port,
+            resolver=lambda h: ["127.0.0.1"],
+            control=("127.0.0.1", self.port))
+        if out["kernel_jail"] == "NOT RUN":
+            self.skipTest(f"jail not permitted here: "
+                          f"{out.get('jail_reason')}")
+        self.assertEqual(out["kernel_jail"], "RUN")
+        self.assertEqual(out["jail_verdict"], "jail-isolated")
+        self.assertNotEqual(out["jail_connect_ex"]["pinned"], 0)
 
 
 if __name__ == "__main__":

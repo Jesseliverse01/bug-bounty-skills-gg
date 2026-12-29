@@ -325,8 +325,23 @@ TOOLS = {
         []),
     "swarm_schedule": (lambda a: swarm_scheduler.schedule(
         a.get("entries") or []), []),
+    "swarm_run": (lambda a: swarm_scheduler.run_swarm(
+        a.get("findings") or [], workers=a.get("workers", 4),
+        max_lanes=a.get("max_lanes", 4),
+        max_rounds=a.get("max_rounds", 4)), []),
     "benchmark_run": (lambda a: benchmark_lab.run_benchmark(
         a.get("cases") or []), []),
+    "benchmark_public": (lambda a: benchmark_lab.run_public_lab(
+        a["manifest"], allow_docker=bool(a.get("allow_docker"))),
+        ["manifest"]),
+    "egress_probe": (lambda a: egress_guard.probe_pinned(
+        a["host"], a["scope_file"], port=a.get("port", 443),
+        path=a.get("path", "/"),
+        attribution=a.get("attribution")),
+        ["host", "scope_file"]),
+    "egress_jail": (lambda a: egress_guard.jail_verify(
+        a["host"], a["scope_file"], port=a.get("port", 443)),
+        ["host", "scope_file"]),
     "egress_check": (lambda a: egress_guard.auto_pipeline(
         a["host"], a["scope_file"], port=a.get("port", 443)),
         ["host", "scope_file"]),

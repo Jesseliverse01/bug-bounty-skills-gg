@@ -63,14 +63,20 @@ defender artifact catalogs, decoy scan on recon material
 (record-only, never touch a found credential), and Sigma or
 Suricata rules attached to the report. Lane scheduling is
 stigmergic, not only sequential: deposit findings with
-`machine/swarm_scheduler.py`, decayed pheromone weight wakes
-lanes whose trigger predicates cross threshold, same-asset
+`machine/swarm_scheduler.py run`: decayed pheromone weight wakes
+lanes whose trigger predicates cross threshold, awakened lanes
+dispatch to a parallel worker pool over a shared blackboard,
+handler deposits can wake further lanes next round, same-asset
 findings surface as chain candidates, budget cap queues the
 rest. Before any prober dials, `machine/egress_guard.py`
 resolves once, pins the IP, refuses rebinding and special
-ranges; kernel jail stays a NOT RUN plan until run. Benchmark
-numbers quote the denominator from `machine/benchmark_lab.py`:
-runnable and total rates together, never runnable alone. Load
+ranges; probe dials the pinned IP itself and jail executes
+the network-namespace isolation proof instead of planning it.
+Benchmark numbers quote the denominator from
+`machine/benchmark_lab.py`: runnable and total rates together,
+never runnable alone; public labs (Juice Shop, crAPI, local
+command labs) run through `benchmark_lab.py public`, and a lab
+that cannot build or start stays in the total as NOT RUN. Load
 `security-logging-audit` when source is in hand and the question
 is what the application records, leaks into logs, or lets an
 attacker forge there. Load `whitebox-coverage-run` for a

@@ -459,24 +459,39 @@ smart-contract-vulnerabilities (MIT); no text copied. Lab:
 `labs/sc-decision-tree/`. MCP: `sc_tree_scan`, `sc_tree_auto`,
 `sc_tree_apply`.
 
-`swarm_scheduler.py` schedules lanes stigmergically: findings
-deposit pheromone weight by severity and validation, weight
-decays with a half-life, lanes wake when trigger-class weight
-crosses threshold, same-asset findings emerge as chain
-candidates, and a budget cap queues the rest. Weight is a
-scheduling signal, never proof. `benchmark_lab.py` runs
-declarative local cases and reports the full denominator:
-total, runnable, build-failed, start-failed, solved; solve
-rate over runnable and over total, headline over a partial
-denominator refused. `egress_guard.py` resolves once, checks
-every IP against scope and special ranges, pins the dial IP
-with original Host and SNI, refuses a changed second
-resolution as rebinding, and emits the kernel namespace jail
-as a NOT RUN plan. Patterns own-written after
-Armur-Ai/Pentest-Swarm-AI (AGPL-3.0, pointer only); no code or
-text copied. Lab: `labs/swarm-benchmark-egress/`. MCP:
-`swarm_auto`, `swarm_schedule`, `benchmark_run`,
-`egress_check`, `egress_plan`.
+`swarm_scheduler.py` runs lanes stigmergically: findings
+deposit pheromone weight by severity and validation on a
+thread-safe blackboard, weight decays with a half-life, lanes
+wake when trigger-class weight crosses threshold, and awakened
+lanes dispatch concurrently to a worker pool (`run`, measured
+max_in_flight, handler errors isolated, a lane never re-runs on
+the same trigger set). Handler deposits land back on the board
+and can wake further lanes in the next round; same-asset
+findings emerge as chain candidates and a budget cap queues the
+rest. Weight is a scheduling signal, never proof.
+`benchmark_lab.py` reports the full denominator: total,
+runnable, build-failed, start-failed, solved; solve rate over
+runnable and over total, headline over a partial denominator
+refused. `public` runs real lab lifecycles (build, start,
+health-wait, HTTP probe, teardown) for docker labs like Juice
+Shop, compose labs like crAPI, and local command labs; a lab
+that cannot build or start (no docker, no compose file) puts
+every case in that bin as NOT RUN, never solved by absence.
+Manifest: `labs/public-benchmark/manifest.json`.
+`egress_guard.py` resolves once, checks every IP against scope
+and special ranges, pins the dial IP with original Host and
+SNI, and refuses a changed second resolution as rebinding.
+`probe` dials the pinned IP itself (TLS SNI stays the hostname,
+one bounded GET, body hashed); `jail` executes the kernel jail:
+a child in a fresh network namespace proves neither the pinned
+target nor an off-scope control is reachable, with nftables
+inside the namespace attempted and labelled honestly. Patterns
+own-written after Armur-Ai/Pentest-Swarm-AI (AGPL-3.0, pointer
+only); no code or text copied. Labs:
+`labs/swarm-benchmark-egress/`, `labs/public-benchmark/`. MCP:
+`swarm_auto`, `swarm_schedule`, `swarm_run`, `benchmark_run`,
+`benchmark_public`, `egress_check`, `egress_plan`,
+`egress_probe`, `egress_jail`.
 `repro_gate.py` is the confirmation seam. A finding confirms only
 when a second agent, working from the claim and PoC with fresh
 context, reproduces it and the harness executes the dual run:
