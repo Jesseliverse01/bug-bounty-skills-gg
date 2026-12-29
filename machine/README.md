@@ -459,6 +459,25 @@ smart-contract-vulnerabilities (MIT); no text copied. Lab:
 `labs/sc-decision-tree/`. MCP: `sc_tree_scan`, `sc_tree_auto`,
 `sc_tree_apply`.
 
+`swarm_scheduler.py` schedules lanes stigmergically: findings
+deposit pheromone weight by severity and validation, weight
+decays with a half-life, lanes wake when trigger-class weight
+crosses threshold, same-asset findings emerge as chain
+candidates, and a budget cap queues the rest. Weight is a
+scheduling signal, never proof. `benchmark_lab.py` runs
+declarative local cases and reports the full denominator:
+total, runnable, build-failed, start-failed, solved; solve
+rate over runnable and over total, headline over a partial
+denominator refused. `egress_guard.py` resolves once, checks
+every IP against scope and special ranges, pins the dial IP
+with original Host and SNI, refuses a changed second
+resolution as rebinding, and emits the kernel namespace jail
+as a NOT RUN plan. Patterns own-written after
+Armur-Ai/Pentest-Swarm-AI (AGPL-3.0, pointer only); no code or
+text copied. Lab: `labs/swarm-benchmark-egress/`. MCP:
+`swarm_auto`, `swarm_schedule`, `benchmark_run`,
+`egress_check`, `egress_plan`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

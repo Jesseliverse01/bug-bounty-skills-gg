@@ -189,6 +189,14 @@ code, prompt text, playbooks, or dataset rows were vendored.
   vulnerability-lookup/vulnerability-lookup (AGPL-3.0) are
   pointers only; no AGPL code or text is used anywhere in this
   repo.
+- Swarm scheduler, benchmark denominator, and egress
+  containment patterns, compared 2026-12-29 and adapted as
+  original code in `machine/swarm_scheduler.py`,
+  `machine/benchmark_lab.py`, and `machine/egress_guard.py`,
+  no code or text copied: Armur-Ai/Pentest-Swarm-AI
+  (AGPL-3.0, pointer only) for stigmergic pheromone lane
+  scheduling, honest benchmark denominators, and layered
+  egress containment.
 - Smart-contract decision-tree routing order, compared
   2026-12-29 and adapted as original code in
   `machine/sc_decision_tree.py` and the routing section of

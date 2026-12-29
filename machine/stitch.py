@@ -120,6 +120,22 @@ LANE_REGISTRY = {
                                     "randomness, DeFi, CREATE2 "
                                     "checks with NOT RUN "
                                     "denominator"},
+    "swarm_scheduler": {"module": "machine/swarm_scheduler.py",
+                        "phase": "hunt",
+                        "purpose": "stigmergic lane scheduling: "
+                                   "pheromone decay, trigger "
+                                   "predicates, emergent chains, "
+                                   "budget cap"},
+    "benchmark_lab": {"module": "machine/benchmark_lab.py",
+                      "phase": "peer-review",
+                      "purpose": "public benchmark lab runner "
+                                 "with honest denominator, "
+                                 "partial-headline refusal"},
+    "egress_guard": {"module": "machine/egress_guard.py",
+                     "phase": "recon",
+                     "purpose": "resolve-once pinned dial "
+                                "guard, rebinding recheck, "
+                                "kernel jail plan NOT RUN"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

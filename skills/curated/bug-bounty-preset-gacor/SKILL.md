@@ -61,7 +61,16 @@ for defender-side review. Before a hunt, grade own traffic
 with `machine/defender_shield.py auto`: fingerprint against
 defender artifact catalogs, decoy scan on recon material
 (record-only, never touch a found credential), and Sigma or
-Suricata rules attached to the report. Load
+Suricata rules attached to the report. Lane scheduling is
+stigmergic, not only sequential: deposit findings with
+`machine/swarm_scheduler.py`, decayed pheromone weight wakes
+lanes whose trigger predicates cross threshold, same-asset
+findings surface as chain candidates, budget cap queues the
+rest. Before any prober dials, `machine/egress_guard.py`
+resolves once, pins the IP, refuses rebinding and special
+ranges; kernel jail stays a NOT RUN plan until run. Benchmark
+numbers quote the denominator from `machine/benchmark_lab.py`:
+runnable and total rates together, never runnable alone. Load
 `security-logging-audit` when source is in hand and the question
 is what the application records, leaks into logs, or lets an
 attacker forge there. Load `whitebox-coverage-run` for a

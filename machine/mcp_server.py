@@ -17,11 +17,13 @@ import attack_path  # noqa: E402
 import auth_hardening  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
+import benchmark_lab  # noqa: E402
 import budget_governor  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cve_intel  # noqa: E402
 import defender_shield  # noqa: E402
 import dns_health  # noqa: E402
+import egress_guard  # noqa: E402
 import episodic_memory  # noqa: E402
 import evm_quantum  # noqa: E402
 import fp_taxonomy  # noqa: E402
@@ -47,6 +49,7 @@ import sc_decision_tree  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
+import swarm_scheduler  # noqa: E402
 import web_critical  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
 
@@ -307,6 +310,19 @@ TOOLS = {
     "web_critical_auto": (lambda a: web_critical.auto_pipeline(
         a.get("path"), spec=a.get("spec"),
         lanes=a.get("lanes")), []),
+    "swarm_auto": (lambda a: swarm_scheduler.auto_pipeline(
+        a.get("findings") or [], max_lanes=a.get("max_lanes", 4)),
+        []),
+    "swarm_schedule": (lambda a: swarm_scheduler.schedule(
+        a.get("entries") or []), []),
+    "benchmark_run": (lambda a: benchmark_lab.run_benchmark(
+        a.get("cases") or []), []),
+    "egress_check": (lambda a: egress_guard.auto_pipeline(
+        a["host"], a["scope_file"], port=a.get("port", 443)),
+        ["host", "scope_file"]),
+    "egress_plan": (lambda a: egress_guard.dial_plan(
+        a["host"], a["scope_file"], port=a.get("port", 443)),
+        ["host", "scope_file"]),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

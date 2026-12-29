@@ -7,6 +7,19 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Pentest-Swarm delta 1-3, own-written: stigmergic swarm
+  scheduler (`machine/swarm_scheduler.py`, pheromone decay,
+  lane trigger predicates, emergent same-asset chains, budget
+  cap), public benchmark lab runner
+  (`machine/benchmark_lab.py`, full denominator, partial
+  headline refused), egress containment
+  (`machine/egress_guard.py`, resolve-once pinned dial,
+  rebinding recheck, kernel jail plan NOT RUN). Automation
+  pipelines, stitch lanes, preset wired, MCP grows to 104
+  tools, still no submit tool. Skills stay 616. Lab
+  `labs/swarm-benchmark-egress/`. Patterns after
+  Armur-Ai/Pentest-Swarm-AI (AGPL-3.0, pointer only),
+  attribution in `LICENSES.md`; no code or text copied.
 - Smart-contract decision tree: `machine/sc_decision_tree.py`
   routes a Solidity tree in fixed order proxy, external call,
   token/ETH, signature, randomness, DeFi, CREATE2, emits 26

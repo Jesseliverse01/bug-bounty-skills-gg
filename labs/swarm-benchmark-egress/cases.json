@@ -1,0 +1,9 @@
+{"cases": [
+ {"id": "sqli-1", "detector": "sqli-concat", "vulnerable": true, "code": "q = \"SELECT * FROM users WHERE id=\" + uid"},
+ {"id": "sqli-safe", "detector": "sqli-concat", "vulnerable": false, "code": "cur.execute(\"SELECT * FROM users WHERE id=?\", (uid,))"},
+ {"id": "xss-1", "detector": "xss-innerhtml", "vulnerable": true, "code": "el.innerHTML = location.hash"},
+ {"id": "jwt-1", "detector": "jwt-none", "vulnerable": true, "code": "jwt.decode(t, verify=False)"},
+ {"id": "ssrf-1", "detector": "ssrf-user-url", "vulnerable": true, "code": "requests.get(url)"},
+ {"id": "broken-1", "detector": "jwt-none", "vulnerable": true, "status": "build-failed"},
+ {"id": "broken-2", "detector": "jwt-none", "vulnerable": true, "status": "start-failed"}
+]}
