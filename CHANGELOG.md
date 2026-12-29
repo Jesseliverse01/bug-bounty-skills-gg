@@ -7,6 +7,23 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- L1 node consensus lane, own-written:
+  `machine/l1_node_audit.py` grades an observed spec across
+  26 checks in ten lanes (UTXO, issuance, reorg, script and
+  Taproot, P2P, mempool, Plonky2/STARK zk-PoW binding, XMSS
+  state, SPV, wallet), scans Go/Rust/C source for surface
+  signals, classifies a fork against upstream by content
+  hash (inherited code priced as upstream-dupe risk, new
+  consensus code first), and emits a regtest harness plan
+  plus deterministic malformed P2P fuzz seed cases as data.
+  No sockets, no mainnet proof path; findings stay potential
+  until regtest reproduction with a negative control, NOT
+  RUN denominator throughout. New curated skill
+  `l1-node-consensus-audit`, skills grow to 618, MCP to 136
+  tools, still no submit tool. Lab
+  `labs/l1-node-consensus/`. Surface shape after public
+  Bitcoin-fork L1 bounty policies; no target code or text
+  taken.
 - SC profiler plus SC-CI, own-written, no ML dependency:
   `machine/sc_profiler.py` deterministic contract triage
   (bytecode entropy, PUSH-aware dangerous-opcode frequency,

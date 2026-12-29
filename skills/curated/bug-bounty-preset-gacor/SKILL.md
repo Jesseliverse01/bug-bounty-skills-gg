@@ -282,6 +282,13 @@ Route by signal:
 - Guards and access: `quillshield-semantic-guard-analysis`,
   `web3-case-study-role-misconfig`
 - Bridge and governance: `web3-cross-chain-bridge`, `web3-dao-governance`
+- L1 node targets (Bitcoin-style fork, UTXO, Taproot,
+  Plonky2/STARK proof-of-work, XMSS, SPV, wallet) load
+  `l1-node-consensus-audit` and run
+  `machine/l1_node_audit.py auto` first: differential versus
+  upstream decides where time goes, inherited code is
+  upstream-dupe risk, proof is regtest reproduction with a
+  negative control, never mainnet.
 - Specialist lanes: `zk-circuit-audit`, `account-abstraction-intents`,
   `restaking-avs`, `move-language-audit`, `sui-move-security`,
   `move-aptos-sui-deep`, `solana-anchor-deep`,

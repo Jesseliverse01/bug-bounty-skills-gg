@@ -484,6 +484,23 @@ unpinned example was not taken. Lab: `labs/sc-profiler-ci/`.
 MCP: `sc_profile`, `sc_rank`, `sc_profile_auto`,
 `sc_ci_render`, `sc_ci_check`, `sc_ci_normalize`.
 
+`l1_node_audit.py` is the Bitcoin-style L1 lane: `audit`
+grades an observed-configuration spec across 26 checks
+(UTXO atomicity, issuance, reorg restore, script/Taproot
+binding, P2P length caps and panic containment, mempool
+policy split, Plonky2/STARK zk-PoW public-input binding and
+verifier-failure rejection, XMSS index state, SPV filter
+omission, wallet change and RPC), `scan` flags Go/Rust/C
+surface signals, `diff` classifies fork files against
+upstream by hash so inherited code is priced as upstream-dupe
+risk and new consensus code ranks first, `harness` and
+`fuzz` emit the regtest plan and deterministic malformed
+P2P seed cases as data. It opens no sockets; findings stay
+potential until regtest reproduction with a negative
+control, and unobserved checks are NOT RUN. Skill:
+`l1-node-consensus-audit`. Lab: `labs/l1-node-consensus/`.
+MCP: `l1_audit`, `l1_scan`, `l1_diff`, `l1_auto`.
+
 `swarm_scheduler.py` runs lanes stigmergically: findings
 deposit pheromone weight by severity and validation on a
 thread-safe blackboard, weight decays with a half-life, lanes

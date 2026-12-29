@@ -32,6 +32,7 @@ import fuzz_pipeline  # noqa: E402
 import har_client  # noqa: E402
 import honesty_gate  # noqa: E402
 import hunt as hunt_mod  # noqa: E402
+import l1_node_audit  # noqa: E402
 import idor as idor_mod  # noqa: E402
 import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
@@ -405,6 +406,16 @@ TOOLS = {
     "sc_ci_normalize": (lambda a: sc_ci.normalize_reports(
         a.get("reports") or {}, a.get("fail_on", "medium")),
         []),
+    "l1_audit": (lambda a: l1_node_audit.audit_spec(
+        a.get("spec") or {}), []),
+    "l1_scan": (lambda a: l1_node_audit.scan_path(
+        a.get("path", "")) if a.get("path") else
+        l1_node_audit.scan_text(a.get("text") or "",
+                                a.get("name", "")), []),
+    "l1_diff": (lambda a: l1_node_audit.differential(
+        a.get("upstream"), a.get("fork")), []),
+    "l1_auto": (lambda a: l1_node_audit.auto_pipeline(
+        a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

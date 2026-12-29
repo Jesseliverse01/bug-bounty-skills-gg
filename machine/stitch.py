@@ -198,6 +198,19 @@ LANE_REGISTRY = {
                          "owned repos, pin checker, Slither/"
                          "Echidna/Mythril report normalizer "
                          "with NOT RUN denominator"},
+    "l1_node_audit": {"module": "machine/l1_node_audit.py",
+                      "phase": "hunt",
+                      "purpose": "Bitcoin-style L1 node "
+                                 "consensus audit: UTXO, "
+                                 "script/Taproot, issuance, "
+                                 "reorg, P2P/mempool, "
+                                 "Plonky2/STARK zk-PoW "
+                                 "binding, XMSS state, SPV "
+                                 "filters, wallet; fork "
+                                 "differential vs upstream, "
+                                 "regtest harness plan and "
+                                 "deterministic P2P fuzz "
+                                 "seeds, NOT RUN denominator"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "
@@ -220,6 +233,14 @@ QUANTUM_SKILLS = ("quantum-security-hunting",
 SC_TERMS = ("solidity", "smart contract", "proxy", "create2",
             "reentrancy", "ecrecover", "delegatecall")
 SC_SKILLS = ("sc-audit-orchestrator",)
+
+# An L1 node surface lifts the consensus lane the same way;
+# UTXO, Taproot, XMSS, and zk-PoW checks do not wait on memory.
+L1_TERMS = ("bitcoin", "utxo", "taproot", "xmss", "plonky2",
+            "stark", "mempool", "reorg", "spv", "neutrino",
+            "l1 node", "consensus node", "proof-of-work",
+            "zk-pow")
+L1_SKILLS = ("l1-node-consensus-audit",)
 
 PHASE_KEYWORDS = {
     "scope": ("scope", "program", "trust", "fee", "contest"),
@@ -465,6 +486,10 @@ def route_skills(phase, surface="", limit=15, root=None):
                 name in SC_SKILLS):
             score += 60
             reasons.append("sc-decision-tree")
+        if any(t in surface.lower() for t in L1_TERMS) and (
+                name in L1_SKILLS):
+            score += 60
+            reasons.append("l1-node-consensus")
         score += {"deep": 6, "standard": 3, "thin": 0}[meta["depth"]]
         if score > 0:
             scored.append({"name": name, "score": score,

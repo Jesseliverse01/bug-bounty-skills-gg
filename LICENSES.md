@@ -351,3 +351,11 @@ code, prompt text, playbooks, or dataset rows were vendored.
   text taken, and its stale unpinned example was not used;
   `machine/sc_ci.py` renders its own pinned template.
   Source: https://github.com/marketplace/actions/contract-vulnerability-detection
+
+- Bitcoin-fork L1 bounty policy surface shape (node,
+  proof-of-work circuits, stateful signatures, wallet, light
+  client) read as scope facts only. No target code or text
+  taken. `machine/l1_node_audit.py` and
+  `skills/curated/l1-node-consensus-audit/` are original
+  implementations; upstream implementations they audit
+  against keep their own licenses.
