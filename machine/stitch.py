@@ -98,6 +98,13 @@ LANE_REGISTRY = {
                                   "spec inference, verdict with "
                                   "NOT RUN denominator, episodic "
                                   "recall and record"},
+    "defender_shield": {"module": "machine/defender_shield.py",
+                        "phase": "recon",
+                        "purpose": "own-traffic fingerprint vs "
+                                   "defender artifact catalogs, "
+                                   "decoy/honeytoken record-only "
+                                   "scan, Sigma/Suricata rule "
+                                   "generation for reports"},
     "web_critical": {"module": "machine/web_critical.py",
                      "phase": "hunt",
                      "purpose": "RCE, SSRF, cache, smuggling, "

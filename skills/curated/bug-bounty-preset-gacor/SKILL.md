@@ -56,7 +56,12 @@ chatbot, or MCP server with tools behind it. Verified findings
 ship a proof capsule (`machine/proof_capsule.py`) that triage can
 replay; runs open with an OPPLAN (`machine/opplan.py`). Load
 `autocve-source-audit` for public source with a security policy,
-and `detection-behavior` for defender-side review. Load
+and `detection-behavior` plus `decoy-honeytoken-awareness`
+for defender-side review. Before a hunt, grade own traffic
+with `machine/defender_shield.py auto`: fingerprint against
+defender artifact catalogs, decoy scan on recon material
+(record-only, never touch a found credential), and Sigma or
+Suricata rules attached to the report. Load
 `security-logging-audit` when source is in hand and the question
 is what the application records, leaks into logs, or lets an
 attacker forge there. Load `whitebox-coverage-run` for a

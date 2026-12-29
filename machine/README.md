@@ -432,6 +432,19 @@ server-side-prototype-pollution (MIT); jwt_tool and SSTImap
 only. Lab: `labs/web-critical/`. MCP: `web_critical_scan`,
 `web_critical_audit`, `web_critical_auto`.
 
+`defender_shield.py` is the shield lane: own-traffic
+fingerprint against defender artifact catalog classes
+(framework markers, tool-default user agents, probe bursts,
+missing attribution), decoy and honeytoken scan of recon
+material with redacted context and a record-only action, and
+Sigma plus Suricata rule generation from a finding spec for
+the report. `auto` runs fingerprint, decoy, and detection
+stages into one verdict with a denominator; it fires no
+requests. Patterns own-written after ThreatDefence
+agentic-attack-detections (MIT); no rules or IOC data copied.
+Lab: `labs/defender-shield/`. MCP: `defender_traffic`,
+`defender_decoys`, `defender_rules`, `defender_auto`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

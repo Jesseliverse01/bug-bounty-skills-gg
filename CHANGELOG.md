@@ -7,6 +7,18 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Defender shield stack: `machine/defender_shield.py` grades
+  own hunt traffic against defender artifact catalog classes,
+  scans recon material for decoys and honeytokens with
+  redacted record-only verdicts, and renders Sigma and
+  Suricata detection rules from a finding spec. Automation
+  pipeline fingerprint, decoy, detection, verdict with an
+  honesty denominator; lane registered in stitch, preset
+  wired, new curated skill `decoy-honeytoken-awareness`.
+  Skills grow to 616, MCP to 96 tools, still no submit tool.
+  Lab `labs/defender-shield/`. Patterns own-written after
+  ThreatDefence agentic-attack-detections (MIT), attribution
+  in `LICENSES.md`; no rules or IOC data copied.
 - Web critical lanes: `machine/web_critical.py` automates RCE,
   SSRF, cache poisoning/deception, request smuggling, auth
   bypass (JWT/OAuth/SAML/reset), and prototype pollution in one

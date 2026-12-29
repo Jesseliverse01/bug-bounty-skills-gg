@@ -1,0 +1,3 @@
+backup note: honey-admin account present
+AWS key AKIAIOSFODNN7EXAMPLE in exposed file
+canary token dns.canary.example planted

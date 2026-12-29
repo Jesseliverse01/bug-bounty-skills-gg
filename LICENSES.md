@@ -189,6 +189,12 @@ code, prompt text, playbooks, or dataset rows were vendored.
   vulnerability-lookup/vulnerability-lookup (AGPL-3.0) are
   pointers only; no AGPL code or text is used anywhere in this
   repo.
+- Defender shield patterns, compared 2026-12-29 and adapted
+  as original code in `machine/defender_shield.py`, no code,
+  rules, or IOC data copied: ThreatDefence/
+  agentic-attack-detections (MIT) for the defender artifact
+  catalog classes, decoy and honeytoken shapes, and the
+  detection-rule formats a report can carry.
 - Web critical lane patterns, compared 2026-12-29 and adapted
   as original code in `machine/web_critical.py`, no code or
   text copied: swisskyrepo/PayloadsAllTheThings (MIT) for class

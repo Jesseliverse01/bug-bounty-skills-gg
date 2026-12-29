@@ -20,6 +20,7 @@ import autonomous as auto  # noqa: E402
 import budget_governor  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cve_intel  # noqa: E402
+import defender_shield  # noqa: E402
 import dns_health  # noqa: E402
 import episodic_memory  # noqa: E402
 import evm_quantum  # noqa: E402
@@ -284,6 +285,14 @@ TOOLS = {
     "cve_intel_auto": (lambda a: cve_intel.auto_pipeline(
         a["inventory"], fetch=a.get("fetch", False)),
         ["inventory"]),
+    "defender_traffic": (lambda a: defender_shield.check_traffic(
+        a["exchange"]), ["exchange"]),
+    "defender_decoys": (lambda a: defender_shield.scan_decoys(
+        a["text"]), ["text"]),
+    "defender_rules": (lambda a: defender_shield.detection_rules(
+        a["finding"]), ["finding"]),
+    "defender_auto": (lambda a: defender_shield.auto_pipeline(
+        a.get("bundle")), []),
     "web_critical_scan": (lambda a: web_critical.scan_source(
         a["path"], a.get("lanes")), ["path"]),
     "web_critical_audit": (lambda a: web_critical.audit_spec(

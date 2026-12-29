@@ -1,19 +1,17 @@
 # vulnexgg agent instructions
 
 Thin entry point for any coding agent. Depth lives in the skills
-and the machine; this file says where to start and which gates
-never get skipped.
+and the machine; this file says where to start and which gates never skip.
 
 ## Start here
 
-- Skills: 615. Never load them all. Start at
+- Skills: 616. Never load them all. Start at
   `skills/curated/bug-bounty-preset-gacor/SKILL.md` and let it route
   by phase, ten to fifteen skills at a time.
 - Hunts run through `machine/hunt.py`. The MCP server is
-  `machine/mcp_server.py` (92 tools, no submit tool, on purpose).
-- Fingerprinted versions: `machine/cve_intel.py audit
-  inventory.json` before deep work (known-CVE match, EOL flag,
-  urgency/exposure ranking, dupe signal; unfetched = NOT RUN).
+  `machine/mcp_server.py` (96 tools, no submit tool, on purpose).
+- Fingerprinted versions: `machine/cve_intel.py audit inventory.json`
+  before deep work (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
   `machine/quantum_system.py run <address|owner/repo|path>`
   before deep reading. Nine stages, detect to next-deeper-plan,
@@ -23,9 +21,11 @@ never get skipped.
   mutations executed locally or on a fork, potential upgrades
   to proven only on differential over-acceptance with
   balance-delta impact and both controls passing.
+- Defender shield before hunting: `machine/defender_shield.py auto`
+  grades own traffic vs defender catalogs, scans recon for decoys
+  (record-only), renders Sigma/Suricata rules for the report.
 - Web2 critical surface: `machine/web_critical.py auto <path>`
-  (RCE, SSRF, cache, smuggling, auth, prototype; potential
-  until lane proof executes).
+  (RCE, SSRF, cache, smuggling, auth, prototype; potential until proof).
 - Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
 
 ## Gates that never get skipped
