@@ -53,6 +53,10 @@ try:
 except Exception:  # semantic dupe is an enhancement, not a hard dep
     dupe_predict = None
 try:
+    import bug_map
+except Exception:
+    bug_map = None
+try:
     import outcome_ledger
 except Exception:  # feedback loop is an enhancement, not a hard dep
     outcome_ledger = None
@@ -836,6 +840,8 @@ def build_hypotheses(surface):
                                        total_score(components)
                                        + structure["delta"])), 2)
             dupe_risk, dupe_reasons, dupe_neighbours = dupe_risk_estimate(item)
+            homes = (bug_map.map_surface(item)["mapped"][:3]
+                     if bug_map else [])
             hypotheses.append({
                 "id": f"{item_id}:{rule[0]}",
                 "surface_id": item_id,
@@ -856,6 +862,13 @@ def build_hypotheses(surface):
                                 if dupe_risk >= 7 else
                                 "light dupe-check in hypothesis phase"),
                 "structure": structure,
+                "bug_homes": [{"id": h["id"], "era": h["era"],
+                               "home": h["home"], "lane": h["lane"],
+                               "signal_hits": h["signal_hits"]}
+                              for h in homes],
+                "pre_hunt_action": ("run pre-hunt dupe gate on "
+                                    "these homes before hunter "
+                                    "work (hunt.py precheck)"),
                 "test_plan": list(rule[6]),
                 "negative_control": rule[7],
                 "kill_criteria": rule[8],

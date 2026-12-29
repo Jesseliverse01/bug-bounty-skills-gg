@@ -7,6 +7,21 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Bug home map plus pre-hunt duplicate gate, own-written:
+  `machine/bug_map.py` catalogues 35 classic and 35 modern bug
+  classes, each with its home area, surface signals, and hunting
+  lane. `map` ranks homes against observed surface with the
+  unobserved denominator named. `precheck` is anti-duplicate
+  pass one, before the hunter works: planned areas checked
+  against known-issue records, known homes skipped with the
+  record as the reason, empty corpus incomplete never clean.
+  `machine/hunt.py` refuses the hunt phase until the precheck
+  is recorded or a skip reason is written; post-finding dupe
+  check stays as pass two. Router lifts `dupe-check` and
+  `critical-hypothesis-engine` in hypothesis and hunt phases,
+  hypothesis output carries mapped homes. MCP grows to 140
+  tools, still no submit tool. Skills stay 618. Lab
+  `labs/bug-map/`.
 - L1 node consensus lane, own-written:
   `machine/l1_node_audit.py` grades an observed spec across
   26 checks in ten lanes (UTXO, issuance, reorg, script and

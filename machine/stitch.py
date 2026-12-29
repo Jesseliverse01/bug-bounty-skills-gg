@@ -211,6 +211,14 @@ LANE_REGISTRY = {
                                  "regtest harness plan and "
                                  "deterministic P2P fuzz "
                                  "seeds, NOT RUN denominator"},
+    "bug_map": {"module": "machine/bug_map.py",
+                "phase": "hypothesis",
+                "purpose": "bug home map 35 classic + 35 modern "
+                           "classes with home area, signals and "
+                           "lane; pre-hunt duplicate gate checks "
+                           "planned areas against known records "
+                           "before hunter work, known homes "
+                           "skipped with reason"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "
@@ -490,6 +498,10 @@ def route_skills(phase, surface="", limit=15, root=None):
                 name in L1_SKILLS):
             score += 60
             reasons.append("l1-node-consensus")
+        if phase in ("hypothesis", "hunt") and name in (
+                "dupe-check", "critical-hypothesis-engine"):
+            score += 25
+            reasons.append("bug-home-map")
         score += {"deep": 6, "standard": 3, "thin": 0}[meta["depth"]]
         if score > 0:
             scored.append({"name": name, "score": score,

@@ -8,7 +8,7 @@ says where to start and which gates never skip.
 - Skills: 618, never all at once. Start at
   `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
 - Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py`
-  (136 tools, no submit tool, on purpose).
+  (140 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit` first
   (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
@@ -39,7 +39,7 @@ says where to start and which gates never skip.
 3. Proof or it did not happen. A finding needs replayable proof
    (proof capsule, machine oracle, evidence hash-chain). Unproven
    chains are labelled Possible, never Evidence-Backed.
-4. Dupe check before report. `skills/curated/dupe-check/` plus
+4. Anti-duplicate twice: pre-hunt gate first (`bug_map.py` 35 classic + 35 modern bug homes, `hunt.py precheck` skips known homes before hunter work), then dupe check before report. `skills/curated/dupe-check/` plus
    `machine/dupe_predict.py`. Being first is what gets paid.
 5. Peer review tries to kill the finding: scope, impact,
    reproduction, severity in the program's own language, duplicates,

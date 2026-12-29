@@ -19,6 +19,7 @@ import auth_hardening  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
 import benchmark_lab  # noqa: E402
+import bug_map  # noqa: E402
 import budget_governor  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cve_intel  # noqa: E402
@@ -415,6 +416,14 @@ TOOLS = {
     "l1_diff": (lambda a: l1_node_audit.differential(
         a.get("upstream"), a.get("fork")), []),
     "l1_auto": (lambda a: l1_node_audit.auto_pipeline(
+        a.get("bundle")), []),
+    "bug_catalog": (lambda a: bug_map.catalog(a.get("era")), []),
+    "bug_map_surface": (lambda a: bug_map.map_surface(
+        a.get("surface", "")), []),
+    "pre_hunt_check": (lambda a: bug_map.pre_hunt_check(
+        a.get("planned_areas") or [], a.get("known_records") or [],
+        a.get("surface", "")), []),
+    "bug_map_auto": (lambda a: bug_map.auto_pipeline(
         a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],

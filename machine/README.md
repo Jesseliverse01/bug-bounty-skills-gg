@@ -604,6 +604,24 @@ copied. Lab: `labs/tool-governance/`. MCP: `tool_gate_check`,
 `tool_gate_run`, `output_sanitize`, `installer_doctor`,
 `installer_dry_run`, `governance_auto`.
 
+`bug_map.py` is the bug home map and the pre-hunt duplicate
+gate. Seventy classes, 35 classic and 35 modern, each with its
+home area, the surface signals that say the home exists, and the
+lane that hunts it: SQL injection lives in database-backed
+queries, stored XSS in comments and profiles, oracle
+manipulation in liquidation pricing. `map` ranks homes against
+observed surface with the unobserved denominator named.
+`precheck` is anti-duplicate pass one, before the hunter works:
+planned areas are checked against known-issue records, a home
+whose bug is already found is skipped with the record as the
+reason, and an empty corpus is incomplete, never clean.
+`machine/hunt.py` refuses the hunt phase until the precheck is
+recorded or a skip reason is written; the post-finding dupe
+check stays as pass two. Hypothesis output carries the mapped
+homes and the pre-hunt action. Lab: `labs/bug-map/`. MCP:
+`bug_catalog`, `bug_map_surface`, `pre_hunt_check`,
+`bug_map_auto`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

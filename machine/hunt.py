@@ -59,6 +59,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bug_map  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cve_intel  # noqa: E402
 import episodic_memory  # noqa: E402
@@ -531,6 +532,56 @@ def record_dedup(state, candidate, records=None, skip_reason=""):
     return state["dedup_check"]
 
 
+def pre_hunt_problem(state):
+    """Pre-hunt gate: anti-duplicate pass one, before hunter work.
+
+    Entering hunt requires the bug-home map checked against known
+    records, or a written skip reason. Skip-all blocks: every
+    planned home already has its bug found.
+    """
+    record = state.get("pre_hunt_check")
+    if not record:
+        return ("pre-hunt dupe check not recorded; map planned areas "
+                "to bug homes and check known records first "
+                "(hunt.py precheck), or record a skip reason")
+    if record.get("verdict") in ("skip-all", "incomplete"):
+        if record.get("skip_reason"):
+            return None
+        return (f"pre-hunt dupe verdict is {record.get('verdict')} "
+                f"(skipped: {', '.join(record.get('skipped_areas') or []) or '-'}); "
+                "pick a home whose bug is not already known, or "
+                "record a skip reason")
+    return None
+
+
+def record_pre_hunt(state, planned_areas=None, known_records=None,
+                    surface="", skip_reason=""):
+    if skip_reason.strip():
+        state["pre_hunt_check"] = {
+            "verdict": "skipped", "skip_reason": stitch.redact_text(
+                skip_reason.strip()), "hunt_areas": [],
+            "skipped_areas": [], "corpus_size": 0,
+            "at_wib": now_wib_iso(), "hunt_id": state["hunt_id"]}
+    else:
+        result = bug_map.pre_hunt_check(
+            planned_areas or state.get("planned_lanes") or [],
+            known_records or [], surface)
+        state["pre_hunt_check"] = {
+            "verdict": result["verdict"],
+            "hunt_areas": result["hunt_areas"],
+            "skipped_areas": result["skipped_areas"],
+            "corpus_size": result["corpus_size"],
+            "denominator": result["denominator"],
+            "areas": [{"area": a["area"], "verdict": a["verdict"],
+                       "bugs": a["bugs"], "lanes": a["lanes"]}
+                      for a in result["areas"]],
+            "at_wib": now_wib_iso(), "hunt_id": state["hunt_id"]}
+    _log(state, "precheck", state["pre_hunt_check"]["verdict"])
+    stitch.heartbeat(state, "precheck",
+                     state["pre_hunt_check"]["verdict"])
+    return state["pre_hunt_check"]
+
+
 def repro_problem(state):
     """Report gate: independent reproduction must be confirmed,
     or the skip recorded with a reason. The finder's own rerun
@@ -622,6 +673,10 @@ def advance(state, to=None, artifacts=(), note="", override_reason="",
                 waived.append(problem)
         if to in ("hypothesis", "hunt"):
             problem = cve_intel_problem(state)
+            if problem:
+                waived.append(problem)
+        if to == "hunt":
+            problem = pre_hunt_problem(state)
             if problem:
                 waived.append(problem)
         if to in ("peer-review", "report", "retest"):
@@ -881,6 +936,7 @@ def status_dict(state, base_dir="."):
         "repeat": state.get("repeat") or {"repeat": False},
         "recorded": state.get("recorded") or {},
         "dedup_check": state.get("dedup_check"),
+        "pre_hunt_check": state.get("pre_hunt_check"),
         "repro_check": state.get("repro_check"),
         "heartbeat": stitch.heartbeat_status(state),
         "lanes_this_phase": sorted(
@@ -988,6 +1044,16 @@ def render_report(state, base_dir="."):
     else:
         lines.append("No planned lanes recorded. Denominator "
                      "unknown; this report makes no coverage claim.")
+    pre = info.get("pre_hunt_check")
+    lines += ["", "## Pre-hunt dupe check (bug home map)", "",
+              (f"Verdict: {pre['verdict']}, corpus "
+               f"{pre.get('corpus_size', 0)} records, hunt "
+               f"{', '.join(pre.get('hunt_areas') or []) or '-'}, "
+               f"skipped known "
+               f"{', '.join(pre.get('skipped_areas') or []) or '-'}"
+               + (f", skip reason: {pre['skip_reason']}"
+                  if pre.get("skip_reason") else ""))
+              if pre else "Not recorded. That is a gap."]
     dedup = info.get("dedup_check")
     lines += ["", "## Platform dedup", "",
               (f"Band: {dedup['band']}"
@@ -1308,6 +1374,35 @@ def cmd_dedup(args):
     return 0
 
 
+def cmd_precheck(args):
+    state = _load_or_report(args.state)
+    if state is None:
+        return 2
+    try:
+        records = []
+        if args.known:
+            data = json.loads(Path(args.known).read_text(
+                encoding="utf-8"))
+            records = data.get("records") if isinstance(
+                data, dict) else data
+        areas = [a.strip() for a in (args.areas or "").split(",")
+                 if a.strip()]
+        record = record_pre_hunt(
+            state, areas or None, records or [],
+            surface=args.surface or "",
+            skip_reason=args.skip_reason or "")
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    stitch.heartbeat(state, "precheck", record["verdict"],
+                     state_path=args.state)
+    save_state(args.state, state)
+    print(f"precheck: {record['verdict']} hunt="
+          f"{','.join(record.get('hunt_areas') or []) or '-'} "
+          f"skipped={','.join(record.get('skipped_areas') or []) or '-'}")
+    return 0
+
+
 def cmd_repro(args):
     state = _load_or_report(args.state)
     if state is None:
@@ -1510,6 +1605,18 @@ def main(argv=None):
                        help="known-issue records file")
     dedup.add_argument("--skip-reason", default="")
     dedup.set_defaults(func=cmd_dedup)
+    pre = sub.add_parser(
+        "precheck",
+        help="pre-hunt dupe gate: bug home map vs known records")
+    pre.add_argument("--state", required=True)
+    pre.add_argument("--areas", default="",
+                     help="comma list of bug ids or areas; "
+                          "defaults to planned lanes")
+    pre.add_argument("--known", default="",
+                     help="JSON known-issue records file")
+    pre.add_argument("--surface", default="")
+    pre.add_argument("--skip-reason", default="")
+    pre.set_defaults(func=cmd_precheck)
     repro = sub.add_parser(
         "repro", help="record independent reproduction verdict")
     repro.add_argument("--state", required=True)

@@ -26,6 +26,7 @@ def _state(tmp_path, lanes=("auth", "idor")):
 
 def _test_honesty_and_dedup_gates_block_report(tmp_path):
     state, artifact = _state(tmp_path)
+    hunt.record_pre_hunt(state, skip_reason="gate test fixture")
     for _phase in ("recon", "hypothesis", "hunt", "validate"):
         hunt.advance(state, artifacts=[artifact], note="zero ok",
                      base_dir=str(tmp_path))

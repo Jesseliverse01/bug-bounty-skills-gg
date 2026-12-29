@@ -168,6 +168,16 @@ surface first. Harvest JS endpoints, hidden and legacy APIs, exposed logs,
 and source leaks. Grade asset ownership before testing anything that only
 looks related.
 
+Before hunter work, run the bug home map and pre-hunt dupe gate:
+`machine/bug_map.py map` ranks the 35 classic and 35 modern bug
+classes by home area against observed surface, then
+`hunt.py precheck` checks planned areas against known-issue
+records. A home whose bug is already found is skipped with the
+record as the reason before any effort is spent. Anti-duplicate
+runs twice: this pre-hunt pass, and the post-finding dupe check
+in `dupe-check`. Finding a bug and then learning it is a
+duplicate is wasted work.
+
 After recon, run `machine/hypothesis.py`. Rank by value at risk, trust
 boundary, state complexity, freshness, payable class, chain potential,
 duplicate risk, and effort. When code is available, feed it in: light

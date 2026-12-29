@@ -482,6 +482,7 @@ class HuntTests(unittest.TestCase):
             hunt.advance(state, artifacts=["surface.json"], base_dir=tmp)
             (work / "hypotheses.json").write_text("{}\n",
                                                   encoding="utf-8")
+            hunt.record_pre_hunt(state, skip_reason="dummy hunt")
             hunt.advance(state, artifacts=["hypotheses.json"],
                          base_dir=tmp)
             self.assertEqual(state["current_phase"], "hunt")
@@ -647,6 +648,8 @@ class EndToEndTests(unittest.TestCase):
             ranked = json.loads((work / "hypotheses.json").read_text(
                 encoding="utf-8"))
             self.assertGreater(ranked["count"], 0)
+            cli("hunt.py", "precheck", *state,
+                "--skip-reason", "dummy hunt, no known corpus")
             cli("hunt.py", "advance", *state,
                 "--artifact", "hypotheses.json")
 
