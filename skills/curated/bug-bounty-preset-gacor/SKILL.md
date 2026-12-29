@@ -214,6 +214,11 @@ surfaces route to `skills/zazy-picks/` by topic.
 Load `web3-start-here`, `web3-hunt-foundation`, `web3-bug-classes`,
 `web3-grep-arsenal`, `cbh-web3-audit`, and
 `lending-accounting-desync` for lending, vault, and staking targets.
+Run `machine/sc_decision_tree.py auto <path>` first on any
+Solidity tree: fixed routing order proxy, external call,
+token/ETH, signature, randomness, DeFi, CREATE2, mandatory
+checks per detected surface, NOT RUN until resolved, wired
+through `sc-audit-orchestrator`.
 
 Route by signal:
 

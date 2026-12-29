@@ -189,6 +189,14 @@ code, prompt text, playbooks, or dataset rows were vendored.
   vulnerability-lookup/vulnerability-lookup (AGPL-3.0) are
   pointers only; no AGPL code or text is used anywhere in this
   repo.
+- Smart-contract decision-tree routing order, compared
+  2026-12-29 and adapted as original code in
+  `machine/sc_decision_tree.py` and the routing section of
+  `skills/curated/sc-audit-orchestrator/SKILL.md`, no text
+  copied: yaklang/hack-skills (MIT), skill
+  smart-contract-vulnerabilities, for the surface routing
+  order proxy, external call, token/ETH, signature,
+  randomness, DeFi, CREATE2.
 - Defender shield patterns, compared 2026-12-29 and adapted
   as original code in `machine/defender_shield.py`, no code,
   rules, or IOC data copied: ThreatDefence/

@@ -445,6 +445,20 @@ agentic-attack-detections (MIT); no rules or IOC data copied.
 Lab: `labs/defender-shield/`. MCP: `defender_traffic`,
 `defender_decoys`, `defender_rules`, `defender_auto`.
 
+`sc_decision_tree.py` routes a Solidity tree through the
+classic-class order before specialty passes: proxy, external
+call, token/ETH, signature, randomness, DeFi, CREATE2. The scan
+detects surfaces with line evidence, emits 26 mandatory checks
+across the seven surfaces, and routes each surface to its deep
+skill. Every check starts NOT RUN; a surface the pattern scan
+misses is not-detected, never proven absent. `apply_results`
+resolves checks as pass, fail, or not-applicable with a written
+reason, and completion is refused while any check is
+unresolved. Pattern order own-written after yaklang/hack-skills
+smart-contract-vulnerabilities (MIT); no text copied. Lab:
+`labs/sc-decision-tree/`. MCP: `sc_tree_scan`, `sc_tree_auto`,
+`sc_tree_apply`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

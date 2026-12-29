@@ -112,6 +112,14 @@ LANE_REGISTRY = {
                                 "lanes: source sink scan, spec "
                                 "audit, chain shapes, verdict "
                                 "with NOT RUN denominator"},
+    "sc_decision_tree": {"module": "machine/sc_decision_tree.py",
+                         "phase": "hunt",
+                         "purpose": "smart-contract decision-tree "
+                                    "routing: proxy, external "
+                                    "call, token/ETH, signature, "
+                                    "randomness, DeFi, CREATE2 "
+                                    "checks with NOT RUN "
+                                    "denominator"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "
@@ -128,6 +136,12 @@ QUANTUM_TERMS = ("quantum", "ml-dsa", "ml-kem", "slh-dsa",
                  "falcon", "post-quantum")
 QUANTUM_SKILLS = ("quantum-security-hunting",
                   "consensus-crypto-implementation")
+
+# A Solidity surface lifts the decision-tree orchestrator the
+# same way; classic classes do not wait on model memory.
+SC_TERMS = ("solidity", "smart contract", "proxy", "create2",
+            "reentrancy", "ecrecover", "delegatecall")
+SC_SKILLS = ("sc-audit-orchestrator",)
 
 PHASE_KEYWORDS = {
     "scope": ("scope", "program", "trust", "fee", "contest"),
@@ -369,6 +383,10 @@ def route_skills(phase, surface="", limit=15, root=None):
                              "4337", "7702")))):
             score += 60
             reasons.append("quantum-lane")
+        if any(t in surface.lower() for t in SC_TERMS) and (
+                name in SC_SKILLS):
+            score += 60
+            reasons.append("sc-decision-tree")
         score += {"deep": 6, "standard": 3, "thin": 0}[meta["depth"]]
         if score > 0:
             scored.append({"name": name, "score": score,

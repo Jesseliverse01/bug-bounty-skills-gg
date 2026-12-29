@@ -7,6 +7,18 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Smart-contract decision tree: `machine/sc_decision_tree.py`
+  routes a Solidity tree in fixed order proxy, external call,
+  token/ETH, signature, randomness, DeFi, CREATE2, emits 26
+  mandatory checks with line evidence and a NOT RUN
+  denominator, and refuses audit completion while any check is
+  unresolved or not-applicable without a written reason.
+  Folded into `sc-audit-orchestrator`, preset Web3 routing,
+  stitch lane registry and router lift, MCP grows to 99 tools
+  (`sc_tree_scan`, `sc_tree_auto`, `sc_tree_apply`), still no
+  submit tool. Skills stay 616. Lab `labs/sc-decision-tree/`.
+  Pattern order own-written after yaklang/hack-skills (MIT),
+  attribution in `LICENSES.md`; no text copied.
 - Defender shield stack: `machine/defender_shield.py` grades
   own hunt traffic against defender artifact catalog classes,
   scans recon material for decoys and honeytokens with

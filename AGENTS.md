@@ -9,7 +9,7 @@ and the machine; this file says where to start and which gates never skip.
   `skills/curated/bug-bounty-preset-gacor/SKILL.md` and let it route
   by phase, ten to fifteen skills at a time.
 - Hunts run through `machine/hunt.py`. The MCP server is
-  `machine/mcp_server.py` (96 tools, no submit tool, on purpose).
+  `machine/mcp_server.py` (99 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit inventory.json`
   before deep work (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
@@ -22,10 +22,10 @@ and the machine; this file says where to start and which gates never skip.
   to proven only on differential over-acceptance with
   balance-delta impact and both controls passing.
 - Defender shield before hunting: `machine/defender_shield.py auto`
-  grades own traffic vs defender catalogs, scans recon for decoys
-  (record-only), renders Sigma/Suricata rules for the report.
-- Web2 critical surface: `machine/web_critical.py auto <path>`
-  (RCE, SSRF, cache, smuggling, auth, prototype; potential until proof).
+  grades own traffic, scans recon for decoys, renders report rules.
+- Web2 critical: `machine/web_critical.py auto <path>` (potential
+  until proof). Solidity: `machine/sc_decision_tree.py auto <path>`
+  first, proxy to CREATE2 routing, checks NOT RUN until resolved.
 - Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
 
 ## Gates that never get skipped

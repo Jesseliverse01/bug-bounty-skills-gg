@@ -42,6 +42,7 @@ import quantum_proof  # noqa: E402
 import quantum_recall  # noqa: E402
 import quantum_system  # noqa: E402
 import race as race_mod  # noqa: E402
+import sc_decision_tree  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
 import stitch  # noqa: E402
@@ -293,6 +294,12 @@ TOOLS = {
         a["finding"]), ["finding"]),
     "defender_auto": (lambda a: defender_shield.auto_pipeline(
         a.get("bundle")), []),
+    "sc_tree_scan": (lambda a: sc_decision_tree.scan_source(
+        a["path"]), ["path"]),
+    "sc_tree_auto": (lambda a: sc_decision_tree.auto_pipeline(
+        a["path"]), ["path"]),
+    "sc_tree_apply": (lambda a: sc_decision_tree.apply_results(
+        a["checklist"], a.get("results")), ["checklist"]),
     "web_critical_scan": (lambda a: web_critical.scan_source(
         a["path"], a.get("lanes")), ["path"]),
     "web_critical_audit": (lambda a: web_critical.audit_spec(

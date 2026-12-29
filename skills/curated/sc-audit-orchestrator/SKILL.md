@@ -17,3 +17,29 @@ Full orchestration: `/root/recon/library/pashov-skills/solidity-auditor/SKILL.md
 
 ## When to use vs our robot pipeline
 Use for big repos (>2k lines Solidity, e.g. Resupply multi-market). For config census on deployed bytecode, the read-only RPC census pipeline stays cheaper.
+
+## Decision-tree routing (run before specialty passes)
+
+Classic classes pay and classic classes get skipped. Before the
+specialty agents fan out, route the repo through the fixed
+order and resolve every emitted check:
+
+```bash
+python3 machine/sc_decision_tree.py auto <path-to-sol-tree>
+```
+
+Order: proxy, external call, token/ETH, signature, randomness,
+DeFi, CREATE2. The scan detects which surfaces exist, emits the
+mandatory checks per surface (storage layout, initializer once,
+selector collision; CEI order, cross-function and read-only
+reentrancy; unchecked arithmetic, force-send balance logic,
+fee-on-transfer desync; nonce, domain separator and chain id,
+ecrecover address(0), malleability; predictable randomness and
+commit-reveal abort; spot price, oracle staleness, flash-loaned
+state, slippage; CREATE2 pre-fund, salt binding, metamorphic
+redeploy), and routes each surface to its deep skill. Every
+check starts NOT RUN. A surface the scan does not see is
+not-detected, never proven absent. Results return through
+`apply_results`; the audit is complete only when each check is
+pass, fail, or not-applicable with a written reason. Pattern
+order adapted own-written after yaklang/hack-skills (MIT).
