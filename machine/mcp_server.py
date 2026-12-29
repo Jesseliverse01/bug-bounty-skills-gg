@@ -19,8 +19,8 @@ import auth_hardening  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
 import benchmark_lab  # noqa: E402
-import bug_map  # noqa: E402
 import budget_governor  # noqa: E402
+import bug_map  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cve_intel  # noqa: E402
 import defender_shield  # noqa: E402
