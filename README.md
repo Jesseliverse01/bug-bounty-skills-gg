@@ -5,7 +5,7 @@ Most reports die before anyone reads the impact. Duplicate. Known
 issue. Out of scope. Informational. The finding was real, the work was
 real, and it still paid nothing.
 
-This repo is how I stopped wasting hunts. 616 agent skills, kept only
+This repo is how I stopped wasting hunts. 617 agent skills, kept only
 because they help find Critical and High bugs in programs that pay for
 them.
 
@@ -24,7 +24,7 @@ The entry point is `skills/curated/bug-bounty-preset-gacor/`. It routes
 by phase, so the agent loads ten or fifteen skills at a time. Serious
 hunts run through `machine/hunt.py`, which enforces scope, recon,
 hypothesis ranking, hunting, validation, peer review, reporting, and
-retest as separate gates. Nobody loads 616 skills at once and hunts well.
+retest as separate gates. Nobody loads 617 skills at once and hunts well.
 I tried.
 
 After recon, `machine/hypothesis.py` ranks the tests by value at risk,

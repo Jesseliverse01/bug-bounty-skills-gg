@@ -5,10 +5,10 @@ says where to start and which gates never skip.
 
 ## Start here
 
-- Skills: 616, never all at once. Start at
+- Skills: 617, never all at once. Start at
   `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
 - Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py`
-  (117 tools, no submit tool, on purpose).
+  (120 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit` first
   (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
@@ -19,7 +19,7 @@ says where to start and which gates never skip.
   `quantum_proof.py` proof stage: runnable Foundry PoC,
   potential to proven only on differential over-acceptance
   with balance-delta impact and both controls passing.
-- Defender: `defender_shield.py auto`. Web2: `web_critical.py auto`. Solidity: `sc_decision_tree.py auto`, NOT RUN.
+- Defender: `defender_shield.py auto`. Web2: `web_critical.py auto`. Solidity: `sc_decision_tree.py auto`, NOT RUN. AD: `ad_protocol_audit.py auto`, detection only.
 - Traffic: `traffic_native.py auto` session graph, rules canary,
   node pairing. Swarm: `swarm_scheduler.py run` parallel workers,
   shared blackboard; `egress_guard.py probe/jail` pinned dial,

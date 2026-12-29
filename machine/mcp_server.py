@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ad_protocol_audit  # noqa: E402
 import approval_replay  # noqa: E402
 import artex_delta as delta  # noqa: E402
 import attack_path  # noqa: E402
@@ -359,6 +360,12 @@ TOOLS = {
     "node_pair_verify": (lambda a: traffic_native.verify_pairing(
         a["request"], a.get("expected_fingerprint")), ["request"]),
     "traffic_auto": (lambda a: traffic_native.auto_pipeline(
+        a.get("bundle")), []),
+    "ad_audit": (lambda a: ad_protocol_audit.audit_spec(
+        a.get("spec") or {}), []),
+    "ad_scan": (lambda a: ad_protocol_audit.scan_text(
+        a.get("text") or ""), []),
+    "ad_auto": (lambda a: ad_protocol_audit.auto_pipeline(
         a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],

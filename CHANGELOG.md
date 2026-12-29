@@ -7,6 +7,19 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Manticore delta 1, own-written: AD and Windows protocol
+  audit lane. `machine/ad_protocol_audit.py` grades observed
+  SMB signing/SMB1, LDAP signing, channel binding and
+  anonymous bind, Kerberos pre-authentication and encryption
+  types, NTLM version and EPA, LLMNR/NBT-NS fallbacks, and
+  delegation; capture leg plus target leg labels a relay
+  chain possible, checks not observed are NOT RUN. Detection
+  only: no relay, ticket forging, roasting, poisoning, or
+  NTDS extraction. New curated skill
+  `ad-windows-protocol-audit`, skills grow to 617, MCP to 120
+  tools, still no submit tool. Lab `labs/ad-protocol/`.
+  Patterns after TheManticoreProject/Manticore (MIT),
+  attribution in `LICENSES.md`; no code or text copied.
 - CyberStrike delta 1-3, own-written:
   `machine/traffic_native.py` live session graph (accounts,
   roles, credential fingerprints, normalized endpoints, auth

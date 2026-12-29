@@ -79,7 +79,13 @@ endpoints), names auth-matrix missing cells as the swap test
 plan, verifies rules-as-data canaries on attack, baseline, and
 response diff, and pairs remote vantage nodes by pinned
 Ed25519 fingerprint with signed task and result envelopes.
-Benchmark numbers quote the denominator from
+Load `ad-windows-protocol-audit` when an in-scope enterprise
+or appliance surface exposes SMB, LDAP, or Kerberos:
+`machine/ad_protocol_audit.py auto` grades observed signing,
+channel binding, pre-authentication, encryption, NTLM/EPA,
+name-resolution fallbacks, and delegation, labels the relay
+chain possible, and never relays, roasts, forges, poisons, or
+extracts NTDS. Benchmark numbers quote the denominator from
 `machine/benchmark_lab.py`: runnable and total rates together,
 never runnable alone; public labs (Juice Shop, crAPI, local
 command labs) run through `benchmark_lab.py public`, and a lab

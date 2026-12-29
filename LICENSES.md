@@ -309,3 +309,12 @@ code, prompt text, playbooks, or dataset rows were vendored.
   its post-exploitation tooling and Pro-locked agents were not
   taken.
   Source: https://github.com/cyberstrikeus/cyberstrike
+
+- TheManticoreProject/Manticore (MIT): AD and Windows
+  protocol surface list (SMB, LDAP, Kerberos, NTLM, name
+  resolution) read as ideas only. No code or text taken.
+  `machine/ad_protocol_audit.py` and
+  `skills/curated/ad-windows-protocol-audit/` are original
+  detection-only implementations; its ticket forging,
+  roasting, and NTDS extraction tooling was not taken.
+  Source: https://github.com/TheManticoreProject/Manticore

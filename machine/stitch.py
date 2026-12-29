@@ -157,6 +157,17 @@ LANE_REGISTRY = {
                                    "Ed25519 remote node pairing, "
                                    "signed task/result envelopes, "
                                    "replay refusal"},
+    "ad_protocol_audit": {"module":
+                          "machine/ad_protocol_audit.py",
+                          "phase": "recon",
+                          "purpose": "AD/Windows protocol "
+                                     "hardening detection: SMB "
+                                     "and LDAP signing, channel "
+                                     "binding, Kerberos preauth "
+                                     "and encryption, NTLM/EPA, "
+                                     "LLMNR/NBT-NS, delegation; "
+                                     "relay chain possible, "
+                                     "never executed"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

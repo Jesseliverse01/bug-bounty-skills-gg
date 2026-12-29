@@ -530,6 +530,19 @@ only); no code or text copied. Lab: `labs/traffic-native/`.
 MCP: `session_graph`, `traffic_rule_eval`, `traffic_canary`,
 `node_pair_verify`, `traffic_auto`.
 
+`ad_protocol_audit.py` grades observed AD and Windows
+protocol configuration: SMB signing and SMB1, LDAP signing,
+channel binding and anonymous bind, Kerberos
+pre-authentication and encryption types, NTLM version and
+EPA, LLMNR/NBT-NS fallbacks, and delegation. A capture leg
+plus a target leg labels a relay chain possible, never
+proven; checks not observed are NOT RUN. Detection only: no
+relay, ticket forging, roasting, poisoning, or NTDS
+extraction. Patterns own-written after the protocol coverage
+of TheManticoreProject/Manticore (MIT); no code or text
+copied. Lab: `labs/ad-protocol/`. MCP: `ad_audit`, `ad_scan`,
+`ad_auto`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`
