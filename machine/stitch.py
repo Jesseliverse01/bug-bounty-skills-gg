@@ -98,6 +98,13 @@ LANE_REGISTRY = {
                                   "spec inference, verdict with "
                                   "NOT RUN denominator, episodic "
                                   "recall and record"},
+    "web_critical": {"module": "machine/web_critical.py",
+                     "phase": "hunt",
+                     "purpose": "RCE, SSRF, cache, smuggling, "
+                                "auth, and prototype-pollution "
+                                "lanes: source sink scan, spec "
+                                "audit, chain shapes, verdict "
+                                "with NOT RUN denominator"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

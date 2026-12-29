@@ -7,6 +7,20 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Web critical lanes: `machine/web_critical.py` automates RCE,
+  SSRF, cache poisoning/deception, request smuggling, auth
+  bypass (JWT/OAuth/SAML/reset), and prototype pollution in one
+  pass: source sink scan, observed-behaviour spec audit, lane
+  chaining, verdict with NOT RUN denominator, next plan with
+  per-lane proof requirements. Six curated skills
+  (`rce-hunting`, `ssrf-metadata-hunting`,
+  `cache-poisoning-hunting`, `request-smuggling-hunting`,
+  `auth-bypass-hunting`, `prototype-pollution-hunting`) bind
+  the imported deep class skills to the machine. Skills grow
+  to 615, MCP to 92 tools, still no submit tool. Lab
+  `labs/web-critical/`. Patterns own-written; GPL and
+  NOASSERTION sources are ideas only, attribution in
+  `LICENSES.md`.
 - CVE intel lane: `machine/cve_intel.py` aggregates the free
   keyless feeds behind the paid CVE platforms (CISA KEV, FIRST
   EPSS, OSV, endoflife.date), cached, offline by default with

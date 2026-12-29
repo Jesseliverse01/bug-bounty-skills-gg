@@ -417,6 +417,21 @@ feed refresh (`cve_intel.py refresh --watch watch.json`, also
 hunt init integration (`hunt.py init --cve-inventory`, incomplete
 verdict gates hypothesis), and a daemon `cve-intel` stage.
 
+`web_critical.py` is the Web2 critical-lane machine: RCE, SSRF,
+cache poisoning/deception, request smuggling, auth bypass
+(JWT/OAuth/SAML/reset), and prototype pollution in one
+automation pass. Source sink scan plus observed-behaviour spec
+audit, lane chaining into impact shapes, verdict with a NOT RUN
+denominator, and a next plan naming each lane's proof
+requirement. Potential never upgrades without executed proof
+and a negative control; nothing sends requests to a target.
+Patterns own-written after PayloadsAllTheThings (MIT),
+ysoserial (MIT), phpggc (Apache-2.0), smuggler (MIT), and
+server-side-prototype-pollution (MIT); jwt_tool and SSTImap
+(GPL-3.0) and PortSwigger research (NOASSERTION) are ideas
+only. Lab: `labs/web-critical/`. MCP: `web_critical_scan`,
+`web_critical_audit`, `web_critical_auto`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

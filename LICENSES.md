@@ -189,6 +189,17 @@ code, prompt text, playbooks, or dataset rows were vendored.
   vulnerability-lookup/vulnerability-lookup (AGPL-3.0) are
   pointers only; no AGPL code or text is used anywhere in this
   repo.
+- Web critical lane patterns, compared 2026-12-29 and adapted
+  as original code in `machine/web_critical.py`, no code or
+  text copied: swisskyrepo/PayloadsAllTheThings (MIT) for class
+  taxonomy and chain shapes, frohoff/ysoserial (MIT) and
+  ambionics/phpggc (Apache-2.0) for deserialization sink-first
+  thinking, defparam/smuggler (MIT) for desync taxonomy,
+  KTH-LangSec/server-side-prototype-pollution (MIT) for merge
+  sink plus gadget reachability. ticarpi/jwt_tool (GPL-3.0),
+  vladko312/SSTImap (GPL-3.0), and PortSwigger research
+  (NOASSERTION) contributed check-order ideas only; no GPL or
+  NOASSERTION code or text is used anywhere in this repo.
 - AntiFox (AGPL-3.0): idea-level review only. No AntiFox code or
   text is used anywhere in this repo, and nothing here is
   AGPL-licensed. Own-written implementations of three ideas live

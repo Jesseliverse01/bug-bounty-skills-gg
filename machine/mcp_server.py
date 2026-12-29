@@ -45,6 +45,7 @@ import sandbox_postexploit as sandbox_lane  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
+import web_critical  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
 
 TOOLS = {
@@ -283,6 +284,13 @@ TOOLS = {
     "cve_intel_auto": (lambda a: cve_intel.auto_pipeline(
         a["inventory"], fetch=a.get("fetch", False)),
         ["inventory"]),
+    "web_critical_scan": (lambda a: web_critical.scan_source(
+        a["path"], a.get("lanes")), ["path"]),
+    "web_critical_audit": (lambda a: web_critical.audit_spec(
+        a.get("spec") or {}), []),
+    "web_critical_auto": (lambda a: web_critical.auto_pipeline(
+        a.get("path"), spec=a.get("spec"),
+        lanes=a.get("lanes")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

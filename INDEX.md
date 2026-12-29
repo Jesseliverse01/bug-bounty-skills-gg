@@ -1,6 +1,6 @@
 # Skill index
 
-609 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
+615 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
 
 ## agentic-bug-hunter (26)
 - `agentic-bug-hunter/agentic-app-audit`
@@ -306,7 +306,7 @@
 - `claude-bughunter/cbh-web3-audit`
 - `claude-bughunter/overview`
 
-## curated (78)
+## curated (84)
 - `curated/account-abstraction-intents`
 - `curated/ai-agent-security-testing`
 - `curated/autocve-source-audit`
@@ -314,9 +314,11 @@
 - `curated/api-route-discovery`
 - `curated/asset-relatedness-triage`
 - `curated/auditor-corpus`
+- `curated/auth-bypass-hunting`
 - `curated/auth-session-manager`
 - `curated/autonomous-pentesting`
 - `curated/authorized-credential-exposure`
+- `curated/cache-poisoning-hunting`
 - `curated/browser-fuzzing-hunting`
 - `curated/browser-wallet-extension`
 - `curated/bug-bounty-preset-gacor`
@@ -354,9 +356,12 @@
 - `curated/offchain-keeper-relayer`
 - `curated/peer-review-gate`
 - `curated/post-exploit-sandbox-detection`
+- `curated/prototype-pollution-hunting`
 - `curated/program-trust-scoring`
+- `curated/rce-hunting`
 - `curated/quantum-security-hunting`
 - `curated/recon-accuracy-quality`
+- `curated/request-smuggling-hunting`
 - `curated/restaking-avs`
 - `curated/reverse-api-hunting`
 - `curated/sandbox-vuln-coverage`
@@ -368,6 +373,7 @@
 - `curated/skill-tool-retrieval`
 - `curated/solana-anchor-deep`
 - `curated/solana-signature-vault-audit`
+- `curated/ssrf-metadata-hunting`
 - `curated/soroban-stylus-fhe`
 - `curated/subdomain-permutation-recon`
 - `curated/sui-move-security`

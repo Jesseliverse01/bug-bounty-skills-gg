@@ -158,6 +158,15 @@ payable class; `auditor-corpus` routes the search by protocol type.
 
 ## Web2 hunting
 
+Critical Web2 lanes run through the machine first:
+`machine/web_critical.py auto <path>` scans source sinks and
+audits observed behaviour across `rce-hunting`,
+`ssrf-metadata-hunting`, `cache-poisoning-hunting`,
+`request-smuggling-hunting`, `auth-bypass-hunting`, and
+`prototype-pollution-hunting`, chains lanes into impact, and
+emits a verdict with a NOT RUN denominator. Findings stay
+potential until each lane's proof requirement is met.
+
 When the surface sits behind auth and the program allows hunter test
 accounts, load `test-account-provisioner` with `cbh-hunt-captcha-bypass`
 before hunting. It creates the attacker and victim accounts from email
