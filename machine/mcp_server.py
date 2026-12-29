@@ -52,6 +52,7 @@ import self_fingerprint as fingerprint  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
 import swarm_scheduler  # noqa: E402
+import tool_governance  # noqa: E402
 import traffic_native  # noqa: E402
 import web_critical  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
@@ -366,6 +367,25 @@ TOOLS = {
     "ad_scan": (lambda a: ad_protocol_audit.scan_text(
         a.get("text") or ""), []),
     "ad_auto": (lambda a: ad_protocol_audit.auto_pipeline(
+        a.get("bundle")), []),
+    "tool_gate_check": (lambda a: tool_governance.check_command(
+        a["argv"], a.get("scope_file"), a.get("scope_text"),
+        a.get("policy")), ["argv"]),
+    "tool_gate_run": (lambda a: tool_governance.run_tool(
+        a["argv"], a.get("scope_file"), a.get("scope_text"),
+        a.get("policy"), cwd=a.get("cwd"),
+        state_path=a.get("state_path")), ["argv"]),
+    "output_sanitize": (lambda a: tool_governance.sanitize_output(
+        a.get("text") or ""), []),
+    "installer_doctor": (lambda a:
+        tool_governance.installer_doctor(
+            a.get("profile", "slim"), a.get("base_dir"),
+            a.get("dependencies")), []),
+    "installer_dry_run": (lambda a:
+        tool_governance.installer_dry_run(
+            a.get("profile", "slim"), a.get("base_dir"),
+            a.get("dependencies")), []),
+    "governance_auto": (lambda a: tool_governance.auto_pipeline(
         a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],

@@ -543,6 +543,25 @@ of TheManticoreProject/Manticore (MIT); no code or text
 copied. Lab: `labs/ad-protocol/`. MCP: `ad_audit`, `ad_scan`,
 `ad_auto`.
 
+`tool_governance.py` is the gate every external tool passes
+before it runs. The registry knows each hunt tool's CLI grammar
+by flag role, so headers and wordlists never read as targets
+while target-list files are read and scope-checked line by
+line. Blocked flags carry reasons (sqlmap `--os-shell`, nmap
+`-iL`, proxies, config files, output files), unknown flags are
+refused, rate caps are injected when the caller omitted them,
+execution is argv-only with no shell, and timeout, output, and
+launch rate are bounded. Tool output comes back sanitized:
+terminal and bidi controls stripped, AI-addressed lines
+replaced by hash markers. The same module runs installer care:
+read-only `doctor`, `dry-run` that writes nothing, session
+snapshots with exact-byte rollback, and a five-day dependency
+cooldown with unknown release dates NOT RUN. Patterns
+own-written after 26zl/cybersec-toolkit (MIT); no code or text
+copied. Lab: `labs/tool-governance/`. MCP: `tool_gate_check`,
+`tool_gate_run`, `output_sanitize`, `installer_doctor`,
+`installer_dry_run`, `governance_auto`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

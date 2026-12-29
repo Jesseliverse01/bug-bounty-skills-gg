@@ -318,3 +318,13 @@ code, prompt text, playbooks, or dataset rows were vendored.
   detection-only implementations; its ticket forging,
   roasting, and NTDS extraction tooling was not taken.
   Source: https://github.com/TheManticoreProject/Manticore
+
+- 26zl/cybersec-toolkit (MIT): governed tool execution,
+  tool-output injection sanitization, and installer
+  doctor/dry-run/rollback/cooldown read as ideas only. No
+  code or text taken. `machine/tool_governance.py` is an
+  original implementation; its 670-tool root installer,
+  Kata VM sandbox, bulk skill import, and C2/phishing
+  frameworks were not taken. Bundled CC-BY-SA content in
+  that repo was not used.
+  Source: https://github.com/26zl/cybersec-toolkit

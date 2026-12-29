@@ -7,6 +7,15 @@
 #   bash machine/install.sh --profile full   the old default install
 #   bash machine/install.sh --dry-run        print the resolved
 #                                            profile, install nothing
+#   bash machine/install.sh --doctor         read-only preflight
+#                                            (disk, go, tools,
+#                                            cooldown), no writes
+#   bash machine/install.sh --rollback DIR   restore the exact
+#                                            pre-install bytes a
+#                                            session snapshotted
+# Installs snapshot bin/ and .versions into an install session
+# first (INSTALL_SESSION=0 skips); a failed install leaves the
+# session open and prints the rollback command.
 #   bash machine/install.sh --help
 # INSTALL_PROFILE=slim|full does the same as --profile; the flag
 # wins when both are set. INSTALL_SLIM=1 still works as a legacy
@@ -62,6 +71,8 @@ set -u
 # --- profile resolution, before anything touches disk ---------
 PROFILE_FLAG=""
 DRY_RUN=0
+DOCTOR=0
+ROLLBACK_DIR=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --profile)
@@ -69,6 +80,10 @@ while [ $# -gt 0 ]; do
       PROFILE_FLAG=$2; shift 2 ;;
     --profile=*) PROFILE_FLAG=${1#--profile=}; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
+    --doctor) DOCTOR=1; shift ;;
+    --rollback)
+      [ $# -ge 2 ] || { echo "FAIL --rollback needs a session dir" >&2; exit 2; }
+      ROLLBACK_DIR=$2; shift 2 ;;
     --help|-h)
       awk 'NR==1{next} /^set -u/{exit} {sub(/^# ?/,""); print}' "$0"
       exit 0 ;;
@@ -127,6 +142,16 @@ else
   PROFILE_TOOLS="subfinder httpx nuclei shuffledns katana ffuf gotator gau anew waybackurls dalfox interactsh-client dnsgen sqlmap arjun halmos massdns heimdall kr gitleaks clairvoyance graphql-cop echidna medusa crytic-compile slither blitzstrike"
   EST_INSTALLED_MB="1100-1600"; EST_PEAK_MB="6000-8500"; DEFAULT_MIN_FREE_GB=8
 fi
+GG_REPO=${GG_REPO:-$(cd "$(dirname "$0")/.." && pwd)}
+GOVERNANCE_PY="$GG_REPO/machine/tool_governance.py"
+if [ -n "$ROLLBACK_DIR" ]; then
+  command -v python3 >/dev/null 2>&1 || { echo "FAIL rollback needs python3" >&2; exit 2; }
+  exec python3 "$GOVERNANCE_PY" session-rollback "$ROLLBACK_DIR"
+fi
+if [ "$DOCTOR" = "1" ]; then
+  command -v python3 >/dev/null 2>&1 || { echo "FAIL doctor needs python3" >&2; exit 2; }
+  exec python3 "$GOVERNANCE_PY" doctor --profile "$PROFILE" --base "$BASE"
+fi
 echo "=== profile=$PROFILE tools=$(printf '%s' "$PROFILE_TOOLS" | wc -w) est_installed_mb=$EST_INSTALLED_MB est_peak_mb=$EST_PEAK_MB"
 echo "=== PATH note: tools land in $BIN; this script does not edit shell startup files"
 echo "=== PATH note: for use by name, run: export PATH=\"$BIN:\$PATH\""
@@ -141,6 +166,16 @@ if [ "$DRY_RUN" = "1" ]; then
   exit 0
 fi
 mkdir -p "$BIN" "$GOPATH" "$GOBIN" "$GOCACHE" "$GOTMPDIR" "$BASE/tmp"
+SESSION_DIR=""
+if [ "${INSTALL_SESSION:-1}" != "0" ] && command -v python3 >/dev/null 2>&1; then
+  SESSION_DIR=$(python3 "$GOVERNANCE_PY" session-begin --root "$BASE" --include bin,.versions --label "$PROFILE" 2>/dev/null | sed -n 's/.*"session_dir": "\([^"]*\)".*/\1/p')
+  if [ -n "$SESSION_DIR" ]; then
+    echo "=== install session snapshot: $SESSION_DIR"
+    echo "=== rollback if this goes wrong: bash machine/install.sh --rollback $SESSION_DIR"
+  else
+    echo "=== note: install session snapshot unavailable; continuing without rollback"
+  fi
+fi
 free_kb=$(df -Pk "$BASE" | awk 'NR==2{print $4}')
 min_free_gb=${MIN_FREE_GB:-$DEFAULT_MIN_FREE_GB}
 min_kb=$(( min_free_gb * 1024 * 1024 ))
@@ -649,6 +684,14 @@ echo "=== PATH note: add the tools to your shell with:"
 echo "export PATH=\"$BIN:\$PATH\"" 
 if [ "$FAIL" -ne 0 ]; then
   echo "install finished WITH FAILURES, see FAIL lines above"
+  if [ -n "$SESSION_DIR" ]; then
+    echo "session left open; rollback: bash machine/install.sh --rollback $SESSION_DIR"
+  fi
   exit 1
+fi
+if [ -n "$SESSION_DIR" ]; then
+  python3 "$GOVERNANCE_PY" session-finish "$SESSION_DIR" >/dev/null 2>&1 \
+    && echo "=== install session committed: $SESSION_DIR" \
+    || echo "=== note: session finish failed; rollback still available: $SESSION_DIR"
 fi
 echo "install ok"

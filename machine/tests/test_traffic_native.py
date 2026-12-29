@@ -198,7 +198,7 @@ class NodeTests(unittest.TestCase):
                      "traffic_canary", "node_pair_verify",
                      "traffic_auto"):
             self.assertIn(name, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 120)
+        self.assertEqual(len(mcp_server.TOOLS), 126)
         self.assertNotIn("submit", mcp_server.TOOLS)
 
 

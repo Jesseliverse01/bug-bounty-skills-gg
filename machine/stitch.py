@@ -168,6 +168,19 @@ LANE_REGISTRY = {
                                      "LLMNR/NBT-NS, delegation; "
                                      "relay chain possible, "
                                      "never executed"},
+    "tool_governance": {"module":
+                        "machine/tool_governance.py",
+                        "phase": "recon",
+                        "purpose": "governed tool execution "
+                                   "gate (allowlist registry, "
+                                   "blocked flags, CLI "
+                                   "grammar, rate and output "
+                                   "caps, no shell), tool-"
+                                   "output injection "
+                                   "sanitization, installer "
+                                   "doctor/dry-run/session "
+                                   "rollback and dependency "
+                                   "cooldown"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

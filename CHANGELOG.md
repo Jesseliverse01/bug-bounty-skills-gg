@@ -7,6 +7,26 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- cybersec-toolkit delta 1-3, own-written:
+  `machine/tool_governance.py` governed tool execution gate
+  (allowlist registry with per-tool CLI grammar: target,
+  header, wordlist, file, and rate flag roles; blocked flags
+  named with reasons such as sqlmap `--os-shell` and nmap
+  `-iL`; unknown flags refused; targets scope-checked and
+  target-list files read and checked; rate caps injected;
+  no shell; bounded timeout and output; launch-rate history).
+  Tool-output injection sanitization strips terminal and
+  bidi controls and replaces AI-addressed lines with hash
+  markers. Installer doctor is read-only preflight, dry-run
+  writes nothing, install sessions snapshot `bin/` and
+  `.versions` for exact-byte rollback, and dependencies
+  younger than the five-day cooldown are held with unknown
+  release dates NOT RUN. `machine/install.sh` gains
+  `--doctor` and `--rollback`, and installs snapshot a
+  session by default. MCP grows to 126 tools, still no
+  submit tool. Skills stay 617. Lab `labs/tool-governance/`.
+  Patterns after 26zl/cybersec-toolkit (MIT), attribution in
+  `LICENSES.md`; no code or text copied.
 - Manticore delta 1, own-written: AD and Windows protocol
   audit lane. `machine/ad_protocol_audit.py` grades observed
   SMB signing/SMB1, LDAP signing, channel binding and

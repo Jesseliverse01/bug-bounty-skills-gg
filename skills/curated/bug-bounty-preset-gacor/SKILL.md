@@ -79,7 +79,16 @@ endpoints), names auth-matrix missing cells as the swap test
 plan, verifies rules-as-data canaries on attack, baseline, and
 response diff, and pairs remote vantage nodes by pinned
 Ed25519 fingerprint with signed task and result envelopes.
-Load `ad-windows-protocol-audit` when an in-scope enterprise
+External tools run governed, never raw: `machine/tool_governance.py
+check grades argv against the allowlist registry (blocked flags
+named with reasons, headers and wordlists never read as targets,
+rate caps injected, scope checked before any process opens, no
+shell), run executes bounded and sanitizes tool output before
+the agent reads it, because target-controlled text that speaks
+to the AI reader is flagged and hash-marked, not obeyed. Installs
+go through doctor and dry-run first, sessions snapshot for
+exact rollback, and dependencies younger than the cooldown window
+are held. Load `ad-windows-protocol-audit` when an in-scope enterprise
 or appliance surface exposes SMB, LDAP, or Kerberos:
 `machine/ad_protocol_audit.py auto` grades observed signing,
 channel binding, pre-authentication, encryption, NTLM/EPA,
