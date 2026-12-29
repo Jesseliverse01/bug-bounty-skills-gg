@@ -42,8 +42,8 @@ import quantum_proof  # noqa: E402
 import quantum_recall  # noqa: E402
 import quantum_system  # noqa: E402
 import race as race_mod  # noqa: E402
-import sc_decision_tree  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
+import sc_decision_tree  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
