@@ -1,0 +1,1 @@
+{"command":["python3","poc.py"],"expected":{"exit_code":0},"files":{"control.py":"print('no effect')\n","poc.py":"print('EFFECT: balance drained')\n"},"finder":"agent-a","fresh_context":true,"negative_control_command":["python3","control.py"],"reproducer":"agent-b"}

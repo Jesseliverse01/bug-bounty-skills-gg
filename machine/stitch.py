@@ -136,6 +136,13 @@ LANE_REGISTRY = {
                      "purpose": "resolve-once pinned dial "
                                 "guard, rebinding recheck, "
                                 "kernel jail plan NOT RUN"},
+    "repro_gate": {"module": "machine/repro_gate.py",
+                   "phase": "validate",
+                   "purpose": "independent reproduction gate: "
+                              "second agent, fresh context, "
+                              "harness dual-run attack/control; "
+                              "source-fingerprint resume binding "
+                              "with partial labels"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

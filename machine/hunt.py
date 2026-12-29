@@ -66,6 +66,7 @@ import honesty_gate  # noqa: E402
 import outcome_ledger  # noqa: E402
 import platform_dedup  # noqa: E402
 import program_trust  # noqa: E402
+import repro_gate  # noqa: E402
 import stitch  # noqa: E402
 
 try:
@@ -397,6 +398,7 @@ def new_state(target, scope_file="", attack_graph="", max_loops=3,
         "repeat": repeat or {"repeat": False},
         "recorded": {"episode": False, "outcome": False},
         "dedup_check": None,
+        "repro_check": None,
         "cve_intel": cve_summary,
         "heartbeats": [],
         "last_heartbeat": None,
@@ -529,6 +531,50 @@ def record_dedup(state, candidate, records=None, skip_reason=""):
     return state["dedup_check"]
 
 
+def repro_problem(state):
+    """Report gate: independent reproduction must be confirmed,
+    or the skip recorded with a reason. The finder's own rerun
+    is not confirmation."""
+    record = state.get("repro_check")
+    if not record:
+        return ("independent reproduction not recorded; a second "
+                "agent with fresh context must reproduce the "
+                "finding with an attack/control dual run "
+                "(repro_gate), or record a skip reason with the "
+                "repro command")
+    if record.get("verdict") not in ("confirmed", "skipped"):
+        return (f"independent reproduction verdict is "
+                f"{record.get('verdict')} (failed: "
+                f"{', '.join(record.get('failed') or []) or '-'}; "
+                f"not run: "
+                f"{', '.join(record.get('not_run') or []) or '-'}); "
+                "confirm it before report")
+    return None
+
+
+def record_repro(state, finding=None, skip_reason=""):
+    if skip_reason.strip():
+        state["repro_check"] = {
+            "verdict": "skipped",
+            "reason": stitch.redact_text(skip_reason.strip()),
+            "at_wib": now_wib_iso(), "hunt_id": state["hunt_id"]}
+    else:
+        result = repro_gate.evaluate(finding or {})
+        state["repro_check"] = {
+            "verdict": result["verdict"],
+            "failed": result["failed"],
+            "not_run": result["not_run"],
+            "denominator": result["denominator"],
+            "finder": stitch.redact_text(
+                str((finding or {}).get("finder") or "")),
+            "reproducer": stitch.redact_text(
+                str((finding or {}).get("reproducer") or "")),
+            "at_wib": now_wib_iso(), "hunt_id": state["hunt_id"]}
+    _log(state, "repro", state["repro_check"]["verdict"])
+    stitch.heartbeat(state, "repro", state["repro_check"]["verdict"])
+    return state["repro_check"]
+
+
 def advance(state, to=None, artifacts=(), note="", override_reason="",
             unblock=False, base_dir=".", now_epoch=None):
     """Move the hunt. Raises GateRefusal or ValueError."""
@@ -584,6 +630,9 @@ def advance(state, to=None, artifacts=(), note="", override_reason="",
                 waived.append(problem)
         if to in ("report", "retest"):
             problem = honesty_problem(state)
+            if problem:
+                waived.append(problem)
+            problem = repro_problem(state)
             if problem:
                 waived.append(problem)
         days_left = contest_days_left(state)
@@ -832,6 +881,7 @@ def status_dict(state, base_dir="."):
         "repeat": state.get("repeat") or {"repeat": False},
         "recorded": state.get("recorded") or {},
         "dedup_check": state.get("dedup_check"),
+        "repro_check": state.get("repro_check"),
         "heartbeat": stitch.heartbeat_status(state),
         "lanes_this_phase": sorted(
             stitch.lanes_for_phase(state["current_phase"])),
@@ -946,6 +996,15 @@ def render_report(state, base_dir="."):
                + (f", skip reason: {dedup['reason']}"
                   if dedup.get("reason") else ""))
               if dedup else "Not recorded. That is a gap."]
+    repro = info.get("repro_check")
+    lines += ["", "## Independent reproduction", "",
+              (f"Verdict: {repro['verdict']}"
+               + (f", finder {repro['finder']}, reproducer "
+                  f"{repro['reproducer']}"
+                  if repro.get("reproducer") else "")
+               + (f", skip reason: {repro['reason']}"
+                  if repro.get("reason") else ""))
+              if repro else "Not recorded. That is a gap."]
     lines += ["", "## Budgets and overrides", "",
               f"Loops used: {info['budgets']['loops_used']} of "
               f"{info['budgets']['max_loops']}. Elapsed: "
@@ -1249,6 +1308,27 @@ def cmd_dedup(args):
     return 0
 
 
+def cmd_repro(args):
+    state = _load_or_report(args.state)
+    if state is None:
+        return 2
+    try:
+        finding = {}
+        if args.finding:
+            finding = json.loads(Path(args.finding).read_text(
+                encoding="utf-8"))
+        record = record_repro(state, finding,
+                              skip_reason=args.skip_reason or "")
+    except (OSError, ValueError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    stitch.heartbeat(state, "repro", record["verdict"],
+                     state_path=args.state)
+    save_state(args.state, state)
+    print(f"repro: {record['verdict']}")
+    return 0
+
+
 def cmd_heartbeat(args):
     state = _load_or_report(args.state)
     if state is None:
@@ -1430,6 +1510,13 @@ def main(argv=None):
                        help="known-issue records file")
     dedup.add_argument("--skip-reason", default="")
     dedup.set_defaults(func=cmd_dedup)
+    repro = sub.add_parser(
+        "repro", help="record independent reproduction verdict")
+    repro.add_argument("--state", required=True)
+    repro.add_argument("--finding", default="",
+                       help="finding JSON for repro_gate.evaluate")
+    repro.add_argument("--skip-reason", default="")
+    repro.set_defaults(func=cmd_repro)
 
     hb = sub.add_parser("heartbeat", help="report progress")
     hb.add_argument("--state", required=True)

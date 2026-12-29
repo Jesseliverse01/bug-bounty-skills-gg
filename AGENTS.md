@@ -8,7 +8,7 @@ says where to start and which gates never skip.
 - Skills: 616, never all at once. Start at
   `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
 - Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py`
-  (104 tools, no submit tool, on purpose).
+  (108 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit` first
   (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
@@ -19,13 +19,12 @@ says where to start and which gates never skip.
   `quantum_proof.py` proof stage: runnable Foundry PoC,
   potential to proven only on differential over-acceptance
   with balance-delta impact and both controls passing.
-- Defender shield: `machine/defender_shield.py auto` first.
-- Web2: `machine/web_critical.py auto <path>` (potential until
-  proof). Solidity: `machine/sc_decision_tree.py auto <path>`
-  first, checks NOT RUN until resolved.
-- Swarm: `machine/swarm_scheduler.py` pheromone lane wakes;
-  `machine/egress_guard.py` pins dial IPs, refuses rebinding;
-  benchmark rates quote both `benchmark_lab.py` rates.
+- Defender: `defender_shield.py auto`. Web2: `web_critical.py auto`.
+  Solidity: `sc_decision_tree.py auto` first, checks NOT RUN.
+- Swarm: `swarm_scheduler.py` lane wakes; `egress_guard.py` pins
+  dial IPs; benchmark quotes both `benchmark_lab.py` rates.
+- Before report: `repro_gate.py` independent reproduction via
+  `hunt.py repro` (second agent, fresh context, dual-run).
 - Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
 
 ## Gates that never get skipped

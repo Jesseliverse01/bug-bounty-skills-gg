@@ -8,10 +8,16 @@ active, and which artifacts are missing from disk, so a resumed
 hunt redoes only the work that actually vanished.
 
 Usage:
-    checkpoint.py write state.json checkpoint.json
+    checkpoint.py write state.json checkpoint.json [source-path]
     checkpoint.py verify checkpoint.json
-    checkpoint.py resume checkpoint.json state.json
+    checkpoint.py resume checkpoint.json state.json [source-path]
     checkpoint.py self-test
+
+With a source path, the checkpoint binds to that tree's
+fingerprint (repro_gate.source_fingerprint) and carries a
+partial label until the hunt completes. Resume against changed
+source is refused: it would mix two codebases. A partial
+checkpoint never reads as a clean, complete scan.
 """
 from __future__ import annotations
 
@@ -30,13 +36,20 @@ def _digest(state):
     return hashlib.sha256(blob).hexdigest()
 
 
-def make_checkpoint(state):
+def make_checkpoint(state, source_path=None):
     snapshot = copy.deepcopy(state)
-    return {"tool": "checkpoint.py", "version": 1,
-            "hunt_id": snapshot.get("hunt_id", ""),
-            "current_phase": snapshot.get("current_phase", ""),
-            "state_sha256": _digest(snapshot),
-            "state": snapshot}
+    checkpoint = {"tool": "checkpoint.py", "version": 1,
+                  "hunt_id": snapshot.get("hunt_id", ""),
+                  "current_phase": snapshot.get("current_phase", ""),
+                  "partial": snapshot.get("status") != "completed",
+                  "state_sha256": _digest(snapshot),
+                  "state": snapshot}
+    if source_path:
+        import repro_gate
+        fingerprint = repro_gate.source_fingerprint(source_path)
+        checkpoint["source_sha256"] = fingerprint["source_sha256"]
+        checkpoint["source_files"] = fingerprint["files"]
+    return checkpoint
 
 
 def verify(checkpoint):
@@ -54,11 +67,18 @@ def verify(checkpoint):
             "current_phase": checkpoint.get("current_phase", "")}
 
 
-def resume_plan(checkpoint, base_dir="."):
+def resume_plan(checkpoint, base_dir=".", source_path=None):
     """What a resumed hunt must redo, phase by phase."""
     verdict = verify(checkpoint)
     if not verdict["ok"]:
         return verdict
+    if source_path:
+        import repro_gate
+        bound = repro_gate.resume_verdict(checkpoint, source_path)
+        if bound["verdict"] != "resume-ok":
+            return {"ok": False, "reason": bound["reason"],
+                    "partial": bound.get("partial", True),
+                    "resume": bound}
     state = checkpoint["state"]
     base = Path(base_dir)
     phases = {}
@@ -73,13 +93,16 @@ def resume_plan(checkpoint, base_dir="."):
             redo.append(name)
     return {"ok": True, "hunt_id": verdict["hunt_id"],
             "resume_phase": state.get("current_phase"),
+            "partial": bool(checkpoint.get("partial", True)),
+            "label": ("partial" if checkpoint.get("partial", True)
+                      else "complete"),
             "phases": phases, "redo_phases": redo,
             "state": state}
 
 
-def write_checkpoint(state_path, out_path):
+def write_checkpoint(state_path, out_path, source_path=None):
     state = json.loads(Path(state_path).read_text(encoding="utf-8"))
-    checkpoint = make_checkpoint(state)
+    checkpoint = make_checkpoint(state, source_path=source_path)
     import stitch
     stitch.atomic_write_json(out_path, checkpoint)
     return checkpoint
@@ -112,8 +135,10 @@ def main(argv=None):
     try:
         if argv[:1] == ["self-test"]:
             return self_test()
-        if len(argv) == 3 and argv[0] == "write":
-            cp = write_checkpoint(argv[1], argv[2])
+        if len(argv) in (3, 4) and argv[0] == "write":
+            cp = write_checkpoint(
+                argv[1], argv[2],
+                source_path=argv[3] if len(argv) == 4 else None)
             print(f"checkpoint {cp['hunt_id']} at "
                   f"{cp['current_phase']} -> {argv[2]}")
             return 0
@@ -121,9 +146,11 @@ def main(argv=None):
             result = verify(json.loads(Path(argv[1]).read_text()))
             print(json.dumps(result, indent=2))
             return 0 if result["ok"] else 1
-        if len(argv) == 3 and argv[0] == "resume":
+        if len(argv) in (3, 4) and argv[0] == "resume":
             cp = json.loads(Path(argv[1]).read_text())
-            plan = resume_plan(cp, Path(argv[1]).resolve().parent)
+            plan = resume_plan(
+                cp, Path(argv[1]).resolve().parent,
+                source_path=argv[3] if len(argv) == 4 else None)
             if not plan["ok"]:
                 print(json.dumps(plan, indent=2))
                 return 1

@@ -49,6 +49,7 @@ def _test_honesty_and_dedup_gates_block_report(tmp_path):
     except hunt.GateRefusal as exc:
         assert "honesty" in str(exc)
     hunt.add_coverage(state, "idor", "uncovered", "no second account")
+    hunt.record_repro(state, skip_reason="no finding to reproduce")
     hunt.advance(state, artifacts=[artifact], base_dir=str(tmp_path))
     assert state["current_phase"] == "report"
     report = hunt.render_report(state, str(tmp_path))

@@ -477,6 +477,23 @@ Armur-Ai/Pentest-Swarm-AI (AGPL-3.0, pointer only); no code or
 text copied. Lab: `labs/swarm-benchmark-egress/`. MCP:
 `swarm_auto`, `swarm_schedule`, `benchmark_run`,
 `egress_check`, `egress_plan`.
+`repro_gate.py` is the confirmation seam. A finding confirms only
+when a second agent, working from the claim and PoC with fresh
+context, reproduces it and the harness executes the dual run:
+attack shows the effect, control stays inert, outputs hash-bound.
+`evaluate` grades a recorded finding (missing evidence is NOT RUN,
+never a pass), `dual-run` executes attack and control through
+`repro_runner.py` and grades the result. `machine/hunt.py` refuses
+the report phase until the verdict is confirmed or a skip reason is
+recorded. The same module binds resume to source:
+`source_fingerprint` hashes a tree, `resume_verdict` refuses resume
+against changed source, and a partial record keeps its partial
+label, so partial never reads as clean. Checkpoints carry the
+fingerprint and partial label when written with a source path.
+Patterns own-written after openhackai/OpenHack (AGPL-3.0, pointer
+only); no code or text copied. Lab: `labs/repro-gate/`. MCP:
+`repro_evaluate`, `repro_dual_run`, `source_fingerprint`,
+`resume_verdict`.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 

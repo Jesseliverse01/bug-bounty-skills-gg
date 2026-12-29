@@ -302,6 +302,14 @@ control command to stay inert. Impact is quantified in structured fields
 (funds at risk, users affected, privilege gained, persistence), not prose.
 High and Critical records carry structured dupe_check, negative
 control, and reproduction record fields; prose does not pass.
+Confirmation is not the finder's rerun. A second agent with fresh
+context reproduces from the claim and PoC only, and the harness runs
+the attack/control dual run: `machine/repro_gate.py dual-run
+record.json`, recorded with `machine/hunt.py repro`. The report phase
+refuses to open until that verdict is confirmed or a skip reason is
+written down. Resuming a partial scan binds to the source fingerprint
+it started on; changed source invalidates resume, and partial never
+reads as clean.
 Then `machine/peer_review.py` tries to kill it on scope, impact, reproduction,
 severity, duplicates, chaining, evidence integrity, platform fee terms,
 and whether the severity claim is written in the platform's own language

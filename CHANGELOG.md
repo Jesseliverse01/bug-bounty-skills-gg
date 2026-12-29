@@ -7,6 +7,21 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Independent reproduction gate: `machine/repro_gate.py`
+  confirms a finding only when a second agent with fresh
+  context reproduces it and the harness executes the
+  attack/control dual run (effect shown, control inert,
+  outputs hash-bound, missing evidence NOT RUN). The hunt
+  state machine refuses the report phase until the verdict is
+  confirmed or a skip reason is recorded. Resume binds to a
+  source-tree fingerprint: changed source invalidates resume,
+  partial scans keep their partial label and never read as
+  clean; checkpoints carry fingerprint plus partial label.
+  MCP grows to 108 tools (`repro_evaluate`, `repro_dual_run`,
+  `source_fingerprint`, `resume_verdict`), still no submit
+  tool. Skills stay 616. Lab `labs/repro-gate/`. Patterns
+  own-written after openhackai/OpenHack (AGPL-3.0, pointer
+  only), attribution in `LICENSES.md`; no code or text copied.
 - Pentest-Swarm delta 1-3, own-written: stigmergic swarm
   scheduler (`machine/swarm_scheduler.py`, pheromone decay,
   lane trigger predicates, emergent same-asset chains, budget

@@ -270,6 +270,12 @@ code, prompt text, playbooks, or dataset rows were vendored.
   original implementations. Its autonomous exploit chain and
   Docker host privileges were not taken.
   Source: https://github.com/ASCIT31/Dark-Moon
+- openhackai/OpenHack (AGPL-3.0): independent reproduction gate
+  and source-bound resume read as ideas only. No code or text
+  taken. `machine/repro_gate.py` is an original implementation;
+  its egress proxy containment was not taken (the swarm egress
+  guard covers that seam).
+  Source: https://github.com/openhackai/openhack
 - s-b-repo/openhack (MIT): signed RoE hash-lock and per-tool-call
   enforcement hook adapted as original code in `machine/opplan.py`
   and `machine/mcp_server.py`. Post-exploit and C2 integrations

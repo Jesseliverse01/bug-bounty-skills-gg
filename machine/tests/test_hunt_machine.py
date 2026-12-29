@@ -668,6 +668,8 @@ class EndToEndTests(unittest.TestCase):
                     "--scope", "scope.txt", "--json")
             (work / "peer-review.json").write_text(r.stdout,
                                                    encoding="utf-8")
+            cli("hunt.py", "repro", *state,
+                "--skip-reason", "dummy hunt, no second agent")
             cli("hunt.py", "advance", *state,
                 "--artifact", "peer-review.json")
 

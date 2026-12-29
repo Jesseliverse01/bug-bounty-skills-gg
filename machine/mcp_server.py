@@ -44,6 +44,7 @@ import quantum_proof  # noqa: E402
 import quantum_recall  # noqa: E402
 import quantum_system  # noqa: E402
 import race as race_mod  # noqa: E402
+import repro_gate  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
 import sc_decision_tree  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
@@ -303,6 +304,15 @@ TOOLS = {
         a["path"]), ["path"]),
     "sc_tree_apply": (lambda a: sc_decision_tree.apply_results(
         a["checklist"], a.get("results")), ["checklist"]),
+    "repro_evaluate": (lambda a: repro_gate.evaluate(a["finding"]),
+                       ["finding"]),
+    "repro_dual_run": (lambda a: repro_gate.dual_run(a["record"]),
+                       ["record"]),
+    "source_fingerprint": (
+        lambda a: repro_gate.source_fingerprint(a["path"]),
+        ["path"]),
+    "resume_verdict": (lambda a: repro_gate.resume_verdict(
+        a["record"], a["path"]), ["record", "path"]),
     "web_critical_scan": (lambda a: web_critical.scan_source(
         a["path"], a.get("lanes")), ["path"]),
     "web_critical_audit": (lambda a: web_critical.audit_spec(
