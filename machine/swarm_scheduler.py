@@ -218,7 +218,8 @@ def run_swarm(findings, handlers=None, workers=4, max_lanes=4,
         with ThreadPoolExecutor(max_workers=workers,
                                 thread_name_prefix="swarm") as pool:
             results = list(pool.map(
-                lambda row: dispatch(row, entries), fresh))
+                lambda row, snap=entries: dispatch(row, snap),
+                fresh))
         deposited = 0
         for result in sorted(results, key=lambda r: r["lane"]):
             lane_results.append({**result, "round": round_no})
