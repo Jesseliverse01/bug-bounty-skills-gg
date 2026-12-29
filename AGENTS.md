@@ -8,7 +8,7 @@ says where to start and which gates never skip.
 - Skills: 617, never all at once. Start at
   `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
 - Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py`
-  (126 tools, no submit tool, on purpose).
+  (132 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit` first
   (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
@@ -19,7 +19,7 @@ says where to start and which gates never skip.
   `quantum_proof.py` proof stage: runnable Foundry PoC,
   potential to proven only on differential over-acceptance
   with balance-delta impact and both controls passing.
-- Defender: `defender_shield.py auto`. Governance: `tool_governance.py check/run` before any external tool, sanitize its output, `doctor`/`dry-run` before install. Web2: `web_critical.py auto`. Solidity: `sc_decision_tree.py auto`, NOT RUN. AD: `ad_protocol_audit.py auto`, detection only.
+- Defender: `defender_shield.py auto`. Governance: `tool_governance.py check/run` before any external tool, sanitize its output, `doctor`/`dry-run` before install. Web2: `web_critical.py auto`. Solidity: `sc_profiler.py auto` ranks audit order (signal, never a finding), then `sc_decision_tree.py auto`, NOT RUN. Owned-repo CI: `sc_ci.py render/check/normalize`, pinned. AD: `ad_protocol_audit.py auto`, detection only.
 - Traffic: `traffic_native.py auto` session graph, rules canary,
   node pairing. Swarm: `swarm_scheduler.py run` parallel workers,
   shared blackboard; `egress_guard.py probe/jail` pinned dial,

@@ -181,6 +181,23 @@ LANE_REGISTRY = {
                                    "doctor/dry-run/session "
                                    "rollback and dependency "
                                    "cooldown"},
+    "sc_profiler": {"module": "machine/sc_profiler.py",
+                    "phase": "hypothesis",
+                    "purpose": "deterministic contract triage "
+                               "profiler: bytecode entropy and "
+                               "dangerous opcodes (PUSH-aware), "
+                               "keyword weights, graph "
+                               "reachability entry-to-sink hops; "
+                               "audit order signal for hypothesis "
+                               "ranking, never a finding, no ML"},
+    "sc_ci": {"module": "machine/sc_ci.py",
+              "phase": "validate",
+              "purpose": "pinned smart-contract CI workflow "
+                         "template (Slither fail-on gate, SARIF, "
+                         "Echidna property seed/corpus) for "
+                         "owned repos, pin checker, Slither/"
+                         "Echidna/Mythril report normalizer "
+                         "with NOT RUN denominator"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

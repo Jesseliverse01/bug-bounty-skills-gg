@@ -251,6 +251,15 @@ surfaces route to `skills/zazy-picks/` by topic.
 Load `web3-start-here`, `web3-hunt-foundation`, `web3-bug-classes`,
 `web3-grep-arsenal`, `cbh-web3-audit`, and
 `lending-accounting-desync` for lending, vault, and staking targets.
+When scope holds many contracts, run
+`machine/sc_profiler.py auto <path>` first for audit order:
+bytecode entropy and dangerous opcodes, keyword weights, and
+graph reachability from external entries to sinks. The score
+is a triage signal for hypothesis ranking, never a finding,
+and stages that could not run stay NOT RUN. For repos the
+owner controls, `machine/sc_ci.py` renders a pinned
+Slither plus Echidna workflow and folds analyzer
+reports into one gated verdict.
 Run `machine/sc_decision_tree.py auto <path>` first on any
 Solidity tree: fixed routing order proxy, external call,
 token/ETH, signature, randomness, DeFi, CREATE2, mandatory

@@ -7,6 +7,23 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- SC profiler plus SC-CI, own-written, no ML dependency:
+  `machine/sc_profiler.py` deterministic contract triage
+  (bytecode entropy, PUSH-aware dangerous-opcode frequency,
+  weighted keywords, graph reachability entry-to-sink hops)
+  emitting an itemised audit-order score and a clamped
+  hypothesis multiplier, NOT RUN denominator, never a
+  finding. `machine/sc_ci.py` pinned smart-contract CI
+  workflow template for owned repos (Slither fail-on gate,
+  SARIF, Echidna property seed/corpus, read-only
+  permissions), floating-tag pin checker, and Slither/
+  Echidna/Mythril report normalizer with severity gate.
+  MCP grows to 132 tools, still no submit tool. Skills stay
+  617. Lab `labs/sc-profiler-ci/`. Patterns after
+  ahlashkari/SCsVulLyzer (GPL-3.0 pointer), Javad19/HOGAT
+  (no license, pointer), and outdef
+  contract-vulnerability-action (MIT), attribution in
+  `LICENSES.md`; no code, text, dataset, or model copied.
 - cybersec-toolkit delta 1-3, own-written:
   `machine/tool_governance.py` governed tool execution gate
   (allowlist registry with per-tool CLI grammar: target,

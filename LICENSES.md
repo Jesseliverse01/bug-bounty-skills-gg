@@ -328,3 +328,26 @@ code, prompt text, playbooks, or dataset rows were vendored.
   frameworks were not taken. Bundled CC-BY-SA content in
   that repo was not used.
   Source: https://github.com/26zl/cybersec-toolkit
+
+- ahlashkari/SCsVulLyzer (GPL-3.0): contract feature
+  profiling idea (bytecode entropy, opcode frequency,
+  keyword counts) read as ideas only, pointer only. No code,
+  text, dataset, or model taken. `machine/sc_profiler.py`
+  is an original deterministic implementation with no ML
+  dependency.
+  Source: https://github.com/ahlashkari/SCsVulLyzer
+
+- Javad19/HOGAT-Smart-Contract-Vulnerability-Detection (no
+  license file, all rights reserved): heterogeneous graph
+  representation idea read as ideas only, pointer only. No
+  code or text taken; graph reachability in
+  `machine/sc_profiler.py` is original BFS over parsed
+  functions.
+  Source: https://github.com/Javad19/HOGAT-Smart-Contract-Vulnerability-Detection
+
+- outdef/contract-vulnerability-action (MIT): CI packaging
+  idea (Slither, Echidna, Mythril in one workflow with a
+  severity gate and SARIF) read as ideas only. No code or
+  text taken, and its stale unpinned example was not used;
+  `machine/sc_ci.py` renders its own pinned template.
+  Source: https://github.com/marketplace/actions/contract-vulnerability-detection

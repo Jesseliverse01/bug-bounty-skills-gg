@@ -459,6 +459,31 @@ smart-contract-vulnerabilities (MIT); no text copied. Lab:
 `labs/sc-decision-tree/`. MCP: `sc_tree_scan`, `sc_tree_auto`,
 `sc_tree_apply`.
 
+`sc_profiler.py` ranks contracts for audit order when scope
+holds dozens: bytecode Shannon entropy and dangerous-opcode
+frequency from a PUSH-aware disassembly (push data never
+counts as an opcode), weighted source keywords, and graph
+reachability, multi-hop BFS from external entries to sink
+functions. Points are itemised, the hypothesis multiplier is
+clamped 0.7 to 1.3, and missing bytecode or source is NOT RUN
+in the denominator. The score is a triage signal, never a
+finding, and there is no ML dependency. Feature ideas
+own-written after SCsVulLyzer (GPL-3.0 pointer) and graph
+idea after HOGAT (no license, pointer); nothing taken.
+
+`sc_ci.py` is for repos the owner controls, not targets:
+`render` emits a pinned GitHub Actions workflow (exact action
+and tool versions, read-only permissions, Slither fail-on
+gate with SARIF, Echidna property mode with recorded seed and
+corpus), `check` flags floating action tags in any workflow,
+and `normalize` folds Slither, Echidna, and Mythril reports
+into one deduped severity-gated verdict where a missing
+analyzer is NOT RUN, never clean. Packaging idea own-written
+after outdef contract-vulnerability-action (MIT); its stale
+unpinned example was not taken. Lab: `labs/sc-profiler-ci/`.
+MCP: `sc_profile`, `sc_rank`, `sc_profile_auto`,
+`sc_ci_render`, `sc_ci_check`, `sc_ci_normalize`.
+
 `swarm_scheduler.py` runs lanes stigmergically: findings
 deposit pheromone weight by severity and validation on a
 thread-safe blackboard, weight decays with a half-life, lanes

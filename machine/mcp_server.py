@@ -47,7 +47,9 @@ import quantum_system  # noqa: E402
 import race as race_mod  # noqa: E402
 import repro_gate  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
+import sc_ci  # noqa: E402
 import sc_decision_tree  # noqa: E402
+import sc_profiler  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
@@ -387,6 +389,22 @@ TOOLS = {
             a.get("dependencies")), []),
     "governance_auto": (lambda a: tool_governance.auto_pipeline(
         a.get("bundle")), []),
+    "sc_profile": (lambda a: sc_profiler.profile_contract(
+        a.get("source", ""), a.get("bytecode", ""),
+        a.get("name", "")), []),
+    "sc_rank": (lambda a: sc_profiler.rank_contracts(
+        a.get("contracts") or []), []),
+    "sc_profile_auto": (lambda a: sc_profiler.auto_pipeline(
+        a.get("path", ""), a.get("contracts")), []),
+    "sc_ci_render": (lambda a: {"workflow":
+        sc_ci.render_workflow(a.get("contract_dir",
+                                    "contracts"),
+                              a.get("fail_on", "medium"))}, []),
+    "sc_ci_check": (lambda a: sc_ci.check_workflow(
+        a.get("workflow") or ""), []),
+    "sc_ci_normalize": (lambda a: sc_ci.normalize_reports(
+        a.get("reports") or {}, a.get("fail_on", "medium")),
+        []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
