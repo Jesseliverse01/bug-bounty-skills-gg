@@ -437,7 +437,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     lanes = args.lanes.split(",") if getattr(args, "lanes",
                                              None) else None
-    if lanes and any(l not in LANES for l in lanes):
+    if lanes and any(x not in LANES for x in lanes):
         print(json.dumps({"error": "unknown lane",
                           "lanes": list(LANES)}))
         return 2
