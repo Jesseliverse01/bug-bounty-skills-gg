@@ -197,6 +197,15 @@ Browser recon runs only under the isolated plan with Chromium
 for final evidence, and real report outcomes feed the ledger
 with pending excluded.
 
+For Web2 surface that needs a real browser, run
+`machine/browser_agent.py`: own test accounts only, credentials
+by env var name, every proposed navigation checked against
+scope before it is taken, destructive and payment actions
+skipped without explicit mutating approval, CAPTCHA, phone,
+KYC, and payment stop for the owner. Screenshot hashes and a
+redacted HAR feed the evidence chain and `machine/har_client.py`.
+No snapshots recorded means NOT RUN, never explored.
+
 After recon, run `machine/hypothesis.py`. Rank by value at risk, trust
 boundary, state complexity, freshness, payable class, chain potential,
 duplicate risk, and effort. When code is available, feed it in: light

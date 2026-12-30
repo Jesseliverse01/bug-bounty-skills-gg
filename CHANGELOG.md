@@ -18,6 +18,18 @@ checked by release-qa/check.py.
   downgrade instruction.
 
 ### Added
+- Autonomous browser agent, Playwright pattern, own-written:
+  `machine/browser_agent.py` plans own-test-account sessions
+  fail-closed (credentials by env var name, scope allowlist,
+  egress guard, output sanitizer, screenshot hashing, HAR
+  capture, CAPTCHA/phone/KYC/payment hard stops), ranks a
+  scopeguard-checked action loop over page snapshots toward
+  bug-home surfaces while skipping out-of-scope, visited, and
+  destructive actions, replays recorded snapshots into hashed
+  evidence plus a redacted HAR record, and emits an operator-run
+  Playwright scaffold with route-level scope abort. No snapshots
+  is NOT RUN. MCP grows to 164 tools, still no submit tool.
+  Skills stay 618. Lab `labs/browser-agent/`.
 - Six priority updates, own-written: `machine/priority_updates.py`
   adds pinned-block Foundry fork-proof scaffolds with a
   differential grade (exploit delta, inert negative control,

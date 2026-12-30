@@ -244,6 +244,17 @@ LANE_REGISTRY = {
                                     "flags, isolated Blood Browser "
                                     "plan, real-outcome ledger "
                                     "with pending excluded"},
+    "browser_agent": {"module": "machine/browser_agent.py",
+                      "phase": "hunt",
+                      "purpose": "autonomous browser agent, "
+                                 "Playwright pattern: own test "
+                                 "account sessions, scopeguard "
+                                 "action loop over snapshots, "
+                                 "egress and sanitizer gates, "
+                                 "screenshot hashes, redacted "
+                                 "HAR, CAPTCHA/KYC/payment stop, "
+                                 "operator-run scaffold, NOT RUN "
+                                 "without snapshots"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

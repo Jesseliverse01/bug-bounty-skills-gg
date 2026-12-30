@@ -20,6 +20,7 @@ import auth_hardening  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
 import benchmark_lab  # noqa: E402
+import browser_agent  # noqa: E402
 import budget_governor  # noqa: E402
 import bug_map  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
@@ -477,6 +478,17 @@ TOOLS = {
         "oracle": oracle_sim.auto_pipeline(a.get("bundle")),
         "cross_protocol": cross_protocol.auto_pipeline(
             a.get("bundle"))}, []),
+    "browser_plan": (lambda a: browser_agent.session_plan(
+        a.get("spec")), []),
+    "browser_actions": (lambda a: browser_agent.next_actions(
+        a.get("snapshot"), a.get("scope_text", ""),
+        a.get("visited"), a.get("allow_mutating", False)), []),
+    "browser_run": (lambda a: browser_agent.run_session(
+        a.get("spec"), a.get("snapshots")), []),
+    "browser_scaffold": (lambda a:
+        browser_agent.playwright_scaffold(a.get("spec")), []),
+    "browser_auto": (lambda a: browser_agent.auto_pipeline(
+        a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

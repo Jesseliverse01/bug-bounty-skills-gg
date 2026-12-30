@@ -408,3 +408,9 @@ code, prompt text, playbooks, or dataset rows were vendored.
   graph shape read as an idea only. No code or text taken;
   `machine/cross_protocol.py` trust-edge path modeling is an
   original implementation over hunter-supplied graphs.
+- Playwright (Apache-2.0, microsoft/playwright): pattern pointer
+  only. No code, text, or browser binary taken or bundled;
+  `machine/browser_agent.py` is an original stdlib
+  implementation that emits a scaffold the operator runs with
+  their own Playwright install.
+  Source: https://github.com/microsoft/playwright

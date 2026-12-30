@@ -660,6 +660,25 @@ denominator. Lab: `labs/priority-updates/`. MCP: `fork_proof`,
 `blind_pack_score`, `light_harness`, `living_corpus`,
 `blood_plan`, `real_outcomes`, `priority_auto`.
 
+`browser_agent.py` is the autonomous browser lane, Playwright
+pattern, own-written, no browser bundled. The session plan is
+fail-closed: own test accounts only, credentials referenced by
+env var name, scope allowlist required, egress guard and output
+sanitizer on, screenshot hashing and HAR capture on, CAPTCHA,
+phone, KYC, and payment as hard stops for the owner. The action
+loop ranks navigate, click, fill, and submit proposals from page
+snapshots toward bug-home surfaces, checking every target
+through scopeguard first and skipping out-of-scope, visited, and
+destructive actions with reasons. A recorded run replays
+snapshots, hashes each as screenshot evidence, sanitizes page
+text before quoting it, and emits a redacted HAR record for
+`har_client.py`; no snapshots is NOT RUN. The generated
+Playwright scaffold runs on the operator machine with route-level
+scope abort, HAR recording, and per-step screenshot hashes.
+Lab: `labs/browser-agent/`. MCP: `browser_plan`,
+`browser_actions`, `browser_run`, `browser_scaffold`,
+`browser_auto`. MCP grows to 164 tools, still no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`
