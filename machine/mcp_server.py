@@ -31,6 +31,7 @@ import defender_shield  # noqa: E402
 import dns_health  # noqa: E402
 import egress_guard  # noqa: E402
 import episodic_memory  # noqa: E402
+import evidence_verifier  # noqa: E402
 import evm_quantum  # noqa: E402
 import fp_taxonomy  # noqa: E402
 import fuzz_pipeline  # noqa: E402
@@ -488,6 +489,21 @@ TOOLS = {
     "browser_scaffold": (lambda a:
         browser_agent.playwright_scaffold(a.get("spec")), []),
     "browser_auto": (lambda a: browser_agent.auto_pipeline(
+        a.get("bundle")), []),
+    "evidence_canary": (lambda a: evidence_verifier.canary_plan(
+        a.get("class"), a.get("seed")), []),
+    "evidence_verify": (lambda a:
+        evidence_verifier.verify_evidence(a.get("record")), []),
+    "sandbox_scope_plan": (lambda a:
+        evidence_verifier.sandbox_plan(a.get("spec")), []),
+    "sandbox_command_check": (lambda a:
+        evidence_verifier.command_check(a.get("sandbox"),
+                                        a.get("argv")), []),
+    "lesson_mask": (lambda a: evidence_verifier.lesson_record(
+        a.get("win")), []),
+    "lesson_recall": (lambda a: evidence_verifier.recall_lessons(
+        a.get("lessons"), a.get("surface", "")), []),
+    "evidence_auto": (lambda a: evidence_verifier.auto_pipeline(
         a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],

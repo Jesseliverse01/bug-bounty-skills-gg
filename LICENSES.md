@@ -414,3 +414,10 @@ code, prompt text, playbooks, or dataset rows were vendored.
   implementation that emits a scaffold the operator runs with
   their own Playwright install.
   Source: https://github.com/microsoft/playwright
+
+- Limbo0x01/osm (MIT): deterministic evidence verification,
+  OS-level sandbox scope enforcement, and masked-lesson recall
+  read as ideas only. No code, text, playbook, or runtime taken;
+  `machine/evidence_verifier.py` is an original stdlib
+  implementation and no Go agent is bundled or required.
+  Source: https://github.com/Limbo0x01/osm

@@ -677,7 +677,35 @@ Playwright scaffold runs on the operator machine with route-level
 scope abort, HAR recording, and per-step screenshot hashes.
 Lab: `labs/browser-agent/`. MCP: `browser_plan`,
 `browser_actions`, `browser_run`, `browser_scaffold`,
-`browser_auto`. MCP grows to 164 tools, still no submit tool.
+`browser_auto`.
+
+`evidence_verifier.py` is the canary evidence lane, own-written.
+A model never decides a bug: `canary_plan` mints a per-class
+challenge whose expected value stays with the verifier as a
+hash, and `verify_evidence` grades recorded observations
+deterministically. IDOR needs a private value read by a
+different own test account, XSS execution in a real browser
+reporting the verifier token, SSRF and XXE a one-time callback
+fired exactly once, SQLi a boolean and time differential,
+command injection and SSTI an arithmetic result only the
+verifier held, LFI a passwd marker with an inert
+nonexistent-name control. No record is NOT RUN, a mismatch is
+refuted, classes without a checker stay leads, and claimed
+severity is preserved verbatim. Scope enforcement moves to the
+operating system: `sandbox_plan` validates fail-closed (scope
+hosts named, home and secrets hidden, only the hunt directory
+writable, network default-deny with a scope allowlist, kill
+switch, log before exec, resource limits) and emits a
+bubblewrap argv plus a netns and nftables plan the operator
+runs; `command_check` grades one argv against the plan before
+it may execute. Wins become masked lessons: hosts, emails,
+IPs, tokens, cookies, and keys are masked before storage, a
+lesson still carrying a secret pattern is refused, and recall
+ranks masked lessons against the observed surface. Lab:
+`labs/evidence-verifier/`. MCP: `evidence_canary`,
+`evidence_verify`, `sandbox_scope_plan`,
+`sandbox_command_check`, `lesson_mask`, `lesson_recall`,
+`evidence_auto`. MCP grows to 171 tools, still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 

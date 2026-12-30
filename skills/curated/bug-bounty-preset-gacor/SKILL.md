@@ -206,6 +206,20 @@ KYC, and payment stop for the owner. Screenshot hashes and a
 redacted HAR feed the evidence chain and `machine/har_client.py`.
 No snapshots recorded means NOT RUN, never explored.
 
+Before calling a Web2 candidate a finding, run
+`machine/evidence_verifier.py`: the model never decides, the
+canary does. IDOR needs a private value read across own test
+accounts, XSS a browser-executed verifier token, SSRF and XXE
+a one-time callback, SQLi a boolean and time differential,
+command injection and SSTI an arithmetic result, LFI a marker
+with an inert control. No record is NOT RUN, a mismatch is
+refuted, and claimed severity is never overwritten. Hunt
+commands run under the OS sandbox scope plan (hidden home and
+secrets, only the hunt directory writable, network
+default-deny except named scope, kill switch, log before
+exec), and wins are stored as masked lessons recalled by
+surface signal on the next hunt.
+
 After recon, run `machine/hypothesis.py`. Rank by value at risk, trust
 boundary, state complexity, freshness, payable class, chain potential,
 duplicate risk, and effort. When code is available, feed it in: light

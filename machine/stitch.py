@@ -255,6 +255,23 @@ LANE_REGISTRY = {
                                  "HAR, CAPTCHA/KYC/payment stop, "
                                  "operator-run scaffold, NOT RUN "
                                  "without snapshots"},
+    "evidence_verifier": {"module":
+                          "machine/evidence_verifier.py",
+                          "phase": "validate",
+                          "purpose": "deterministic canary "
+                                     "evidence per Web2 class "
+                                     "(IDOR private value, XSS "
+                                     "browser token, SSRF/XXE "
+                                     "one-time callback, SQLi "
+                                     "differential, cmdi/SSTI "
+                                     "arithmetic, LFI control), "
+                                     "OS sandbox scope plan "
+                                     "(bubblewrap, netns "
+                                     "allowlist, kill switch, "
+                                     "log before exec), masked "
+                                     "lessons recall; severity "
+                                     "preserved, NOT RUN "
+                                     "without records"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

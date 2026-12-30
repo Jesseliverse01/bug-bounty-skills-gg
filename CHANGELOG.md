@@ -18,6 +18,24 @@ checked by release-qa/check.py.
   downgrade instruction.
 
 ### Added
+- Evidence verifier, sandbox scope, masked lessons,
+  own-written: `machine/evidence_verifier.py` grades Web2
+  candidates by deterministic canary instead of model opinion
+  (IDOR private value across own test accounts, XSS browser
+  token, SSRF/XXE one-time callback, SQLi boolean/time
+  differential, cmdi/SSTI arithmetic canary, LFI marker with
+  inert control; no record NOT RUN, mismatch refuted, other
+  classes stay leads, claimed severity preserved). Scope
+  enforcement moves to the operating system: a fail-closed
+  sandbox plan (scope hosts, hidden home and secrets, only the
+  hunt directory writable, network default-deny with scope
+  allowlist, kill switch, log before exec) emitting bubblewrap
+  argv plus netns/nftables plan, with per-command grading
+  before exec. Wins are stored as masked lessons (hosts,
+  emails, IPs, tokens, cookies, keys masked; unmasked refused)
+  and recalled by surface signal. MCP grows to 171 tools,
+  still no submit tool. Skills stay 618. Lab
+  `labs/evidence-verifier/`.
 - Autonomous browser agent, Playwright pattern, own-written:
   `machine/browser_agent.py` plans own-test-account sessions
   fail-closed (credentials by env var name, scope allowlist,
