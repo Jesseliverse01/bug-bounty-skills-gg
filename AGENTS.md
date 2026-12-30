@@ -67,6 +67,7 @@ denominator, never read as clean or proven.
 ## Working in this repo
 
 - Prose is humanized English. Code, commands, paths, and numbers stay verbatim. No staged openers, no decorative bold labels.
+  Draft writing follows `DESIGN.md` (humanizer skill, protected material, lint gate with NOT RUN denominator).
 - Coverage over slimness. Do not delete skills to make the repo look tidy; the router solves context load.
 - Verify before claiming: run the tests, read the output, then report. A failed check gets reported as failed, with the error.
 

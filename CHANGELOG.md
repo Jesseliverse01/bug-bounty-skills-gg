@@ -6,6 +6,17 @@ checked by release-qa/check.py.
 
 ## [Unreleased]
 
+### Added
+- `DESIGN.md` at the repo root: the draft writing design built
+  on the humanizer skill already in the repo
+  (`skills/curated/humanizer/`, v5.0.2). Protected material
+  copied verbatim (code, numbers, quotations, claimed severity),
+  finding report shape matching `machine/human_report.py`,
+  patterns to cut, the six-step pass, Indonesian draft rules,
+  and `machine/ai_slop_lint.py` as a gate with a NOT RUN
+  denominator. `AGENTS.md` points at it. The file passes its own
+  lint.
+
 ### Changed
 - `AGENTS.md` now spells out the hunt pipeline in one breath
   (pre-hunt dupe gate to draft report, skipped stage labelled
