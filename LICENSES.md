@@ -388,3 +388,23 @@ code, prompt text, playbooks, or dataset rows were vendored.
   isolated-container plan for an operator-supplied binary,
   with Chromium remaining the evidence browser.
   Source: https://github.com/context-dot-dev/blood-browser
+
+- Jon-Becker/heimdall-rs (MIT) and palkeo/panoramix (MIT):
+  decompiler lane shape read as ideas only. No code, binary, or
+  text taken and no Rust toolchain required;
+  `machine/decompiler_lane.py` only calls an operator-installed
+  heimdall binary when present and otherwise reports NOT RUN,
+  with an original pure-Python selector scan as fallback.
+  Source: https://github.com/Jon-Becker/heimdall-rs
+
+- Drosera TWAP trap examples, euler-xyz/euler-price-oracle
+  (GPL-2.0, pattern only), and Uniswap v3-periphery (GPL-2.0,
+  pattern only): multi-block TWAP simulation, oracle adapter
+  staleness, and TWAP consult shapes read as ideas only. No
+  code or text taken; `machine/oracle_sim.py` is an original
+  offline implementation.
+
+- crytic/slither (AGPL-3.0, pattern only): cross-contract call
+  graph shape read as an idea only. No code or text taken;
+  `machine/cross_protocol.py` trust-edge path modeling is an
+  original implementation over hunter-supplied graphs.

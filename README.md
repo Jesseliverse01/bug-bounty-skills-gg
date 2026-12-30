@@ -154,6 +154,17 @@ plus Osmedeus, katana, and Blitz Strike. `skills/zazy-picks/` (78) covers the mo
 by group. `tools/` has short notes on the recon pipeline. `machine/` installs
 the recon tools and runs the pipeline end to end.
 
+Web3 depth has three machine lanes. `machine/decompiler_lane.py`
+calls an operator-installed heimdall binary when one is on PATH and
+says NOT RUN when it is not, with a pure-Python selector scan as the
+partial fallback. `machine/oracle_sim.py` runs TWAP and multi-source
+oracle manipulation scenarios with numbers attached: deviation per
+window, staleness, and a labeled cost estimate.
+`machine/cross_protocol.py` models trust edges between protocols and
+only calls a path complete when every precondition is supplied.
+None of the three grades a finding; claimed severity passes through
+untouched.
+
 ## Ground rules
 
 No submission fees. If a program charges hunters to report, I hunt

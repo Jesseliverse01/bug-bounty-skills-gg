@@ -23,7 +23,9 @@ import benchmark_lab  # noqa: E402
 import budget_governor  # noqa: E402
 import bug_map  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
+import cross_protocol  # noqa: E402
 import cve_intel  # noqa: E402
+import decompiler_lane  # noqa: E402
 import defender_shield  # noqa: E402
 import dns_health  # noqa: E402
 import egress_guard  # noqa: E402
@@ -38,6 +40,7 @@ import idor as idor_mod  # noqa: E402
 import l1_node_audit  # noqa: E402
 import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
+import oracle_sim  # noqa: E402
 import outcome_ledger  # noqa: E402
 import platform_dedup  # noqa: E402
 import priority_updates  # noqa: E402
@@ -459,6 +462,21 @@ TOOLS = {
         a.get("reports")), []),
     "priority_auto": (lambda a: priority_updates.auto_pipeline(
         a.get("bundle")), []),
+    "decompiler_lane": (lambda a: decompiler_lane.analyze(
+        a.get("spec") or a), []),
+    "oracle_sim": (lambda a: oracle_sim.simulate(
+        a.get("spec") or a), []),
+    "oracle_fixture": (lambda a: oracle_sim.fixture(), []),
+    "cross_protocol": (lambda a: cross_protocol.model(
+        a.get("spec") or a), []),
+    "cross_protocol_fixture": (lambda a: cross_protocol.fixture(
+        a.get("with_flashloan", True)), []),
+    "web3_gaps_auto": (lambda a: {
+        "decompiler": decompiler_lane.auto_pipeline(
+            a.get("bundle")),
+        "oracle": oracle_sim.auto_pipeline(a.get("bundle")),
+        "cross_protocol": cross_protocol.auto_pipeline(
+            a.get("bundle"))}, []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
