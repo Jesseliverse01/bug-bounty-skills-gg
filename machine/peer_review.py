@@ -10,9 +10,10 @@ complete and in scope. This review attacks the claim itself:
                      or something other than the first run
   negative control   the control is concrete and stayed inert
   impact             demonstrated, not speculative wording
-  severity           claimed severity matches demonstrated impact,
-                     otherwise a downgrade is suggested and the claim
-                     is rejected until it is fixed
+  severity           claimed severity is preserved verbatim; the
+                     gate never overwrites or downgrades it. It
+                     flags evidence gaps beside the claim and
+                     rejects until the evidence is added
   dupe               dupe check recorded, high dupe risk rejected
   chain              kill-list classes need a demonstrated chain
   evidence integrity SHA-256 in the record matches the file on disk,
@@ -89,7 +90,9 @@ INERT_MARKERS = ("401", "403", "404", "denied", "rejected", "reverts",
 STRONG_IMPACT = ("funds", "drained", "stolen", "account takeover",
                  "takeover", "remote code", "rce", "other users",
                  "victim", "admin access", "private data",
-                 "withdraw", "minted", "bypassed authentication")
+                 "withdraw", "minted", "bypassed authentication",
+                 "invariant", "accounting", "insolvency",
+                 "bad debt")
 MEDIUM_IMPACT = ("own account", "self", "limited", "one record",
                  "metadata", "email address", "username")
 CLAUSE_MARKERS = ("clause", "table", "impact list", "vrt", "cvss",
@@ -221,7 +224,9 @@ def quantified_strength(parsed):
     return 0
 
 
-def suggested_severity(finding):
+def evidence_read(finding):
+    """What the recorded evidence alone reads as. Advisory only:
+    this never replaces the claimed severity."""
     parsed, problems, present = parse_impact_quantification(finding)
     if present and parsed and not problems:
         strength = quantified_strength(parsed)
@@ -236,6 +241,19 @@ def suggested_severity(finding):
     if any(marker in impact for marker in MEDIUM_IMPACT):
         return "medium at most on the demonstrated impact"
     return "low or informational on the demonstrated impact"
+
+
+def suggested_severity(finding):
+    """Claimed severity wins, always. A gate that rewrites High
+    to Low because its keyword read missed the impact (an
+    accounting invariant violation, say) buries real findings.
+    The evidence read rides along as a separate advisory note;
+    it is never a replacement severity."""
+    claimed = str(finding.get("severity", "")).strip().lower()
+    if claimed in SEVERITY_RANK:
+        return (f"{claimed} (claimed, preserved; gate does not "
+                "overwrite severity)")
+    return evidence_read(finding)
 
 
 def calibration_checks(finding, severity):
@@ -260,11 +278,14 @@ def calibration_checks(finding, severity):
     tier = IMPACT_LIKELIHOOD_MATRIX[(impact_level, likelihood_level)]
     if severity in SEVERITY_RANK and \
             SEVERITY_RANK[severity] > SEVERITY_RANK[tier]:
+        # Advisory only. The matrix is a reasoning aid, not a cap:
+        # it flags the gap, it never rewrites claimed severity.
         return [_check(
-            "severity-matrix", "fail",
-            f"claimed {severity} exceeds Impact {impact_level} x "
-            f"Likelihood {likelihood_level} = {tier}; downgrade "
-            "or demonstrate stronger impact or likelihood")], tier
+            "severity-matrix", "warn",
+            f"claimed {severity} preserved; Impact {impact_level} "
+            f"x Likelihood {likelihood_level} reads {tier} as an "
+            "advisory note only, not a cap. Add evidence for the "
+            "stronger impact or likelihood")], tier
     return [_check(
         "severity-matrix", "pass",
         f"Impact {impact_level} x Likelihood {likelihood_level} "
@@ -278,7 +299,12 @@ def review_finding(finding, scope, base_dir):
         return {"title": "<invalid>", "verdict": "REJECT",
                 "checks": [_check("shape", "fail",
                                   "finding is not an object")],
-                "suggested_severity": "defer to triage"}
+                "severity": "defer to triage",
+                "claimed_severity": "defer to triage",
+                "severity_preserved": True,
+                "evidence_read": "defer to triage",
+                "suggested_severity": "defer to triage",
+                "matrix_tier": None}
     checks = []
 
     target = str(finding.get("target", "")).strip()
@@ -409,8 +435,8 @@ def review_finding(finding, scope, base_dir):
             "impact-quantification", "fail",
             f"{severity} claim with no structured "
             "impact_quantification; quantify funds_at_risk, "
-            "users_affected, privilege_gained, persistence, or "
-            "downgrade the claim"))
+            "users_affected, privilege_gained, persistence. "
+            f"Claimed {severity} is preserved, not downgraded"))
     elif not q_present:
         # Legacy records predate the structured field; absence is
         # noted, not blocked, below critical. Present-but-empty
@@ -428,8 +454,9 @@ def review_finding(finding, scope, base_dir):
         checks.append(_check(
             "impact-quantification", "fail",
             f"quantified impact is zero/none ({parsed_q}) under a "
-            f"{severity} claim; that is an overclaim. Quantify "
-            "real funds, users, or privilege, or downgrade"))
+            f"{severity} claim; evidence gap, not a downgrade. "
+            "Quantify real funds, users, or privilege; claimed "
+            f"{severity} stays as recorded"))
     elif severity == "critical" and parsed_q and not (
             parsed_q.get("funds_at_risk", 0) > 0
             or parsed_q.get("users_affected", 0) > 1000
@@ -439,13 +466,15 @@ def review_finding(finding, scope, base_dir):
             "impact-quantification", "fail",
             f"quantified impact ({parsed_q}) has no critical-scale "
             "funds, users (>1000), or admin/RCE privilege; "
-            "demonstrate more or downgrade to high"))
+            "demonstrate more. Claimed critical is preserved, "
+            "the gate does not rewrite it to high"))
     elif severity == "critical" and \
             quantified_strength(parsed_q) == 1:
         checks.append(_check(
             "impact-quantification", "fail",
-            f"quantified impact ({parsed_q}) supports medium at "
-            "most, not critical; demonstrate more or downgrade"))
+            f"quantified impact ({parsed_q}) reads limited "
+            "against a critical claim; demonstrate more. "
+            "Claimed critical is preserved, not downgraded"))
     else:
         checks.append(_check(
             "impact-quantification", "pass",
@@ -466,9 +495,10 @@ def review_finding(finding, scope, base_dir):
         else:
             checks.append(_check(
                 "severity", "fail",
-                f"claimed {severity} overstates the demonstrated "
-                f"impact; suggested: {suggestion}. Downgrade or "
-                "demonstrate stronger impact"))
+                f"claimed {severity} preserved; demonstrated "
+                f"impact evidence is thin (advisory read: "
+                f"{evidence_read(finding)}). Add stronger impact "
+                "evidence; the gate does not overwrite severity"))
     elif severity and severity != "defer to triage":
         checks.append(_check("severity", "pass",
                              f"claimed {severity}, no overclaim detected"))
@@ -478,9 +508,8 @@ def review_finding(finding, scope, base_dir):
 
     matrix_checks, matrix_tier = calibration_checks(finding, severity)
     checks.extend(matrix_checks)
-    if matrix_tier:
-        suggestion = (f"{matrix_tier} at most on Impact x "
-                      f"Likelihood; uncapped read: {suggestion}")
+    # matrix_tier is advisory metadata only; it never caps or
+    # rewrites the claimed severity in the suggestion.
 
     dupe_risk = finding.get("dupe_risk")
     high_dupe = (isinstance(dupe_risk, str)
@@ -622,6 +651,10 @@ def review_finding(finding, scope, base_dir):
         else "PASS"
     return {"title": str(finding.get("title", "<untitled>")),
             "verdict": verdict, "checks": checks,
+            "severity": severity or "defer to triage",
+            "claimed_severity": severity or "defer to triage",
+            "severity_preserved": True,
+            "evidence_read": evidence_read(finding),
             "suggested_severity": suggestion,
             "matrix_tier": matrix_tier}
 
@@ -840,16 +873,16 @@ def cmd_self_test():
               f"/{len(structured)} PASS")
 
         calibration_cases = [
-            ("matrix high impact low likelihood rejects high claim",
+            ("matrix mismatch warns, claimed high preserved",
              {**good, "impact_level": "high",
-              "likelihood_level": "low"}, "REJECT"),
+              "likelihood_level": "low"}, "PASS"),
             ("matrix high impact high likelihood passes high",
              {**good, "impact_level": "high",
               "likelihood_level": "high"}, "PASS"),
-            ("matrix low impact low likelihood rejects medium",
+            ("matrix mismatch warns, claimed medium preserved",
              {**good, "impact_level": "low",
               "likelihood_level": "low",
-              "severity": "medium"}, "REJECT"),
+              "severity": "medium"}, "PASS"),
             ("matrix half-filled rejected",
              {**good, "impact_level": "high"}, "REJECT"),
             ("no matrix fields passes on structured impact",

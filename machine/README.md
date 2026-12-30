@@ -314,7 +314,10 @@ recorded owner decision fails, and an unverified fee fails.
 Severity calibration is generic independent-researcher reasoning:
 quantified impact, Impact x Likelihood, severity_basis citing
 the chosen program clause, and mitigations considered. No
-auditor-firm or platform cap table is enforced. High and
+auditor-firm or platform cap table is enforced, and the gate
+never overwrites claimed severity: an accounting invariant
+violation claimed High stays High, with evidence gaps flagged
+beside it and the Impact x Likelihood read kept advisory. High and
 Critical claims must carry structured records, not prose:
 quantified impact, an object-form negative control, a
 reproduction record with command, exit code, and output hash,

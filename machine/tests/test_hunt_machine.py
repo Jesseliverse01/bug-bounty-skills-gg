@@ -367,8 +367,6 @@ class PeerReviewTests(unittest.TestCase):
             "fee platform no decision":
                 {"fee_status": "stake"},
             "unknown fee": {"fee_status": "unknown"},
-            "matrix overclaim":
-                {"impact_level": "high", "likelihood_level": "low"},
             "basis without clause": {"severity_basis": "feels high"},
             "mitigations missing": {"mitigations_considered": ""},
             "likely-dupe no difference": {"dupe_check": {

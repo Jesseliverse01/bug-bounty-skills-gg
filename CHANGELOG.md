@@ -6,6 +6,17 @@ checked by release-qa/check.py.
 
 ## [Unreleased]
 
+### Fixed
+- Severity gate no longer overwrites claimed severity.
+  `machine/peer_review.py` preserves the hunter's severity
+  verbatim in every result (`severity`, `claimed_severity`,
+  `severity_preserved`); the keyword and quantified reads move
+  to an advisory `evidence_read`, and the Impact x Likelihood
+  matrix warns instead of capping. An accounting invariant
+  violation claimed High stays High; missing evidence still
+  rejects, with the gap named beside the claim instead of a
+  downgrade instruction.
+
 ### Added
 - Six priority updates, own-written: `machine/priority_updates.py`
   adds pinned-block Foundry fork-proof scaffolds with a

@@ -43,8 +43,8 @@ says where to start and which gates never skip.
    `machine/dupe_predict.py`. Being first is what gets paid.
 5. Peer review tries to kill the finding: scope, impact,
    reproduction, severity in the program's own language, duplicates,
-   fee terms. No firm or platform severity caps; the hunter here is
-   an independent security researcher.
+   fee terms. No firm or platform severity caps, gate never
+   overwrites claimed severity; independent security researcher.
 6. No fee, credit, or stake programs without a recorded decision
    from the owner.
 

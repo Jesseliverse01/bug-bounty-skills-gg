@@ -722,8 +722,9 @@ class PeerReviewUnitTests(unittest.TestCase):
         checks, tier = peer_review.calibration_checks(
             {"impact_level": "low", "likelihood_level": "low"}, "critical")
         self.assertEqual(tier, "informational")
-        self.assertEqual(checks[0]["verdict"], "fail")
-        self.assertIn("exceeds", checks[0]["detail"])
+        # Advisory only: the matrix never caps claimed severity.
+        self.assertEqual(checks[0]["verdict"], "warn")
+        self.assertIn("preserved", checks[0]["detail"])
         for finding in ({"impact_level": "high"},
                         {"likelihood_level": "low"},
                         {"impact_level": "huge",
@@ -884,7 +885,7 @@ class PeerReviewFindingTests(unittest.TestCase):
                                    "users_affected": 1,
                                    "privilege_gained": "own-account",
                                    "persistence": "none"})
-        self.assertIn("overclaim",
+        self.assertIn("evidence gap, not a downgrade",
                       check_map(result)["impact-quantification"]["detail"])
 
     def test_severity_branches(self):
@@ -896,7 +897,7 @@ class PeerReviewFindingTests(unittest.TestCase):
             impact="own account email address shown back")
         check = check_map(result)["severity"]
         self.assertEqual(check["verdict"], "fail")
-        self.assertIn("suggested:", check["detail"])
+        self.assertIn("claimed high preserved", check["detail"])
         # strong impact but no basis: severity and basis both fail
         result = self.variant(severity_basis="")
         checks = check_map(result)
@@ -909,11 +910,13 @@ class PeerReviewFindingTests(unittest.TestCase):
         result = self.variant(severity="defer to triage")
         self.assertEqual(check_map(result)["severity"]["detail"],
                          "severity deferred to triage")
-        # matrix tier rewrites the suggestion
+        # matrix tier is advisory metadata; claimed severity wins
         result = self.variant(impact_level="high",
                               likelihood_level="high")
         self.assertEqual(result["matrix_tier"], "high")
-        self.assertIn("high at most on Impact x Likelihood",
+        self.assertEqual(result["severity"], "high")
+        self.assertTrue(result["severity_preserved"])
+        self.assertIn("high (claimed, preserved",
                       result["suggested_severity"])
 
     def test_dupe_branches(self):
