@@ -1,75 +1,74 @@
 # vulnexgg agent instructions
 
-Thin entry point. Depth lives in skills and machine; this file
-says where to start and which gates never skip.
+Thin entry point. Depth lives in skills and machine; this file says where to start, in which order, and which gates never skip.
 
 ## Start here
 
-- Skills: 618, never all at once. Start at
-  `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
-- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py`
-  (171 tools, no submit tool, on purpose).
-- Fingerprinted versions: `machine/cve_intel.py audit` first
-  (known-CVE, EOL, urgency; unfetched = NOT RUN).
-- Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
-  `machine/quantum_system.py run <address|owner/repo|path>`
-  before deep reading. Nine stages, detect to next-deeper-plan,
-  trust/budget/honesty/dupe gates, EVM/Solana/generic routing.
-  `quantum_recall.py` under it, `quantum_audit.py`/`evm_quantum.py` checks,
-  `quantum_proof.py` proof stage: runnable Foundry PoC,
-  potential to proven only on differential over-acceptance
-  with balance-delta impact and both controls passing.
-- Defender: `defender_shield.py auto`. Governance: `tool_governance.py check/run` before any external tool, sanitize its output, `doctor`/`dry-run` before install. Web2: `web_critical.py auto`. Solidity: `sc_profiler.py auto` ranks audit order (signal, never a finding), then `sc_decision_tree.py auto`, NOT RUN. Owned-repo CI: `sc_ci.py render/check/normalize`, pinned. AD: `ad_protocol_audit.py auto`, detection only. L1 node: `l1_node_audit.py auto`, regtest proof only.
-- Traffic: `traffic_native.py auto` session graph, rules canary,
-  node pairing. Swarm: `swarm_scheduler.py run` parallel workers,
-  shared blackboard; `egress_guard.py probe/jail` pinned dial,
-  netns jail; benchmark quotes both rates, NOT RUN in total.
-- Before report: `repro_gate.py` via `hunt.py repro` (second
-  agent, fresh context, dual-run). Priority: `priority_updates.py auto`. Browser: `browser_agent.py auto`, own test accounts, scope loop, HAR. Evidence: `evidence_verifier.py auto`, canary proof, OS sandbox scope, masked lessons. Maps: `INDEX.md`,
-  `machine/README.md`, `eval/README.md`.
+- Skills: 618, never all at once. Start at `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
+- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py` (171 tools, no submit tool, on purpose).
+- Fingerprinted versions: `machine/cve_intel.py audit` first (known-CVE, EOL, urgency; unfetched = NOT RUN).
+- Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run `machine/quantum_system.py run <address|owner/repo|path>` before deep reading;
+  `quantum_proof.py` upgrades potential to proven only on differential over-acceptance with balance-delta impact and both controls passing.
+- Defender: `defender_shield.py auto`. Governance: `tool_governance.py check/run` before any external tool, sanitize its output,
+  `doctor`/`dry-run` before install. Web2: `web_critical.py auto`. Solidity: `sc_profiler.py auto` ranks audit order (signal, never a
+  finding), then `sc_decision_tree.py auto`, NOT RUN. Owned-repo CI: `sc_ci.py render/check/normalize`, pinned. AD: `ad_protocol_audit.py
+  auto`, detection only. L1 node: `l1_node_audit.py auto`, regtest proof only. Traffic: `traffic_native.py auto`. Swarm: `swarm_scheduler.py
+  run`, shared blackboard; `egress_guard.py probe/jail` pinned dial, netns jail; benchmark quotes both rates, NOT RUN in total. Priority:
+  `priority_updates.py auto`. Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
+
+## Pipeline, in one breath
+
+Pre-hunt dupe gate -> bug map -> hypothesis -> graph hypotheses -> hunt -> evidence verifier (Web2) or fork proof (Web3) -> PoC phase gate
+-> dual auditor -> peer review -> draft report. No stage gets skipped silently: a stage that did not run is labelled NOT RUN in the
+denominator, never read as clean or proven.
 
 ## Gates that never get skipped
-1. Scope first. Exact-endpoint scope intersection in
-   `machine/scopeguard.py`, requests only through `machine/probe.py`.
-   Signed RoE in `machine/opplan.py` is hash-locked; a changed plan
-   blocks dispatch.
-2. Hypothesis before technique. `machine/hypothesis.py` ranks tests
-   by value at risk and payable class. Deep work goes to surfaces
-   that can plausibly pay Critical or High first.
-3. Proof or it did not happen. A finding needs replayable proof
-   (proof capsule, machine oracle, evidence hash-chain). Unproven
-   chains are labelled Possible, never Evidence-Backed.
-4. Anti-duplicate twice: pre-hunt gate first (`bug_map.py` 35 classic + 35 modern bug homes, `hunt.py precheck` skips known homes before hunter work), then dupe check before report. `skills/curated/dupe-check/` plus
-   `machine/dupe_predict.py`. Being first is what gets paid.
-5. Peer review tries to kill the finding: scope, impact,
-   reproduction, severity in the program's own language, duplicates,
-   fee terms. No firm or platform severity caps, gate never
-   overwrites claimed severity; independent security researcher.
-6. No fee, credit, or stake programs without a recorded decision
-   from the owner.
+
+1. Scope first, enforced by the sandbox. Exact-endpoint scope intersection in `machine/scopeguard.py`, requests only through
+  `machine/probe.py`, and target commands run only under a validated `evidence_verifier.py sandbox_plan`: scope hosts named, home and
+  secrets hidden, only the hunt directory writable, network default-deny with scope allowlist, kill switch, log before exec. Out-of-scope
+  hosts and path escapes are blocked before exec, with the block logged. Signed RoE in `machine/opplan.py` is hash-locked; a changed plan
+  blocks dispatch.
+2. Hypothesis before technique. `machine/hypothesis.py` ranks tests by value at risk and payable class, `bug_map.py` sends the hunter to the
+  right bug home first (35 classic + 35 modern homes), `auditor_trio.py` graph hypotheses surface multi-hop chains. Deep work goes to
+  surfaces that can plausibly pay Critical or High first.
+3. Proof or it did not happen, and the proof is deterministic. Web2 findings need a canary record graded by `evidence_verifier.py`: IDOR
+  private value across own test accounts, XSS browser token, SSRF/XXE one-time callback, SQLi differential, cmdi/SSTI arithmetic canary, LFI
+  marker with inert control. Web3 findings need a fork proof record: pinned block, exploit delta moves, negative control inert, output hash
+  recorded (`priority_updates.py fork_proof`, PoC phase gate in `auditor_trio.py`). No record means NOT RUN, mismatch means refuted, classes
+  without a checker stay leads. Unproven chains are labelled Possible, never Evidence-Backed. Before report: `repro_gate.py` via `hunt.py
+  repro` (second agent, fresh context, dual-run).
+4. Anti-duplicate twice: pre-hunt gate first (`hunt.py precheck` skips known bug homes before hunter work, empty corpus means incomplete,
+  not clean), then dupe check before report (`skills/curated/dupe-check/`, `machine/dupe_predict.py`, living corpus from
+  `priority_updates.py`). Being first is what gets paid.
+5. Peer review tries to kill the finding: scope, impact, reproduction, severity in the program's own language, duplicates, fee terms. No
+  firm or platform severity caps, the gate never overwrites claimed severity; it flags and asks for evidence beside the claim. Independent
+  security researcher.
+6. Browser work uses own test accounts only (`browser_agent.py auto`): scope allowlist checked per action, destructive and payment actions
+  never proposed, HAR captured redacted, screenshot hashed per step, page text sanitized before quoting. CAPTCHA, phone, KYC, and payment
+  are hard stops for the owner, never solved or bypassed. No snapshot means NOT RUN, not explored.
+7. Wins become masked lessons, outcomes stay honest. Lessons are stored only after hosts, emails, IPs, tokens, cookies, and keys are masked
+  (`evidence_verifier.py lesson_mask`); a lesson still carrying a secret pattern is refused, never stored. Recall ranks masked lessons
+  against the observed surface. The outcome ledger counts pending reports as pending, excluded from the denominator; bounced is
+  never-submitted, closed-known is duplicate. Pending is not a loss.
+8. No fee, credit, or stake programs without a recorded decision from the owner.
 
 ## Hard lines
 
-- Submit is the owner's decision. Stop at a draft report. There is
-  no submit code path and none gets added.
-- No live target work without a named target, written scope, and
-  the owner's go-ahead in the session.
-- No C2, implants, webshells, or post-exploit frameworks, including
-  for sandbox use. The sandbox lane is detection and hardening on
-  local fixtures only.
-- Private target lists and credentials never enter this repo.
-- Upstream skill text keeps its license and attribution. AGPL and
-  CC-BY-SA material is never copied into this MIT repo; ideas get
-  rewritten own-written with attribution in `LICENSES.md`.
+- Submit is the owner's decision. Stop at a draft report. There is no submit code path and none gets added; no reply, follow-up, or close
+  decision goes out without the owner's go-ahead.
+- No live target work without a named target, written scope, and the owner's go-ahead in the session.
+- No C2, implants, webshells, or post-exploit frameworks, including for sandbox use. The sandbox lane is detection and hardening on local
+  fixtures only.
+- Private target lists and credentials never enter this repo. Credentials are referenced by env var name only, never by value.
+- Upstream skill text keeps its license and attribution. AGPL and CC-BY-SA material is never copied into this MIT repo; ideas get rewritten
+  own-written with attribution in `LICENSES.md`.
 
 ## Working in this repo
 
-- Prose is humanized English. Code, commands, paths, and numbers
-  stay verbatim. No staged openers, no decorative bold labels.
-- Coverage over slimness. Do not delete skills to make the repo
-  look tidy; the router solves context load.
-- Verify before claiming: run the tests, read the output, then
-  report. A failed check gets reported as failed, with the error.
+- Prose is humanized English. Code, commands, paths, and numbers stay verbatim. No staged openers, no decorative bold labels.
+- Coverage over slimness. Do not delete skills to make the repo look tidy; the router solves context load.
+- Verify before claiming: run the tests, read the output, then report. A failed check gets reported as failed, with the error.
 
 ```bash
 python3 tools-ci/validate.py
@@ -81,9 +80,6 @@ python3 eval/blind_pack.py self-test
 
 ## First task for a new model
 
-Before hunting, run the blind benchmark in
-`eval/blind-pack/`: 46 held-out snippets, anonymized IDs, answer
-`vuln` or `safe` per case in `predictions.json`, no per-case
-explanations. Score it against the recorded baseline. A model that
-cannot beat the keyword heuristic on held-out cases reviews
-findings; it does not hunt.
+Before hunting, run the blind benchmark in `eval/blind-pack/`: 46 held-out snippets, anonymized IDs, answer `vuln` or `safe` per case in
+`predictions.json`, no per-case explanations. Score it against the recorded baseline, reliability gate included. A model that cannot beat
+the keyword heuristic on held-out cases reviews findings; it does not hunt.

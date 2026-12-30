@@ -6,6 +6,19 @@ checked by release-qa/check.py.
 
 ## [Unreleased]
 
+### Changed
+- `AGENTS.md` now spells out the hunt pipeline in one breath
+  (pre-hunt dupe gate to draft report, skipped stage labelled
+  NOT RUN) and hardens the gates the new lanes added: scope
+  enforced by the validated sandbox plan, Web2 findings need a
+  deterministic canary record and Web3 findings a fork proof
+  record (no record NOT RUN, never proven), browser work on own
+  test accounts with CAPTCHA/phone/KYC/payment hard stops and
+  redacted HAR, wins stored as masked lessons with the outcome
+  ledger counting pending as pending, and submit, reply, and
+  close decisions staying with the owner. Still thin, under the
+  90-line test limit.
+
 ### Fixed
 - Severity gate no longer overwrites claimed severity.
   `machine/peer_review.py` preserves the hunter's severity
