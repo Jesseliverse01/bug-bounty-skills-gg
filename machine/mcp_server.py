@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ad_protocol_audit  # noqa: E402
 import approval_replay  # noqa: E402
 import artex_delta as delta  # noqa: E402
-import auditor_trio  # noqa: E402
 import attack_path  # noqa: E402
+import auditor_trio  # noqa: E402
 import auth_hardening  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402

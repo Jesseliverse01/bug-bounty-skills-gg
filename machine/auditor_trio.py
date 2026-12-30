@@ -146,7 +146,8 @@ def graph_hypotheses(source, max_passes=6):
     frontier = [(e, [e]) for e in entries]
     visited_paths = set()
     passes = 0
-    for passes in range(1, max_passes + 1):
+    for _pass in range(1, max_passes + 1):
+        passes = _pass
         added = 0
         next_frontier = []
         for node, path in frontier:
