@@ -359,3 +359,25 @@ code, prompt text, playbooks, or dataset rows were vendored.
   `skills/curated/l1-node-consensus-audit/` are original
   implementations; upstream implementations they audit
   against keep their own licenses.
+
+- scabench-org/hound (Apache-2.0): knowledge-graph relations
+  and persistent hypothesis loop read as ideas only. No code
+  or text taken. `machine/auditor_trio.py` graph parsing and
+  hypothesis loop are original implementations.
+  Source: https://github.com/scabench-org/hound
+
+- Plamen (MIT) and Nemesis (MIT): multi-agent phase discipline
+  with verified PoC, and dual-auditor iteration to convergence,
+  read as ideas only. No code or text taken; the eight-phase
+  PoC gate and the plain-language versus state-inconsistency
+  lenses in `machine/auditor_trio.py` are original, with no
+  Claude Code or Codex runtime dependency.
+
+- bitsec-ai/bitsec (license unverified, pointer only):
+  reliability gating (repeated runs, all Critical/High, no
+  partial credit) and anti-cheat fingerprinting read as ideas
+  only. No code, text, benchmark case, or subnet component
+  taken; `reliability_gate` and `anti_hardcode` in
+  `machine/auditor_trio.py` are original implementations. The
+  CC BY 4.0 audit corpus attribution stands separately above.
+  Source: https://github.com/bitsec-ai/bitsec

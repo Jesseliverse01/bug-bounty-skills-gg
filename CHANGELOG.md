@@ -7,6 +7,25 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Auditor trio plus benchmark-integrity gates, own-written:
+  `machine/auditor_trio.py` builds a knowledge graph of
+  functions, state variables, and sinks and runs a persistent
+  multi-hop hypothesis loop (entry to sink, unguarded writes,
+  one hop per pass until convergence); enforces eight-phase
+  discipline where verify and report sit behind a PoC gate
+  (recorded command, zero exit, output hash, inert negative
+  control); and converges a dual-auditor pass, plain-language
+  lens against state-inconsistency lens, up to six passes,
+  refuted candidates dropped with reasons. Reliability gate:
+  three runs, two must find every Critical/High, no partial
+  credit, fewer runs NOT RUN. Anti-hardcode screener
+  fingerprints agent code for case-id branches, answer tables,
+  hash lookups, and ground-truth literals. MCP grows to 146
+  tools, still no submit tool. Skills stay 618. Lab
+  `labs/auditor-trio/`. Patterns after scabench-org/hound
+  (Apache-2.0), Plamen and Nemesis (MIT), and Bitsec
+  reliability/screener ideas, attribution in `LICENSES.md`;
+  no code or text copied, no subnet dependency.
 - Bug home map plus pre-hunt duplicate gate, own-written:
   `machine/bug_map.py` catalogues 35 classic and 35 modern bug
   classes, each with its home area, surface signals, and hunting

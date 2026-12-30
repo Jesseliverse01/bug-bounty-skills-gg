@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ad_protocol_audit  # noqa: E402
 import approval_replay  # noqa: E402
 import artex_delta as delta  # noqa: E402
+import auditor_trio  # noqa: E402
 import attack_path  # noqa: E402
 import auth_hardening  # noqa: E402
 import auto_machine as am  # noqa: E402
@@ -424,6 +425,19 @@ TOOLS = {
         a.get("planned_areas") or [], a.get("known_records") or [],
         a.get("surface", "")), []),
     "bug_map_auto": (lambda a: bug_map.auto_pipeline(
+        a.get("bundle")), []),
+    "graph_hypotheses": (lambda a: auditor_trio.graph_hypotheses(
+        a.get("source", "")), []),
+    "poc_phase_gate": (lambda a: auditor_trio.phase_advance(
+        a.get("state") or {}, a.get("to_phase", ""),
+        a.get("candidate")), []),
+    "dual_audit": (lambda a: auditor_trio.dual_audit(
+        a.get("source", ""), a.get("candidates")), []),
+    "reliability_gate": (lambda a: auditor_trio.reliability_gate(
+        a.get("runs") or [], a.get("ground_truth") or []), []),
+    "anti_hardcode": (lambda a: auditor_trio.anti_hardcode(
+        a.get("source", ""), a.get("ground_truth_terms")), []),
+    "auditor_trio_auto": (lambda a: auditor_trio.auto_pipeline(
         a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],

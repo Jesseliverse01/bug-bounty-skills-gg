@@ -622,6 +622,24 @@ homes and the pre-hunt action. Lab: `labs/bug-map/`. MCP:
 `bug_catalog`, `bug_map_surface`, `pre_hunt_check`,
 `bug_map_auto`.
 
+`auditor_trio.py` is the graph, phase, and dual-auditor lane.
+A knowledge graph of functions, state, and sinks yields
+multi-hop entry-to-sink hypotheses in a loop that expands one
+hop per pass until nothing new appears. Eight phases run in
+order and the PoC gate blocks verify and report until a proof
+of concept is recorded as run (command, zero exit, output hash,
+inert negative control), so analysis alone never advances. The
+dual-auditor pass runs a plain-language lens against a
+state-inconsistency lens for up to six passes, dropping
+candidates refuted by evidence until the set is stable.
+Benchmark integrity rides along: a reliability gate (three
+runs, two must find every Critical/High, no partial credit,
+fewer runs NOT RUN) and an anti-hardcode screener that
+fingerprints agent code for case-id branches, answer tables,
+and ground-truth literals. Lab: `labs/auditor-trio/`. MCP:
+`graph_hypotheses`, `poc_phase_gate`, `dual_audit`,
+`reliability_gate`, `anti_hardcode`, `auditor_trio_auto`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

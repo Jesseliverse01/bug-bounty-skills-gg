@@ -178,6 +178,16 @@ runs twice: this pre-hunt pass, and the post-finding dupe check
 in `dupe-check`. Finding a bug and then learning it is a
 duplicate is wasted work.
 
+When contract source is available, run `machine/auditor_trio.py`
+graph first: multi-hop entry-to-sink paths and unguarded writes
+become hypotheses before deep reading, the dual-auditor pass
+(plain-language lens against state-inconsistency lens) drops
+refuted candidates, and the eight-phase PoC gate refuses verify
+or report until a proof of concept is recorded as run with an
+inert negative control. Benchmark claims pass the reliability
+gate (2 of 3 runs find every Critical/High, no partial credit)
+and the anti-hardcode screener before they are quoted.
+
 After recon, run `machine/hypothesis.py`. Rank by value at risk, trust
 boundary, state complexity, freshness, payable class, chain potential,
 duplicate risk, and effort. When code is available, feed it in: light

@@ -219,6 +219,18 @@ LANE_REGISTRY = {
                            "planned areas against known records "
                            "before hunter work, known homes "
                            "skipped with reason"},
+    "auditor_trio": {"module": "machine/auditor_trio.py",
+                     "phase": "hypothesis",
+                     "purpose": "knowledge-graph multi-hop "
+                                "hypothesis loop entry-to-sink, "
+                                "eight-phase discipline with PoC "
+                                "gate before verify/report, "
+                                "dual-auditor convergence "
+                                "(plain-language vs state-"
+                                "inconsistency, max six passes), "
+                                "reliability gate 2-of-3 no "
+                                "partial credit, anti-hardcode "
+                                "screener fingerprint"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "
