@@ -381,3 +381,10 @@ code, prompt text, playbooks, or dataset rows were vendored.
   `machine/auditor_trio.py` are original implementations. The
   CC BY 4.0 audit corpus attribution stands separately above.
   Source: https://github.com/bitsec-ai/bitsec
+
+- Blood Browser (MIT, context-dot-dev/blood-browser): pointer
+  only. No code, binary, or text taken and no browser bundled;
+  `machine/priority_updates.py` only emits and validates an
+  isolated-container plan for an operator-supplied binary,
+  with Chromium remaining the evidence browser.
+  Source: https://github.com/context-dot-dev/blood-browser

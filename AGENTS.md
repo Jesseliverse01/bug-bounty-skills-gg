@@ -8,7 +8,7 @@ says where to start and which gates never skip.
 - Skills: 618, never all at once. Start at
   `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
 - Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py`
-  (146 tools, no submit tool, on purpose).
+  (153 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit` first
   (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run
@@ -25,7 +25,7 @@ says where to start and which gates never skip.
   shared blackboard; `egress_guard.py probe/jail` pinned dial,
   netns jail; benchmark quotes both rates, NOT RUN in total.
 - Before report: `repro_gate.py` via `hunt.py repro` (second
-  agent, fresh context, dual-run). Maps: `INDEX.md`,
+  agent, fresh context, dual-run). Priority: `priority_updates.py auto`. Maps: `INDEX.md`,
   `machine/README.md`, `eval/README.md`.
 
 ## Gates that never get skipped

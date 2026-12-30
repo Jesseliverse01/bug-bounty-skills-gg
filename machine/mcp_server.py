@@ -40,6 +40,7 @@ import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
 import outcome_ledger  # noqa: E402
 import platform_dedup  # noqa: E402
+import priority_updates  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
@@ -438,6 +439,25 @@ TOOLS = {
     "anti_hardcode": (lambda a: auditor_trio.anti_hardcode(
         a.get("source", ""), a.get("ground_truth_terms")), []),
     "auditor_trio_auto": (lambda a: auditor_trio.auto_pipeline(
+        a.get("bundle")), []),
+    "fork_proof": (lambda a: priority_updates.fork_grade(
+        a.get("records")) if a.get("records") else
+        priority_updates.fork_scaffold(a.get("spec")), []),
+    "blind_pack_score": (lambda a: priority_updates.blind_score(
+        a.get("runs"), a.get("cases")), []),
+    "light_harness": (lambda a: {
+        "seeds": priority_updates.parser_fuzz_seeds(
+            a.get("seed_count", 16)),
+        "differential": priority_updates.upstream_differential(
+            a.get("fork_manifest"), a.get("upstream_manifest"))},
+        []),
+    "living_corpus": (lambda a: priority_updates.living_corpus(
+        a.get("sources")), []),
+    "blood_plan": (lambda a: priority_updates.blood_plan(
+        a.get("spec")), []),
+    "real_outcomes": (lambda a: priority_updates.real_outcomes(
+        a.get("reports")), []),
+    "priority_auto": (lambda a: priority_updates.auto_pipeline(
         a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],

@@ -188,6 +188,15 @@ inert negative control. Benchmark claims pass the reliability
 gate (2 of 3 runs find every Critical/High, no partial credit)
 and the anti-hardcode screener before they are quoted.
 
+Before quoting proof or benchmark numbers, run
+`machine/priority_updates.py`: fork candidates need a pinned
+block and an inert negative control, blind-pack scores need
+disclosed-case provenance and 2-of-3 reliability, the pre-hunt
+gate reads the living corpus (stale sources flagged), Blood
+Browser recon runs only under the isolated plan with Chromium
+for final evidence, and real report outcomes feed the ledger
+with pending excluded.
+
 After recon, run `machine/hypothesis.py`. Rank by value at risk, trust
 boundary, state complexity, freshness, payable class, chain potential,
 duplicate risk, and effort. When code is available, feed it in: light

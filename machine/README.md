@@ -640,6 +640,23 @@ and ground-truth literals. Lab: `labs/auditor-trio/`. MCP:
 `graph_hypotheses`, `poc_phase_gate`, `dual_audit`,
 `reliability_gate`, `anti_hardcode`, `auditor_trio_auto`.
 
+`priority_updates.py` is the six-update lane. Fork proof:
+pinned-block Foundry scaffold plus differential grade (exploit
+delta moves, negative control inert, no records NOT RUN).
+Disclosed blind pack: provenance-validated cases scored with
+the 2-of-3 reliability rule. Light harness: deterministic
+parser-fuzz seeds and upstream differential ranking, no node
+build. Living dupe corpus: platform, episode, and ledger
+records merged, deduped, stale-flagged for the pre-hunt gate.
+Blood Browser stays optional and isolated (localhost, no
+secret mounts, scope allowlist, sanitized output); Chromium
+remains the evidence browser. Real outcomes adapt sent,
+acknowledged, in-review, closed-known, and paid report states
+into ledger weights with pending excluded from the
+denominator. Lab: `labs/priority-updates/`. MCP: `fork_proof`,
+`blind_pack_score`, `light_harness`, `living_corpus`,
+`blood_plan`, `real_outcomes`, `priority_auto`.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

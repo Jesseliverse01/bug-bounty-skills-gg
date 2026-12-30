@@ -231,6 +231,19 @@ LANE_REGISTRY = {
                                 "reliability gate 2-of-3 no "
                                 "partial credit, anti-hardcode "
                                 "screener fingerprint"},
+    "priority_updates": {"module": "machine/priority_updates.py",
+                         "phase": "validate",
+                         "purpose": "six priority updates: "
+                                    "pinned fork proof scaffold "
+                                    "and differential grade, "
+                                    "disclosed blind pack with "
+                                    "reliability scoring, light "
+                                    "parser-fuzz and upstream "
+                                    "differential harness, living "
+                                    "dupe corpus merge with stale "
+                                    "flags, isolated Blood Browser "
+                                    "plan, real-outcome ledger "
+                                    "with pending excluded"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

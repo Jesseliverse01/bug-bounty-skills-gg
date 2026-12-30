@@ -7,6 +7,21 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Six priority updates, own-written: `machine/priority_updates.py`
+  adds pinned-block Foundry fork-proof scaffolds with a
+  differential grade (exploit delta, inert negative control,
+  NOT RUN without records), disclosed blind-pack provenance
+  validation scored by the 2-of-3 reliability rule, a light
+  harness (deterministic parser-fuzz seeds, upstream
+  differential ranking), a living dupe corpus merging platform,
+  episode, and ledger records with stale flags, an isolated
+  optional Blood Browser plan (localhost, no secrets, scope
+  allowlist; Chromium stays the evidence browser), and a
+  real-outcome ledger adapter excluding pending reports from
+  the denominator. MCP grows to 153 tools, still no submit
+  tool. Skills stay 618. Lab `labs/priority-updates/`. Blood
+  Browser is a pointer only (MIT, context-dot-dev); no code
+  copied, no browser bundled.
 - Auditor trio plus benchmark-integrity gates, own-written:
   `machine/auditor_trio.py` builds a knowledge graph of
   functions, state variables, and sinks and runs a persistent
