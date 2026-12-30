@@ -5,7 +5,7 @@ Thin entry point. Depth lives in skills and machine; this file says where to sta
 ## Start here
 
 - Skills: 618, never all at once. Start at `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
-- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py` (171 tools, no submit tool, on purpose).
+- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py` (175 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit` first (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run `machine/quantum_system.py run <address|owner/repo|path>` before deep reading;
   `quantum_proof.py` upgrades potential to proven only on differential over-acceptance with balance-delta impact and both controls passing.
@@ -67,7 +67,9 @@ denominator, never read as clean or proven.
 ## Working in this repo
 
 - Prose is humanized English. Code, commands, paths, and numbers stay verbatim. No staged openers, no decorative bold labels.
-  Draft writing follows `DESIGN.md` (humanizer skill, protected material, lint gate with NOT RUN denominator).
+  Draft writing follows `DESIGN.md` (humanizer skill, protected material, lint gate with NOT RUN denominator) and the loop keeps
+  learning: `machine/humanize_learn.py` recalls masked edit/lint/outcome lessons before drafting, records each cycle after, and
+  promotes recurring lessons as DESIGN.md proposals for the owner to merge, never auto-applied.
 - Coverage over slimness. Do not delete skills to make the repo look tidy; the router solves context load.
 - Verify before claiming: run the tests, read the output, then report. A failed check gets reported as failed, with the error.
 

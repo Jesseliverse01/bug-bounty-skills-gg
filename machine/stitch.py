@@ -272,6 +272,16 @@ LANE_REGISTRY = {
                                      "lessons recall; severity "
                                      "preserved, NOT RUN "
                                      "without records"},
+    "humanize_learn": {"module": "machine/humanize_learn.py",
+                       "phase": "report",
+                       "purpose": "self-learning loop for "
+                                  "humanized drafts: edit, lint "
+                                  "and outcome lessons masked "
+                                  "into a ledger, recall before "
+                                  "the next draft, recurring "
+                                  "lessons promoted as DESIGN.md "
+                                  "proposals, pending excluded "
+                                  "from the denominator"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

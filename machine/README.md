@@ -707,6 +707,22 @@ ranks masked lessons against the observed surface. Lab:
 `sandbox_command_check`, `lesson_mask`, `lesson_recall`,
 `evidence_auto`. MCP grows to 171 tools, still no submit tool.
 
+## Humanize self-learning loop
+
+`humanize_learn.py` closes the loop under `DESIGN.md`. Edits,
+lint runs, and report outcomes feed a masked append-only ledger:
+patterns an edit removed become lessons, protected material that
+moved becomes a warning, lint clean rate gets a denominator, and
+outcomes teach what triagers accepted, with pending excluded
+from the decided denominator. Recall ranks lessons before the
+next draft; lessons seen three times or more are promoted as
+`DESIGN.md` or lint proposals for the owner to merge, never
+auto-applied. Lessons still carrying a secret pattern after
+masking are refused. Lab: `labs/humanize-learn/`. MCP:
+`humanize_record_edit`, `humanize_record_outcome`,
+`humanize_recall`, `humanize_auto`. MCP grows to 175 tools,
+still no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

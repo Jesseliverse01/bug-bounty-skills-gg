@@ -134,3 +134,33 @@ verifier, fork proof, and dupe check decide whether a finding
 exists, and this file decides how the finding reads once it does, with
 unproven findings labelled unproven in the handoff no matter how clean
 the prose came out or how confident the draft sounds to its own writer.
+
+## The loop that keeps learning
+
+This file is not static. `machine/humanize_learn.py` turns every
+draft cycle into masked lessons in an append-only ledger, so the
+standard compounds instead of resetting each session:
+
+1. Before drafting, recall: `humanize_learn.py recall LEDGER
+   "report web2"` ranks lessons from past edits and outcomes for
+   this kind of draft. Read them before the first line.
+2. After the pass, record the edit: `record-edit LEDGER
+   before.md after.md`. Lint patterns the edit removed become
+   pattern lessons. Protected material that moved becomes a
+   warning, never a style win.
+3. Record the lint run either way: `record-lint LEDGER draft.md`.
+   Clean rate needs a denominator.
+4. When the program answers, record it: `record-outcome LEDGER
+   draft.md accepted`. Pending stays out of the denominator,
+   bounced is never-submitted, needs-info becomes a gap lesson
+   with the triager feedback attached.
+5. Lessons seen three times or more get promoted as proposals
+   for this file or the lint list: `promote LEDGER`. A proposal
+   is text for the owner to merge. Nothing auto-edits this file.
+
+Lessons are masked before storage, hosts, emails, IPs, tokens,
+cookies, and keys, and a lesson still carrying a secret pattern
+after masking is refused. The ledger lives outside the repo with
+the hunt records, never in the public tree. MCP:
+`humanize_record_edit`, `humanize_record_outcome`,
+`humanize_recall`, `humanize_auto`. Lab: `labs/humanize-learn/`.

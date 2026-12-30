@@ -7,6 +7,18 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Humanize self-learning loop, `machine/humanize_learn.py`: every
+  draft cycle feeds a masked append-only ledger. Edits teach
+  which lint patterns keep getting cut and flag protected
+  material that moved, lint runs give the clean rate a
+  denominator, report outcomes teach what triagers accepted or
+  asked more about, with pending excluded from the denominator.
+  Recall ranks lessons before the next draft, lessons seen three
+  times or more are promoted as `DESIGN.md` or lint proposals
+  for the owner to merge, never auto-applied. `DESIGN.md` gains
+  the loop section, lab `labs/humanize-learn/`, MCP grows to
+  175 tools (`humanize_record_edit`, `humanize_record_outcome`,
+  `humanize_recall`, `humanize_auto`), still no submit tool.
 - `DESIGN.md` at the repo root: the draft writing design built
   on the humanizer skill already in the repo
   (`skills/curated/humanizer/`, v5.0.2). Protected material

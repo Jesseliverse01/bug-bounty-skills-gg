@@ -37,6 +37,7 @@ import fp_taxonomy  # noqa: E402
 import fuzz_pipeline  # noqa: E402
 import har_client  # noqa: E402
 import honesty_gate  # noqa: E402
+import humanize_learn  # noqa: E402
 import hunt as hunt_mod  # noqa: E402
 import idor as idor_mod  # noqa: E402
 import l1_node_audit  # noqa: E402
@@ -504,6 +505,18 @@ TOOLS = {
     "lesson_recall": (lambda a: evidence_verifier.recall_lessons(
         a.get("lessons"), a.get("surface", "")), []),
     "evidence_auto": (lambda a: evidence_verifier.auto_pipeline(
+        a.get("bundle")), []),
+    "humanize_record_edit": (lambda a: humanize_learn.record_edit(
+        a["ledger"], a.get("before", ""), a.get("after", ""),
+        a.get("context", "")), ["ledger"]),
+    "humanize_record_outcome": (lambda a:
+        humanize_learn.record_outcome(
+            a["ledger"], a.get("draft", ""), a["outcome"],
+            a.get("feedback", ""), a.get("context", "")),
+        ["ledger", "outcome"]),
+    "humanize_recall": (lambda a: humanize_learn.recall(
+        a["ledger"], a.get("context", "")), ["ledger"]),
+    "humanize_auto": (lambda a: humanize_learn.auto_pipeline(
         a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
