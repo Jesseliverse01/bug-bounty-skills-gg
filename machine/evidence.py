@@ -31,7 +31,7 @@ Output (default: ./evidence-out):
 The step-to-packet linking, kill-chain delivery table, and
 structured enrichment shapes are own-written implementations of
 ideas reviewed in AntiFox (AGPL-3.0). No AntiFox code or text is
-used here; this repo stays MIT. The dual-graph idea was not
+used here; this repo is AGPL-3.0. The dual-graph idea was not
 taken: machine/attack-graph.py already holds that graph.
 
 Redaction masks, before anything is written: cookie/session/token/

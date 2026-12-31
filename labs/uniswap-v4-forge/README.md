@@ -46,7 +46,7 @@ The license split matters. v4-core's `PoolManager` is BUSL-1.1,
 which allows non-production use, and local testing like this is
 exactly that. It is not MIT, so the code stays outside the repo and
 is fetched at the pinned commit instead of copied in. The lab's own
-contracts are original MIT code written against the MIT-licensed
+contracts are original AGPL-3.0 code written against the MIT-licensed
 interfaces. Solmate is AGPL-3.0 and is only present because
 `PoolManager`'s protocol-fee code imports it; it is fetched the same
 way and never vendored. If you fork this lab for production use,

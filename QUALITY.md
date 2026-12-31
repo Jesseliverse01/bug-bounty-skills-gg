@@ -227,8 +227,8 @@ hunt is unrecorded, so it reads as unrecorded here.
 The knowledge base is the 618 skills, indexed in `INDEX.md`,
 plus the corpora the dupe check searches. Upstream skill text
 keeps its license and attribution, listed in `LICENSES.md`.
-AGPL and CC-BY-SA material never gets copied into this MIT
-repo. Ideas from those sources get rewritten own-written,
+AGPL and CC-BY-SA material never gets copied into this
+AGPL-3.0 repo. Ideas from those sources get rewritten own-written,
 with attribution.
 
 Two corpora stay outside the tree on purpose. The old

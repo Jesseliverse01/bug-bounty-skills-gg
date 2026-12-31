@@ -4,10 +4,12 @@ This repo mixes original writing with skills written by other people. The licens
 
 ## The repo's own writing
 
-The MIT license in LICENSE covers the original content written for
-this repo: README.md, INDEX.md, SOUL.md, machine/, original labs/
-code, eval/, tools-ci/, and the curated skills marked original
-below. Nothing else.
+The GNU Affero General Public License v3.0 (AGPL-3.0) in
+LICENSE covers the original content written for this repo:
+README.md, INDEX.md, SOUL.md, machine/, original labs/ code,
+eval/, tools-ci/, and the curated skills marked original below. Nothing else. Copies of this repo released under MIT before
+2027-01-01 stay MIT for those copies; AGPL-3.0 applies from
+this change forward.
 
 Adapted patterns, ideas only, writing original:
 kalil0321/reverse-api-engineer (MIT) behind machine/har_client.py
@@ -31,7 +33,7 @@ Counts are SKILL.md files per group, checked 2026-12-28, 595 total.
 - skills/auditors/: 109 skills from public auditor skill repos, each folder keeps its upstream license.
 - skills/bitsec/: 1 skill. Corpus metadata CC BY 4.0 with attribution to Dickson Wu; quoted finding text remains the publishers' copyright; dataset fetched locally, never committed.
 - skills/claude-bughunter/: 89 skills, MIT code and CC BY 4.0 skill content. Source: elementalsouls/Claude-BugHunter.
-- skills/curated/: 61 skills, original MIT writing for this repo, except humanizer below and adapted skills noted in this file.
+- skills/curated/: 61 skills, original AGPL-3.0 writing for this repo, except humanizer below and adapted skills noted in this file.
 - skills/curated/humanizer/: humanizer v5.0.2, MIT, Copyright (c) Siqi Chen. Source: https://github.com/blader/humanizer . Imported verbatim with its LICENSE and used for report prose. It removes AI writing patterns; it does not promise any detector result.
 - skills/cyfrin/: 3 skills, AGPL-3.0 license copied in-folder. Source: Cyfrin/solskill.
 - skills/osmedeus-expert/: 1 skill, MIT. Source: j3ssie/osmedeus.
@@ -73,9 +75,9 @@ No third-party tool or framework code is vendored in this repo.
 machine/install.sh installs external tools locally; each keeps its
 upstream license. AGPL and GPL tools (for example kiterunner,
 bbot, TruffleHog) run as standalone tools and are never folded
-into the MIT writing here. The platform modules in machine/
+into the AGPL-3.0 writing here. The platform modules in machine/
 (dashboard, packet recorder, human report, AI-slop lint, knowledge
-RAG, CLI) are original MIT code written for this repo. ARTEX and
+RAG, CLI) are original AGPL-3.0 code written for this repo. ARTEX and
 AntiFox were reviewed at idea level only; no AGPL code or text
 from either is used.
 
@@ -86,7 +88,7 @@ from either is used.
 - `skills/zazy-picks/`: adapted skills, MIT, source AnandJogawade/Zazy-Pentest-Plugin-for-Claude (Copyright (c) 2026 Anand Jogawade); see CURATION.md in the folder.
 - `skills/curated/mobile-mastg-checklist/`: adapted from OWASP MASTG, CC-BY-SA 4.0; share-alike applies to that adaptation.
 - `labs/ovaa/`: pointer/subset notes, BSD-2-Clause, source oversecured/ovaa (Oversecured Inc); no APK/source vendored.
-- `machine/web3/properties/`, `eval/`: original MIT writing. Property patterns inspired by crytic/properties (AGPL-3.0); no AGPL code copied. Eval pointers to paradigmxyz/evmbench and SunWeb3Sec/DeFiHackLabs (Apache-2.0); no upstream code vendored.
+- `machine/web3/properties/`, `eval/`: original AGPL-3.0 writing. Property patterns inspired by crytic/properties (AGPL-3.0); no AGPL code copied. Eval pointers to paradigmxyz/evmbench and SunWeb3Sec/DeFiHackLabs (Apache-2.0); no upstream code vendored.
 - External tools installed by `machine/install.sh`, not vendored: kiterunner (AGPL-3.0, assetnote), gitleaks (MIT), clairvoyance (Apache-2.0), graphql-cop (MIT). TruffleHog (AGPL-3.0) is a pointer only; live credential verification is never run by default.
 - Scopeguard DNS-rebinding guard: concept after nccgroup/singularity (MIT); original implementation.
 - BlitzStrike (shinthink/blitzstrike, MIT): installed from the official
@@ -100,7 +102,7 @@ from either is used.
   `peer-review-gate/`, `machine/hunt.py`, `machine/hypothesis.py`,
   `machine/peer_review.py`, `machine/manifest.py`, and the original labs
   under `labs/zk-proof/`, `labs/move-proof/`, and `labs/mobile-proof/`:
-  original MIT writing and code for this repo. Echidna, Medusa, and
+  original AGPL-3.0 writing and code for this repo. Echidna, Medusa, and
   crytic-compile are external tools installed locally, not vendored.
 - `skills/unboundcompute/`: 30 skills selectively imported from
   UnboundCompute/security-agent-skills, MIT, license included in the
@@ -110,14 +112,14 @@ from either is used.
   `performing-kubernetes-etcd-security-assessment/`, and
   `securing-agentic-ai-tool-invocation/`: delta picks from
   mukul975/Anthropic-Cybersecurity-Skills, Apache-2.0.
-- `skills/curated/authorized-credential-exposure/`: original MIT writing.
+- `skills/curated/authorized-credential-exposure/`: original AGPL-3.0 writing.
   No credential dump, stealer log, payload, or wordlist material was
   imported from unlicensed sources.
 - `skills/curated/contest-platform-playbook/`,
   `deployment-config-audit/`, `solana-anchor-deep/`,
   `l2-rollup-security/`, `uniswap-v4-hooks/`, `formal-spec-adequacy/`,
   `move-aptos-sui-deep/`, `consensus-crypto-implementation/`, and
-  `browser-wallet-extension/`, and `soroban-stylus-fhe/`: original MIT synthesis written for this
+  `browser-wallet-extension/`, and `soroban-stylus-fhe/`: original AGPL-3.0 synthesis written for this
   repo after reviewing public platform terms and auditor material.
   AGPL, GPL, and unlicensed sources were used as pointers and
   idea-mining only; no upstream text or code was vendored. Trident,

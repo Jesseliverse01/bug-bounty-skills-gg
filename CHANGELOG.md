@@ -6,6 +6,16 @@ checked by release-qa/check.py.
 
 ## [Unreleased]
 
+### Changed
+- License: the repo's own writing moves from MIT to
+  AGPL-3.0. `LICENSE` now carries the full GNU Affero
+  General Public License v3.0 text, and `README.md`,
+  `LICENSES.md`, and `pyproject.toml` say so. Bundled
+  upstream skills keep the licenses they came with, listed
+  in `LICENSES.md`; nothing upstream was relicensed.
+  Copies released under MIT before this change stay MIT
+  for those copies.
+
 ### Added
 - Agent guard, `machine/agent_guard.py`: three gate shapes
   taken own-written from the JoasASantos/artex-arsenal-kit

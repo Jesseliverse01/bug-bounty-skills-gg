@@ -186,4 +186,4 @@ in `DESIGN.md`. No recorded model run exists yet, so per-lane
 scores read NOT RUN until one lands.
 
 Skills keep their upstream licenses, listed in `LICENSES.md` and in
-each group. My own writing here is MIT.
+each group. My own writing here is AGPL-3.0.

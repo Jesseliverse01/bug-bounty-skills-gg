@@ -23,7 +23,7 @@ shape of public research and tools compared 2026-12-29:
     (GPL-3.0, ideas only): JWT confusion and SSTI check order
   - KTH-LangSec/server-side-prototype-pollution (MIT): merge
     sink plus gadget reachability, not just __proto__ presence
-GPL and NOASSERTION material is never folded into this MIT repo;
+GPL and NOASSERTION material is never folded into this AGPL-3.0 repo;
 only the check shapes above, rewritten.
 
 Honesty rules: a lane with no source and no spec is NOT RUN, a

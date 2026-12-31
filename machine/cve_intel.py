@@ -30,7 +30,7 @@ Pointers only, never folded in: anchore/grype plus syft
 (Apache-2.0) for SBOM scanning, their database is theirs to
 maintain; vulnerability-lookup/vulnerability-lookup (AGPL-3.0)
 for cross-source correlation, query the public CIRCL instance
-by hand if needed. AGPL code never enters this MIT repo.
+by hand if needed. AGPL code never enters this AGPL-3.0 repo.
 
 Honesty rules, same as the rest of the machine: offline is the
 default, fetching is opt-in, a failed or skipped source is

@@ -52,7 +52,7 @@ reason as the other toolchain labs: the repo stays small, the exact
 upstream code under test is reproducible, and nobody has to wonder
 whether a copied file drifted from upstream. The lab's own
 contracts, the stripped relay, the vault, and the mock chain, are
-original MIT code.
+original AGPL-3.0 code.
 
 Scroll was picked over a full OP Stack or Arbitrum Nitro deployment
 because the messenger is a real, self-contained piece of rollup

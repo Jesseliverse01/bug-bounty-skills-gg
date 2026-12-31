@@ -61,7 +61,7 @@ denominator, never read as clean or proven.
 - No C2, implants, webshells, or post-exploit frameworks, including for sandbox use. The sandbox lane is detection and hardening on local
   fixtures only.
 - Private target lists and credentials never enter this repo. Credentials are referenced by env var name only, never by value.
-- Upstream skill text keeps its license and attribution. AGPL and CC-BY-SA material is never copied into this MIT repo; ideas get rewritten
+- Upstream skill text keeps its license and attribution. AGPL and CC-BY-SA material is never copied into this AGPL-3.0 repo; ideas get rewritten
   own-written with attribution in `LICENSES.md`.
 
 ## Working in this repo
