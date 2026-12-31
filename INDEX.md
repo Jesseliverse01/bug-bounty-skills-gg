@@ -95,11 +95,30 @@
 - `anthropic-picks/testing-oauth2-implementation-flaws`
 - `anthropic-picks/testing-websocket-api-security`
 
-## artex (4)
+## artex (23)
+- `artex/artex-ad-network-audit`
+- `artex/artex-ai-app-security`
+- `artex/artex-android-device`
+- `artex/artex-android-surface`
+- `artex/artex-api-recon`
 - `artex/artex-api-security`
 - `artex/artex-bbot-recon`
+- `artex/artex-binary-security-review`
+- `artex/artex-cloud-k8s-audit`
 - `artex/artex-codeaudit`
+- `artex/artex-edr-bypass-re`
+- `artex/artex-electron-fuses`
+- `artex/artex-finding-evidence`
+- `artex/artex-ghidra`
+- `artex/artex-greybox-source`
+- `artex/artex-gsc-sast`
+- `artex/artex-homoglyph`
+- `artex/artex-nuclei-scan`
 - `artex/artex-patch-diff`
+- `artex/artex-playwright-cli`
+- `artex/artex-rea`
+- `artex/artex-scopesentry`
+- `artex/artex-third-party-code-review`
 
 ## auditors (109)
 - `auditors/0xsimao-0xsimao-ai`

@@ -148,8 +148,8 @@ Firebase backends, and Windows credential material. It was chosen skill by
 skill, not copied wholesale.
 
 The rest: `skills/anthropic-picks/` (63) for the exploiting and testing
-skills worth keeping, `skills/artex/` (4) for API security and code
-audit, `skills/curated/` (78) for the router and the skills above,
+skills worth keeping, `skills/artex/` (23) for API security and code
+audit, `skills/curated/` (87) for the router and the skills above,
 plus Osmedeus, katana, and Blitz Strike. `skills/zazy-picks/` (78) covers the mobile, Active Directory, wireless, and privilege escalation classes the rest of the set was thin on. `INDEX.md` lists everything
 by group. `tools/` has short notes on the recon pipeline. `machine/` installs
 the recon tools and runs the pipeline end to end.
