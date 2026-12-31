@@ -768,6 +768,42 @@ are refused. Lab: `labs/quality-learn/`. MCP:
 `quality_learn_promote`, `quality_learn_auto`. MCP grows to
 184 tools, still no submit tool.
 
+## Value wave: hands for the gates
+
+`hunt_value.py` connects the machine to real surfaces
+without weakening a gate. Wave 1 external tools (nuclei,
+subfinder, httpx, katana, ffuf, dalfox, sqlmap, interactsh,
+foundry, slither, echidna, medusa, heimdall) register with
+their official repo and license as optional subprocesses;
+GPL and AGPL tools stay subprocess-only and their code is
+never copied in. A plan is argv only, the target host must
+sit inside the named scope, and running still needs the
+sandbox plan. Output normalizes into leads with claimed
+severity verbatim; a lead is never a finding until the
+evidence verifier or a fork proof record decides. Semantic
+root-cause dupe fingerprints bug class, sink, and
+precondition after synonym canonicalization, so reworded
+duplicates match and related records mean hunt to
+differentiate, never auto-skip. Context compaction pins
+scope, decisions, gaps, NOT RUN, and claimed severity
+verbatim and counts what it drops. The attack surface graph
+fits hosts, endpoints, lanes tried and open, leads with
+proof status, and the decision trace on one page. The
+recorded hunt pipeline runs precheck to draft with NOT RUN
+kept in the denominator, stage records hash-chained in a
+ledger outside the repo, and no submit stage at all. Model
+routing writes the lane defaults down (DeepSeek brain, Qwen
+swarm volume, HY frontend) and replaces them with measured
+benchmark scores when a recorded run supplies them; until
+then the basis reads default-unmeasured. Lab:
+`labs/value-wave/`. The agent quality benchmark regression
+gate runs in CI through `eval/quality_regression.py` in
+`tools-ci/run_tests.py`. MCP: `value_tools`,
+`value_tool_plan`, `value_normalize`, `value_dupe`,
+`value_compact`, `value_graph`, `value_pipeline`,
+`value_route`, `value_auto`. MCP grows to 193 tools, still
+no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

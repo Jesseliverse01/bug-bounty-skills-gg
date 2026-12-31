@@ -258,7 +258,7 @@ class CliAndMcp(unittest.TestCase):
                      "quality_regression", "quality_compare",
                      "quality_auto"):
             self.assertIn(name, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 184)
+        self.assertEqual(len(mcp_server.TOOLS), 193)
 
 
 if __name__ == "__main__":

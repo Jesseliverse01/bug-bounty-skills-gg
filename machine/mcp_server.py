@@ -39,6 +39,7 @@ import fuzz_pipeline  # noqa: E402
 import har_client  # noqa: E402
 import honesty_gate  # noqa: E402
 import humanize_learn  # noqa: E402
+import hunt_value  # noqa: E402
 import hunt as hunt_mod  # noqa: E402
 import idor as idor_mod  # noqa: E402
 import l1_node_audit  # noqa: E402
@@ -548,6 +549,31 @@ TOOLS = {
         quality_learn.promote(a["ledger"]), ["ledger"]),
     "quality_learn_auto": (lambda a:
         quality_learn.auto_pipeline(a.get("bundle")), []),
+    "value_tools": (lambda a:
+        hunt_value.tool_catalog(a.get("lane")), []),
+    "value_tool_plan": (lambda a:
+        hunt_value.tool_plan(a["tool"], a["target"],
+                             a.get("scope_hosts")),
+        ["tool", "target"]),
+    "value_normalize": (lambda a:
+        hunt_value.normalize_leads(a["tool"],
+                                   a.get("records")),
+        ["tool"]),
+    "value_dupe": (lambda a:
+        hunt_value.semantic_dupe(a.get("candidate"),
+                                 a.get("corpus")), []),
+    "value_compact": (lambda a:
+        hunt_value.compact_context(
+            a.get("events"), a.get("budget_chars", 4000)), []),
+    "value_graph": (lambda a:
+        hunt_value.surface_graph(a.get("surface")), []),
+    "value_pipeline": (lambda a:
+        hunt_value.recorded_pipeline(a.get("bundle")), []),
+    "value_route": (lambda a:
+        hunt_value.model_route(a["lane"], a.get("scores")),
+        ["lane"]),
+    "value_auto": (lambda a:
+        hunt_value.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

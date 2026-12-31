@@ -307,11 +307,20 @@ percent and a hard stop on new work at the cap.
 and credential shapes before text reaches a cloud model, and
 refuses to send when a secret-shaped value survives.
 
-The gap is compaction. This repo has no automatic context
-summarization lane, and the budget governor is a cap with a
-degrade signal. The model harness owns the window itself.
-When a session runs long, the checkpoint and the ledgers are
-what carry state across, which is why they live in files.
+Compaction now has a lane. `machine/hunt_value.py` compacts
+long hunt context deterministically: scope, decisions, gaps,
+NOT RUN markers, blockers, and claimed severity stay pinned
+verbatim, the rest fills the budget by signal rank, and
+dropped material is counted in the denominator. The same
+module carries the external Wave 1 tool lane as scope-gated
+subprocess lead sources, semantic root-cause dupe matching,
+the one-page attack surface graph with its decision trace,
+the recorded hunt pipeline that stops at draft, and model
+routing that uses measured benchmark scores when a recorded
+run supplies them and labels the written defaults
+default-unmeasured until then. The budget governor remains a
+cap with a degrade signal, and the model harness still owns
+the window itself.
 
 ## Action and access limits
 
@@ -333,7 +342,7 @@ post-exploit framework here, including for sandbox use. The
 sandbox lane is detection and hardening on local fixtures.
 
 Submit stays the owner's decision. The MCP server exposes
-184 tools and no submit tool, on purpose, and no reply,
+193 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

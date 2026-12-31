@@ -309,6 +309,20 @@ LANE_REGISTRY = {
                                  "or DESIGN.md proposals, "
                                  "pending and NOT RUN "
                                  "excluded from denominators"},
+    "hunt_value": {"module": "machine/hunt_value.py",
+                   "phase": "hunt",
+                   "purpose": "value wave connective lanes: "
+                              "external Wave 1 Web2 and Web3 "
+                              "tools as scope-gated "
+                              "subprocess lead sources, "
+                              "semantic root-cause dupe, "
+                              "context compaction with "
+                              "pinned scope and NOT RUN, "
+                              "one-page attack surface "
+                              "graph, recorded hunt pipeline "
+                              "stopping at draft, model "
+                              "routing by measured score or "
+                              "labelled default"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

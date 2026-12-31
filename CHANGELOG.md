@@ -7,6 +7,31 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Value wave, `machine/hunt_value.py`: hands for the gates.
+  Wave 1 external tools (nuclei, subfinder, httpx, katana,
+  ffuf, dalfox, sqlmap, interactsh, foundry, slither,
+  echidna, medusa, heimdall) register with official repo
+  and license as optional scope-gated subprocess lead
+  sources; output normalizes into leads with claimed
+  severity verbatim and a lead is never a finding until
+  the evidence verifier or a fork proof record decides.
+  Semantic root-cause dupe catches reworded duplicates and
+  never auto-skips. Context compaction pins scope,
+  decisions, gaps, NOT RUN, and claimed severity verbatim
+  and counts dropped material, closing the compaction gap
+  named in `QUALITY.md`. One-page attack surface graph
+  with decision trace. Recorded hunt pipeline from
+  precheck to draft, NOT RUN in the denominator, stage
+  records hash-chained outside the repo, no submit stage.
+  Model routing by measured benchmark score when recorded,
+  labelled default-unmeasured until then. Agent quality
+  benchmark regression gate wired into CI through
+  `eval/quality_regression.py` in `tools-ci/run_tests.py`,
+  no workflow edit. Coverage tests added for the thin
+  `egress_guard`, `repro_gate`, and `bug_map` paths. Lab:
+  `labs/value-wave/`. MCP grows to 193 tools, still no
+  submit tool. No recorded model run, fork run, or browser
+  live proof exists yet; those stay NOT RUN.
 - Agent quality standard, `QUALITY.md` at the repo root: one
   standard covering reasoning, context engineering, harness,
   evidence grounding, memory, coordination, knowledge base,
