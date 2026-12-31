@@ -49,8 +49,8 @@ import oracle_sim  # noqa: E402
 import outcome_ledger  # noqa: E402
 import platform_dedup  # noqa: E402
 import priority_updates  # noqa: E402
-import privy_wallet  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
+import privy_wallet  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
 import quality_learn  # noqa: E402
