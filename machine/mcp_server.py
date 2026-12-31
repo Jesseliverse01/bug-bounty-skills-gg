@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ad_protocol_audit  # noqa: E402
 import agent_quality  # noqa: E402
 import approval_replay  # noqa: E402
+import artex_bridge  # noqa: E402
 import artex_delta as delta  # noqa: E402
 import attack_path  # noqa: E402
 import auditor_trio  # noqa: E402
@@ -116,6 +117,20 @@ TOOLS = {
     "auto_pentest": (lambda a: _auto_pentest(a), ["action", "state"]),
     "ingest_scan": (lambda a: delta.ingest_scan(a["tool"], a["text"]),
                     ["tool", "text"]),
+    "artex_status": (lambda a: artex_bridge.health(), []),
+    "artex_tasks": (lambda a: artex_bridge.tasks(), []),
+    "artex_findings": (lambda a: artex_bridge.findings(a["task_id"]),
+                       ["task_id"]),
+    "artex_coverage": (lambda a: artex_bridge.coverage(a["task_id"]),
+                       ["task_id"]),
+    "artex_frontier": (lambda a: artex_bridge.frontier(a["task_id"]),
+                       ["task_id"]),
+    "artex_report": (lambda a: artex_bridge.report(a["task_id"]),
+                     ["task_id"]),
+    "artex_import_findings": (lambda a: artex_bridge.import_findings(
+        a["task_id"], a.get("out", "")), ["task_id"]),
+    "artex_retest": (lambda a: artex_bridge.start_retest(a["finding_id"]),
+                     ["finding_id"]),
     "repeater": (lambda a: delta.repeater(a["exchange"], a["scope_file"],
                                           a.get("identity_headers"),
                                           a.get("mutations")),

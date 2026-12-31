@@ -1,5 +1,5 @@
 ---
-name: agentic-bug-hunter
+name: agentic-overview
 description: "AwareXone Agentic-Bug-Hunter skills: full bug bounty hunting workflow (Web2 + Web3): recon, vuln classes, bug chaining, triage/validation, report writing, LLM red-teaming, token audits, and more. Use when Jesse asks about Agentic-Bug-Hunter, bug bounty hunting, or wants to hunt/audit a target."
 ---
 

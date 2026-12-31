@@ -27,7 +27,7 @@ in `machine/hunt.py` and `machine/stitch.py`, not in memory.
 ## Always-on core (15)
 
 1. `hunt-orchestrator` for phase gates, budgets, coverage, and resume state.
-2. `cbh-bug-bounty` for the master hunting workflow and mindset.
+2. `bug-bounty` for the master hunting workflow and mindset.
 3. `cbh-hunt-dispatch` to route a surface to the right hunt skill.
 4. `cbh-recon-scope-triage` for scope checks and target scoring.
 5. `bug-bounty-hunting-checklist` so no class is silently skipped.

@@ -17,7 +17,7 @@ overlaps are different content; `bugcrowd-reporting` was byte-identical and was
 not duplicated). Frontmatter names inside the files stay bare; the folder name
 is the disambiguator.
 
-- **Master workflow:** `cbh-bug-bounty` (recon → scope → research → testing →
+- **Master workflow:** `bug-bounty` (recon → scope → research → testing →
   validation → reporting, HackerOne scope first), `cbh-bb-methodology`,
   `cbh-bb-local-toolkit` (local tool + wordlist paths), `cbh-recon-scope-triage`,
   `cbh-triage-validation` (7-Question Gate), `cbh-report-writing`,

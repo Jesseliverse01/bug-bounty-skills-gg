@@ -899,6 +899,19 @@ vulnexgg delta triage findings.json
 MCP clients get `ingest_scan`, `repeater`, `auth_matrix`,
 `finding_triage`, and `coverage_frontier` tools.
 
+`artex_bridge.py` is a thin REST client for a self-hosted ARTEX
+instance (BaaRai/ARTEX). It does not vendor ARTEX and adds no
+dependency: it reads findings, coverage, frontier and the report from
+a running panel, and can start a finding retest, so a hunt can reuse an
+ARTEX deployment the operator already has. Configuration is by env var
+name only (`ARTEX_URL`, `ARTEX_TOKEN`); with either missing every call
+answers `{"ok": false, "reason": "artex not configured"}` instead of
+guessing. `import` converts ARTEX findings into the vulnexgg finding
+list shape, but they enter as leads only: `validation_gate` and
+`peer_review` still decide. MCP tools: `artex_status`, `artex_tasks`,
+`artex_findings`, `artex_coverage`, `artex_frontier`, `artex_report`,
+`artex_import_findings`, `artex_retest`.
+
 ## Whitebox coverage, privacy gateway, signed RoE, sandbox lane
 
 `whitebox_run.py` is a file-backed state machine for
