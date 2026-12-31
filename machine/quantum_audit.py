@@ -800,8 +800,14 @@ CLASSICAL_VULN = {
 def classical_exposure(text):
     """Inventory quantum-vulnerable classical crypto in text."""
     low = (text or "").lower()
+    # PQC algorithm names contain classical substrings (ML-DSA has "dsa",
+    # SLH-DSA too). Strip PQC tokens first so they never count as classical.
+    pqc_names = re.sub(
+        r"\b(?:ml[-_ ]?dsa(?:[-_ ]?\d+)?|ml[-_ ]?kem(?:[-_ ]?\d+)?|"
+        r"slh[-_ ]?dsa|fips[-_ ]?20[345]|kyber\d*|dilithium\d*|"
+        r"sphincs?\+?|falcon\d*|lms|xmss)\b", " ", low)
     hits = [{"algorithm": k, "risk": v}
-            for k, v in CLASSICAL_VULN.items() if k in low]
+            for k, v in CLASSICAL_VULN.items() if k in pqc_names]
     pq = detect_surface(text)["quantum_surface"]
     return {"exposed": hits, "count": len(hits),
             "pq_present": pq,

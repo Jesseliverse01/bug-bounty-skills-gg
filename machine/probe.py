@@ -108,7 +108,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 def probe(method, url, scope, receipts=DEFAULT_RECEIPTS,
           body=None, allow_mutating=False, approval=None,
           min_interval=1.0, timeout=10.0, opener=None,
-          researcher_handle=""):
+          researcher_handle="", headers=None):
     """Run one request through the gate. Returns (exit_code, receipt).
     opener is injectable for the local-lab self-test only."""
     method = method.upper()
@@ -170,6 +170,8 @@ def probe(method, url, scope, receipts=DEFAULT_RECEIPTS,
     request = urllib.request.Request(url, data=body or None,
                                      method=method)
     request.add_header("User-Agent", "vulnexgg-probe/1")
+    for _name, _value in (headers or {}).items():
+        request.add_header(_name, _value)
     if researcher_handle:
         from self_fingerprint import attribution_headers
         for name, value in attribution_headers(
@@ -198,6 +200,7 @@ def probe(method, url, scope, receipts=DEFAULT_RECEIPTS,
     receipt["body_sha256"] = hashlib.sha256(payload).hexdigest()
     receipt["truncated"] = len(payload) > MAX_BYTES
     receipt["elapsed_ms"] = int((time.time() - started) * 1000)
+    receipt["response_preview"] = payload.decode("utf-8", "replace")[:2000]
     write_receipt(receipts, receipt)
     return 0, receipt
 
@@ -310,6 +313,8 @@ def main(argv=None):
     parser.add_argument("--scope")
     parser.add_argument("--receipts", default=str(DEFAULT_RECEIPTS))
     parser.add_argument("--body", default="")
+    parser.add_argument("--header", action="append", default=[],
+                        help="extra request header Name: value (repeatable)")
     parser.add_argument("--allow-mutating", action="store_true")
     parser.add_argument("--approval", help="approval JSON file")
     parser.add_argument("--min-interval", type=float, default=1.0)
@@ -340,7 +345,9 @@ def main(argv=None):
         args.method, args.url, scope, receipts=args.receipts,
         body=body, allow_mutating=args.allow_mutating,
         approval=approval, min_interval=args.min_interval,
-        timeout=args.timeout)
+        timeout=args.timeout,
+        headers={h.split(":", 1)[0].strip(): h.split(":", 1)[1].strip()
+                 for h in (args.header or []) if ":" in h})
     print(json.dumps(receipt, indent=2))
     return code
 
