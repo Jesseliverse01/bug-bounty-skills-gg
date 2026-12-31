@@ -7,6 +7,35 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Agent quality standard, `QUALITY.md` at the repo root: one
+  standard covering reasoning, context engineering, harness,
+  evidence grounding, memory, coordination, knowledge base,
+  state, recovery, observability, context capacity, and
+  action limits, each mapped to the machine lane that carries
+  it with NOT RUN gaps named. Evaluation sits inside it as
+  one section, scoring detail stays in `BENCHMARK.md`, which
+  now points back at the standard. README, `AGENTS.md`,
+  `DESIGN.md`, and `machine/README.md` point at it too.
+- Quality self-learning loop, `machine/quality_learn.py`: the
+  benchmark now teaches. Each recorded run becomes masked
+  lessons in an append-only ledger outside the repo (writing a
+  ledger inside the repo is refused): lane gaps and the weakest
+  lane, false positives, severity mismatches with the claim
+  preserved verbatim, lane and composite drops or improvements
+  against the baseline, and regression blocks or passes as
+  learning signals. Recall ranks lessons by lane weakness from
+  the latest scored run before the next benchmark or hunt, and
+  lessons seen three times or more are promoted as
+  `BENCHMARK.md` or `DESIGN.md` proposals for the owner to
+  merge, never auto-applied. Pending and NOT RUN runs are
+  excluded from the learning denominator and a partial run
+  never counts as scored. `BENCHMARK.md` gains the loop
+  section, `DESIGN.md` points at it, lab
+  `labs/quality-learn/`, MCP grows to 184 tools
+  (`quality_learn_record`, `quality_learn_recall`,
+  `quality_learn_promote`, `quality_learn_auto`), still no
+  submit tool. No real model run is recorded yet, so recall
+  stays empty until runs land.
 - Agent quality runner, `machine/quality_runner.py` plus
   blind prompts `eval/agent-quality/prompts.json`: DeepSeek,
   Qwen, and HY run the same disclosed pack three times each

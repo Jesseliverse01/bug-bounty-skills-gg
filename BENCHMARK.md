@@ -1,5 +1,11 @@
 # Agent quality benchmark
 
+This file is the evaluation section of the quality standard
+in `QUALITY.md`, which also covers reasoning, context,
+memory, coordination, recovery, access limits, and the
+self-learning loop. Scoring detail lives here. The standard
+that scoring serves lives there.
+
 This file says how vulnexgg measures itself. The gates already
 existed. What was missing was a number the owner can trust, per
 lane, on cases nobody here wrote, with a lock that stops
@@ -107,7 +113,44 @@ A bundle is one JSON file: `cases`, plus `run` for scoring,
 `baseline` for the regression gate. MCP exposes the same
 stages as `quality_validate`, `quality_score`,
 `quality_regression`, `quality_compare`, and `quality_auto`.
-There is still no submit tool.
+The learning loop below is `quality_learn_record`,
+`quality_learn_recall`, `quality_learn_promote`, and
+`quality_learn_auto`. There is still no submit tool.
+
+## The loop that learns from the score
+
+A score that nobody reads changes nothing. `machine/quality_learn.py`
+turns each recorded run into masked lessons in an append-only
+ledger outside the repo, the same masking and refusal rule as
+the humanize loop in `DESIGN.md`. A lane under the bar, the
+weakest lane, extra findings, a severity mismatch with the
+claim preserved verbatim, a lane or composite drop against
+the baseline, and a regression block each become a lesson. A
+lane or composite improvement and a gate pass become win
+lessons, so the loop remembers what worked too.
+
+Before the next benchmark or hunt, recall ranks the lessons
+by lane weakness from the latest scored run. The weakest lane
+leads, frequency and context follow. Lessons seen three times
+or more are promoted as proposal text for this file, or for
+`DESIGN.md` when the lesson is about the report lane or
+severity calibration, under the standard in `QUALITY.md`. A proposal waits for the owner to merge
+it. Nothing auto-edits either file.
+
+Pending and NOT RUN runs are recorded as markers and excluded
+from every learning denominator. A partial run teaches a gap
+lesson and still never counts as scored. With no recorded
+runs the loop has nothing to recall, and it says so instead
+of inventing a weakness.
+
+```bash
+python3 machine/quality_learn.py record LEDGER bundle.json
+python3 machine/quality_learn.py record-gate LEDGER bundle.json
+python3 machine/quality_learn.py recall LEDGER "proof web3"
+python3 machine/quality_learn.py stats LEDGER
+python3 machine/quality_learn.py promote LEDGER
+python3 labs/quality-learn/run_lab.py
+```
 
 ## Running real models against the pack
 

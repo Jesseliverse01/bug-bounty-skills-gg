@@ -726,7 +726,7 @@ still no submit tool.
 ## Agent quality benchmark
 
 `agent_quality.py` is the evaluation layer under
-`BENCHMARK.md`: disclosed cases with provenance only
+`QUALITY.md`, with scoring detail in `BENCHMARK.md`: disclosed cases with provenance only
 (`eval/agent-quality/cases.json`, 12 seed cases), per-lane
 detection/proof/dupe/report precision-recall-F1 over an
 explicit denominator, NOT RUN cases staying in that
@@ -747,6 +747,26 @@ the humanize lint as the report gate. Text-only runs score
 the proof lane as NOT RUN and cap composite at 0.65; no
 key in env means blocked by missing env var name, no
 bundle, no score. Baseline freezing is owner opt-in.
+
+## Quality self-learning loop
+
+`quality_learn.py` connects the benchmark to the self-learning
+loop in `QUALITY.md`. Each recorded run becomes masked lessons in an
+append-only ledger outside the repo: lane gaps and the weakest
+lane, false positives, severity mismatches with the claim
+preserved verbatim, lane and composite drops or improvements
+against the baseline, and regression blocks or passes as
+learning signals. Recall ranks lessons by lane weakness from
+the latest scored run before the next benchmark or hunt.
+Lessons seen three times or more are promoted as `BENCHMARK.md`
+or `DESIGN.md` proposals for the owner to merge, never
+auto-applied. Pending and NOT RUN runs are excluded from the
+learning denominator, and a partial run never counts as
+scored. Lessons still carrying a secret pattern after masking
+are refused. Lab: `labs/quality-learn/`. MCP:
+`quality_learn_record`, `quality_learn_recall`,
+`quality_learn_promote`, `quality_learn_auto`. MCP grows to
+184 tools, still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 

@@ -164,3 +164,8 @@ after masking is refused. The ledger lives outside the repo with
 the hunt records, never in the public tree. MCP:
 `humanize_record_edit`, `humanize_record_outcome`,
 `humanize_recall`, `humanize_auto`. Lab: `labs/humanize-learn/`.
+The same loop shape watches agent quality under
+`QUALITY.md`, with scoring detail in `BENCHMARK.md`:
+`machine/quality_learn.py` records benchmark runs as masked
+lessons, recalls them ranked by lane weakness, and promotes
+recurring report-lane and severity lessons as proposals for this file, which the owner merges by hand when they hold up.

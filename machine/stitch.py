@@ -293,6 +293,22 @@ LANE_REGISTRY = {
                                  "same-pack model comparison, "
                                  "NOT RUN without recorded "
                                  "runs"},
+    "quality_learn": {"module": "machine/quality_learn.py",
+                      "phase": "peer-review",
+                      "purpose": "self-learning loop over "
+                                 "the agent quality "
+                                 "benchmark: run, lane-gap, "
+                                 "regression-block and "
+                                 "baseline-win lessons "
+                                 "masked into a ledger "
+                                 "outside the repo, recall "
+                                 "ranked by lane weakness "
+                                 "before the next benchmark "
+                                 "or hunt, recurring lessons "
+                                 "promoted as BENCHMARK.md "
+                                 "or DESIGN.md proposals, "
+                                 "pending and NOT RUN "
+                                 "excluded from denominators"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

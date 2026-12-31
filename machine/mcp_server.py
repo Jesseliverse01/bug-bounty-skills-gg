@@ -51,6 +51,7 @@ import priority_updates  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
+import quality_learn  # noqa: E402
 import quantum_audit  # noqa: E402
 import quantum_proof  # noqa: E402
 import quantum_recall  # noqa: E402
@@ -532,6 +533,21 @@ TOOLS = {
         a.get("cases"), a.get("runs_by_model")), []),
     "quality_auto": (lambda a: agent_quality.auto_pipeline(
         a.get("bundle")), []),
+    "quality_learn_record": (lambda a:
+        quality_learn.record_run(
+            a["ledger"], a.get("cases"), a.get("run"),
+            a.get("score"), a.get("baseline"), a.get("gate"),
+            a.get("context", ""),
+            a.get("tolerance",
+                  agent_quality.DEFAULT_TOLERANCE)),
+        ["ledger"]),
+    "quality_learn_recall": (lambda a: quality_learn.recall(
+        a["ledger"], a.get("context", ""), a.get("lanes")),
+        ["ledger"]),
+    "quality_learn_promote": (lambda a:
+        quality_learn.promote(a["ledger"]), ["ledger"]),
+    "quality_learn_auto": (lambda a:
+        quality_learn.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
