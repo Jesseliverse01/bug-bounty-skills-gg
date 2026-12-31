@@ -1,6 +1,6 @@
 # Skill index
 
-637 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
+636 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
 
 ## agentic-bug-hunter (26)
 - `agentic-bug-hunter/agentic-app-audit`
