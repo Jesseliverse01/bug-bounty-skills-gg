@@ -169,7 +169,7 @@ _SECRET_VALUE = (
     re.compile(r"\b\d{8,}:[A-Za-z0-9_-]{30,}\b"),
 )
 _ENV_NAME = re.compile(r"^[A-Z][A-Z0-9_]{2,}$")
-_TRUTHY = {True, 1, "1", "true", "yes", "on", "enabled"}
+_TRUTHY = {True, "1", "true", "yes", "on", "enabled"}
 
 # Intercept rules. Deny means no owner flag overrides it in
 # this gate; ask means the owner decision must be recorded.
