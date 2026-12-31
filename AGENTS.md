@@ -5,7 +5,7 @@ Thin entry point. Depth lives in skills and machine; this file says where to sta
 ## Start here
 
 - Skills: 618, never all at once. Start at `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
-- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py` (171 tools, no submit tool, on purpose).
+- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py` (193 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit` first (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run `machine/quantum_system.py run <address|owner/repo|path>` before deep reading;
   `quantum_proof.py` upgrades potential to proven only on differential over-acceptance with balance-delta impact and both controls passing.
@@ -13,8 +13,8 @@ Thin entry point. Depth lives in skills and machine; this file says where to sta
   `doctor`/`dry-run` before install. Web2: `web_critical.py auto`. Solidity: `sc_profiler.py auto` ranks audit order (signal, never a
   finding), then `sc_decision_tree.py auto`, NOT RUN. Owned-repo CI: `sc_ci.py render/check/normalize`, pinned. AD: `ad_protocol_audit.py
   auto`, detection only. L1 node: `l1_node_audit.py auto`, regtest proof only. Traffic: `traffic_native.py auto`. Swarm: `swarm_scheduler.py
-  run`, shared blackboard; `egress_guard.py probe/jail` pinned dial, netns jail; benchmark quotes both rates, NOT RUN in total. Priority:
-  `priority_updates.py auto`. Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
+  run`, shared blackboard; `egress_guard.py probe/jail` pinned dial, netns jail; benchmark quotes both rates, NOT RUN in total; agent quality per `QUALITY.md` (evaluation in `BENCHMARK.md`: `agent_quality.py` disclosed cases, per-lane scores, 2-of-3 reliability, regression quality lock, model compare; `quality_runner.py` runs DeepSeek/Qwen/HY on blind prompts via `BENCH_*` env names, text-only proof = NOT RUN; no recorded runs = NOT RUN), and the loop learns from it (`quality_learn.py` masked run/lane/gate lessons in a ledger outside the repo, recall ranked by lane weakness before the next benchmark or hunt, recurring lessons promoted as BENCHMARK.md/DESIGN.md proposals for the owner, pending and NOT RUN excluded from denominators). Priority:
+  `priority_updates.py auto`. Value wave: `hunt_value.py` external Wave 1 tools as scope-gated subprocess lead sources (output is a lead, evidence verifier or fork proof decides), semantic root-cause dupe, context compaction with pinned scope and NOT RUN, one-page surface graph, recorded pipeline stopping at draft, model routing by measured score or labelled default-unmeasured. Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
 
 ## Pipeline, in one breath
 
@@ -67,6 +67,9 @@ denominator, never read as clean or proven.
 ## Working in this repo
 
 - Prose is humanized English. Code, commands, paths, and numbers stay verbatim. No staged openers, no decorative bold labels.
+  Draft writing follows `DESIGN.md` (humanizer skill, protected material, lint gate with NOT RUN denominator) and the loop keeps
+  learning: `machine/humanize_learn.py` recalls masked edit/lint/outcome lessons before drafting, records each cycle after, and
+  promotes recurring lessons as DESIGN.md proposals for the owner to merge, never auto-applied.
 - Coverage over slimness. Do not delete skills to make the repo look tidy; the router solves context load.
 - Verify before claiming: run the tests, read the output, then report. A failed check gets reported as failed, with the error.
 

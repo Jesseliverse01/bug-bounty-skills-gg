@@ -20,6 +20,10 @@ SUITES = [
     # Blind benchmark regression gate: pack integrity plus the
     # shipped baseline must not drop under its recorded numbers.
     ["eval/blind_regression.py", "check"],
+    # Agent quality benchmark regression gate: disclosed pack
+    # integrity, strong above weak, regression lock blocks.
+    ["eval/quality_regression.py", "check"],
+    ["labs/value-wave/run_lab.py"],
 ]
 
 

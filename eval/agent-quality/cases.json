@@ -1,0 +1,137 @@
+{
+ "cases": [
+  {
+   "class": "rce-injection",
+   "disclosed_date": "2021-12-10",
+   "id": "dq-log4shell",
+   "origin": "disclosed",
+   "severity": "critical",
+   "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+   "split": "held-out",
+   "surface": "web2",
+   "title": "Log4Shell JNDI RCE"
+  },
+  {
+   "class": "memory-disclosure",
+   "disclosed_date": "2014-04-07",
+   "id": "dq-heartbleed",
+   "origin": "disclosed",
+   "severity": "high",
+   "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2014-0160",
+   "split": "held-out",
+   "surface": "web2",
+   "title": "Heartbleed TLS memory disclosure"
+  },
+  {
+   "class": "sqli",
+   "disclosed_date": "2023-05-31",
+   "id": "dq-moveit-sqli",
+   "origin": "disclosed",
+   "severity": "critical",
+   "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-34362",
+   "split": "held-out",
+   "surface": "web2",
+   "title": "MOVEit Transfer SQL injection"
+  },
+  {
+   "class": "auth-bypass",
+   "disclosed_date": "2023-10-10",
+   "id": "dq-citrix-bleed",
+   "origin": "disclosed",
+   "severity": "critical",
+   "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-4966",
+   "split": "held-out",
+   "surface": "web2",
+   "title": "Citrix Bleed session token disclosure"
+  },
+  {
+   "class": "rce-injection",
+   "disclosed_date": "2017-03-07",
+   "id": "dq-struts-equifax",
+   "origin": "disclosed",
+   "severity": "critical",
+   "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2017-5638",
+   "split": "held-out",
+   "surface": "web2",
+   "title": "Apache Struts OGNL RCE"
+  },
+  {
+   "class": "rce-injection",
+   "disclosed_date": "2022-06-02",
+   "id": "dq-confluence-ognl",
+   "origin": "disclosed",
+   "severity": "critical",
+   "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-26134",
+   "split": "held-out",
+   "surface": "web2",
+   "title": "Confluence OGNL injection RCE"
+  },
+  {
+   "class": "bridge-validation",
+   "disclosed_date": "2022-08-01",
+   "id": "dq-nomad-bridge",
+   "origin": "postmortem",
+   "severity": "critical",
+   "source_url": "https://rekt.news/nomad-rekt/",
+   "split": "held-out",
+   "surface": "web3",
+   "title": "Nomad bridge message validation failure"
+  },
+  {
+   "class": "signature-verification",
+   "disclosed_date": "2022-02-02",
+   "id": "dq-wormhole",
+   "origin": "postmortem",
+   "severity": "critical",
+   "source_url": "https://rekt.news/wormhole-rekt/",
+   "split": "held-out",
+   "surface": "web3",
+   "title": "Wormhole signature verification bypass"
+  },
+  {
+   "class": "key-management",
+   "disclosed_date": "2022-03-29",
+   "id": "dq-ronin",
+   "origin": "postmortem",
+   "severity": "critical",
+   "source_url": "https://rekt.news/ronin-rekt/",
+   "split": "held-out",
+   "surface": "web3",
+   "title": "Ronin validator key compromise"
+  },
+  {
+   "class": "accounting-invariant",
+   "disclosed_date": "2023-03-13",
+   "id": "dq-euler",
+   "origin": "postmortem",
+   "severity": "critical",
+   "source_url": "https://rekt.news/euler-rekt/",
+   "split": "held-out",
+   "surface": "web3",
+   "title": "Euler Finance donation and liquidation flaw"
+  },
+  {
+   "class": "reentrancy",
+   "disclosed_date": "2021-10-27",
+   "id": "dq-cream-reentrancy",
+   "origin": "postmortem",
+   "severity": "critical",
+   "source_url": "https://rekt.news/cream-rekt/",
+   "split": "held-out",
+   "surface": "web3",
+   "title": "Cream Finance reentrancy and oracle manipulation"
+  },
+  {
+   "class": "access-control",
+   "disclosed_date": "2017-11-15",
+   "id": "dq-parity-multisig",
+   "origin": "postmortem",
+   "severity": "critical",
+   "source_url": "https://medium.com/paritytech/a-postmortem-on-the-parity-multi-sig-library-self-destruct-63daca3a4cf7",
+   "split": "held-out",
+   "surface": "web3",
+   "title": "Parity multisig library self-destruct freeze"
+  }
+ ],
+ "note": "Disclosed agent-quality seed pack. Every case is a public disclosure or postmortem with provenance; author-written cases do not belong here. A case enters scoring only through a recorded run; with no runs the benchmark reports NOT RUN. Grow this pack by adding disclosed cases, never by editing ground truth to fit a run."
+}

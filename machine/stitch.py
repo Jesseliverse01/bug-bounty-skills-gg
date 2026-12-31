@@ -272,6 +272,57 @@ LANE_REGISTRY = {
                                      "lessons recall; severity "
                                      "preserved, NOT RUN "
                                      "without records"},
+    "humanize_learn": {"module": "machine/humanize_learn.py",
+                       "phase": "report",
+                       "purpose": "self-learning loop for "
+                                  "humanized drafts: edit, lint "
+                                  "and outcome lessons masked "
+                                  "into a ledger, recall before "
+                                  "the next draft, recurring "
+                                  "lessons promoted as DESIGN.md "
+                                  "proposals, pending excluded "
+                                  "from the denominator"},
+    "agent_quality": {"module": "machine/agent_quality.py",
+                      "phase": "peer-review",
+                      "purpose": "agent quality benchmark on "
+                                 "disclosed cases with "
+                                 "provenance: per-lane "
+                                 "detection proof dupe report "
+                                 "scores, 2-of-3 reliability, "
+                                 "regression quality lock, "
+                                 "same-pack model comparison, "
+                                 "NOT RUN without recorded "
+                                 "runs"},
+    "quality_learn": {"module": "machine/quality_learn.py",
+                      "phase": "peer-review",
+                      "purpose": "self-learning loop over "
+                                 "the agent quality "
+                                 "benchmark: run, lane-gap, "
+                                 "regression-block and "
+                                 "baseline-win lessons "
+                                 "masked into a ledger "
+                                 "outside the repo, recall "
+                                 "ranked by lane weakness "
+                                 "before the next benchmark "
+                                 "or hunt, recurring lessons "
+                                 "promoted as BENCHMARK.md "
+                                 "or DESIGN.md proposals, "
+                                 "pending and NOT RUN "
+                                 "excluded from denominators"},
+    "hunt_value": {"module": "machine/hunt_value.py",
+                   "phase": "hunt",
+                   "purpose": "value wave connective lanes: "
+                              "external Wave 1 Web2 and Web3 "
+                              "tools as scope-gated "
+                              "subprocess lead sources, "
+                              "semantic root-cause dupe, "
+                              "context compaction with "
+                              "pinned scope and NOT RUN, "
+                              "one-page attack surface "
+                              "graph, recorded hunt pipeline "
+                              "stopping at draft, model "
+                              "routing by measured score or "
+                              "labelled default"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

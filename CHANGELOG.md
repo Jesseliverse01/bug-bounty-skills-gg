@@ -6,6 +6,109 @@ checked by release-qa/check.py.
 
 ## [Unreleased]
 
+### Added
+- Value wave, `machine/hunt_value.py`: hands for the gates.
+  Wave 1 external tools (nuclei, subfinder, httpx, katana,
+  ffuf, dalfox, sqlmap, interactsh, foundry, slither,
+  echidna, medusa, heimdall) register with official repo
+  and license as optional scope-gated subprocess lead
+  sources; output normalizes into leads with claimed
+  severity verbatim and a lead is never a finding until
+  the evidence verifier or a fork proof record decides.
+  Semantic root-cause dupe catches reworded duplicates and
+  never auto-skips. Context compaction pins scope,
+  decisions, gaps, NOT RUN, and claimed severity verbatim
+  and counts dropped material, closing the compaction gap
+  named in `QUALITY.md`. One-page attack surface graph
+  with decision trace. Recorded hunt pipeline from
+  precheck to draft, NOT RUN in the denominator, stage
+  records hash-chained outside the repo, no submit stage.
+  Model routing by measured benchmark score when recorded,
+  labelled default-unmeasured until then. Agent quality
+  benchmark regression gate wired into CI through
+  `eval/quality_regression.py` in `tools-ci/run_tests.py`,
+  no workflow edit. Coverage tests added for the thin
+  `egress_guard`, `repro_gate`, and `bug_map` paths. Lab:
+  `labs/value-wave/`. MCP grows to 193 tools, still no
+  submit tool. No recorded model run, fork run, or browser
+  live proof exists yet; those stay NOT RUN.
+- Agent quality standard, `QUALITY.md` at the repo root: one
+  standard covering reasoning, context engineering, harness,
+  evidence grounding, memory, coordination, knowledge base,
+  state, recovery, observability, context capacity, and
+  action limits, each mapped to the machine lane that carries
+  it with NOT RUN gaps named. Evaluation sits inside it as
+  one section, scoring detail stays in `BENCHMARK.md`, which
+  now points back at the standard. README, `AGENTS.md`,
+  `DESIGN.md`, and `machine/README.md` point at it too.
+- Quality self-learning loop, `machine/quality_learn.py`: the
+  benchmark now teaches. Each recorded run becomes masked
+  lessons in an append-only ledger outside the repo (writing a
+  ledger inside the repo is refused): lane gaps and the weakest
+  lane, false positives, severity mismatches with the claim
+  preserved verbatim, lane and composite drops or improvements
+  against the baseline, and regression blocks or passes as
+  learning signals. Recall ranks lessons by lane weakness from
+  the latest scored run before the next benchmark or hunt, and
+  lessons seen three times or more are promoted as
+  `BENCHMARK.md` or `DESIGN.md` proposals for the owner to
+  merge, never auto-applied. Pending and NOT RUN runs are
+  excluded from the learning denominator and a partial run
+  never counts as scored. `BENCHMARK.md` gains the loop
+  section, `DESIGN.md` points at it, lab
+  `labs/quality-learn/`, MCP grows to 184 tools
+  (`quality_learn_record`, `quality_learn_recall`,
+  `quality_learn_promote`, `quality_learn_auto`), still no
+  submit tool. No real model run is recorded yet, so recall
+  stays empty until runs land.
+- Agent quality runner, `machine/quality_runner.py` plus
+  blind prompts `eval/agent-quality/prompts.json`: DeepSeek,
+  Qwen, and HY run the same disclosed pack three times each
+  through OpenAI-compatible endpoints wired by `BENCH_*`
+  env var names only. Detection needs a class match, dupe
+  needs the known-disclosed flag, report needs the humanize
+  lint, and the proof lane stays NOT RUN for text-only runs
+  so composite caps at 0.65 until canary or fork records
+  attach. Missing provider keys block by env var name with
+  no bundle and no score; baseline freezing is owner
+  opt-in. No recorded model runs yet.
+- Agent quality benchmark, `BENCHMARK.md` plus
+  `machine/agent_quality.py`: disclosed cases with provenance
+  only (seed pack `eval/agent-quality/cases.json`, 12 cases,
+  author-written rejected), per-lane detection/proof/dupe/
+  report precision-recall-F1 with NOT RUN kept in the
+  denominator, claimed severity preserved verbatim, 2-of-3
+  reliability on Critical/High, hash-verified baseline and a
+  regression gate that blocks lane, composite, denominator,
+  or NOT RUN drops past tolerance so measured quality cannot
+  slide backwards, and same-pack model comparison with cost
+  and time per solved case. Lab `labs/agent-quality/`, MCP
+  grows to 180 tools (`quality_validate`, `quality_score`,
+  `quality_regression`, `quality_compare`, `quality_auto`),
+  still no submit tool. No recorded runs yet, so the
+  benchmark itself reports NOT RUN until runs land.
+- Humanize self-learning loop, `machine/humanize_learn.py`: every
+  draft cycle feeds a masked append-only ledger. Edits teach
+  which lint patterns keep getting cut and flag protected
+  material that moved, lint runs give the clean rate a
+  denominator, report outcomes teach what triagers accepted or
+  asked more about, with pending excluded from the denominator.
+  Recall ranks lessons before the next draft, lessons seen three
+  times or more are promoted as `DESIGN.md` or lint proposals
+  for the owner to merge, never auto-applied. `DESIGN.md` gains
+  the loop section, lab `labs/humanize-learn/`, MCP grows to
+  175 tools (`humanize_record_edit`, `humanize_record_outcome`,
+  `humanize_recall`, `humanize_auto`), still no submit tool.
+- `DESIGN.md` at the repo root: the draft writing design built
+  on the humanizer skill already in the repo
+  (`skills/curated/humanizer/`, v5.0.2). Protected material
+  copied verbatim (code, numbers, quotations, claimed severity),
+  finding report shape matching `machine/human_report.py`,
+  patterns to cut, the six-step pass, Indonesian draft rules,
+  and `machine/ai_slop_lint.py` as a gate with a NOT RUN
+  denominator. `AGENTS.md` points at it. The file passes its own
+  lint.
+
 ### Changed
 - `AGENTS.md` now spells out the hunt pipeline in one breath
   (pre-hunt dupe gate to draft report, skipped stage labelled

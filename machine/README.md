@@ -707,6 +707,103 @@ ranks masked lessons against the observed surface. Lab:
 `sandbox_command_check`, `lesson_mask`, `lesson_recall`,
 `evidence_auto`. MCP grows to 171 tools, still no submit tool.
 
+## Humanize self-learning loop
+
+`humanize_learn.py` closes the loop under `DESIGN.md`. Edits,
+lint runs, and report outcomes feed a masked append-only ledger:
+patterns an edit removed become lessons, protected material that
+moved becomes a warning, lint clean rate gets a denominator, and
+outcomes teach what triagers accepted, with pending excluded
+from the decided denominator. Recall ranks lessons before the
+next draft; lessons seen three times or more are promoted as
+`DESIGN.md` or lint proposals for the owner to merge, never
+auto-applied. Lessons still carrying a secret pattern after
+masking are refused. Lab: `labs/humanize-learn/`. MCP:
+`humanize_record_edit`, `humanize_record_outcome`,
+`humanize_recall`, `humanize_auto`. MCP grows to 175 tools,
+still no submit tool.
+
+## Agent quality benchmark
+
+`agent_quality.py` is the evaluation layer under
+`QUALITY.md`, with scoring detail in `BENCHMARK.md`: disclosed cases with provenance only
+(`eval/agent-quality/cases.json`, 12 seed cases), per-lane
+detection/proof/dupe/report precision-recall-F1 over an
+explicit denominator, NOT RUN cases staying in that
+denominator, claimed severity preserved verbatim, 2-of-3
+reliability on Critical/High, a hash-verified baseline with a
+regression gate that blocks any lane, composite, denominator,
+or NOT RUN drop past tolerance, and same-pack model
+comparison with cost and time per solved case. No recorded
+runs means NOT RUN, never a score. Lab: `labs/agent-quality/`.
+MCP: `quality_validate`, `quality_score`,
+`quality_regression`, `quality_compare`, `quality_auto`.
+MCP grows to 180 tools, still no submit tool.
+`quality_runner.py` produces the recorded runs: DeepSeek,
+Qwen, and HY wired by `BENCH_*` env var names only, blind
+prompts from `eval/agent-quality/prompts.json`, three runs
+per model, class-alias detection grading, dupe flag, and
+the humanize lint as the report gate. Text-only runs score
+the proof lane as NOT RUN and cap composite at 0.65; no
+key in env means blocked by missing env var name, no
+bundle, no score. Baseline freezing is owner opt-in.
+
+## Quality self-learning loop
+
+`quality_learn.py` connects the benchmark to the self-learning
+loop in `QUALITY.md`. Each recorded run becomes masked lessons in an
+append-only ledger outside the repo: lane gaps and the weakest
+lane, false positives, severity mismatches with the claim
+preserved verbatim, lane and composite drops or improvements
+against the baseline, and regression blocks or passes as
+learning signals. Recall ranks lessons by lane weakness from
+the latest scored run before the next benchmark or hunt.
+Lessons seen three times or more are promoted as `BENCHMARK.md`
+or `DESIGN.md` proposals for the owner to merge, never
+auto-applied. Pending and NOT RUN runs are excluded from the
+learning denominator, and a partial run never counts as
+scored. Lessons still carrying a secret pattern after masking
+are refused. Lab: `labs/quality-learn/`. MCP:
+`quality_learn_record`, `quality_learn_recall`,
+`quality_learn_promote`, `quality_learn_auto`. MCP grows to
+184 tools, still no submit tool.
+
+## Value wave: hands for the gates
+
+`hunt_value.py` connects the machine to real surfaces
+without weakening a gate. Wave 1 external tools (nuclei,
+subfinder, httpx, katana, ffuf, dalfox, sqlmap, interactsh,
+foundry, slither, echidna, medusa, heimdall) register with
+their official repo and license as optional subprocesses;
+GPL and AGPL tools stay subprocess-only and their code is
+never copied in. A plan is argv only, the target host must
+sit inside the named scope, and running still needs the
+sandbox plan. Output normalizes into leads with claimed
+severity verbatim; a lead is never a finding until the
+evidence verifier or a fork proof record decides. Semantic
+root-cause dupe fingerprints bug class, sink, and
+precondition after synonym canonicalization, so reworded
+duplicates match and related records mean hunt to
+differentiate, never auto-skip. Context compaction pins
+scope, decisions, gaps, NOT RUN, and claimed severity
+verbatim and counts what it drops. The attack surface graph
+fits hosts, endpoints, lanes tried and open, leads with
+proof status, and the decision trace on one page. The
+recorded hunt pipeline runs precheck to draft with NOT RUN
+kept in the denominator, stage records hash-chained in a
+ledger outside the repo, and no submit stage at all. Model
+routing writes the lane defaults down (DeepSeek brain, Qwen
+swarm volume, HY frontend) and replaces them with measured
+benchmark scores when a recorded run supplies them; until
+then the basis reads default-unmeasured. Lab:
+`labs/value-wave/`. The agent quality benchmark regression
+gate runs in CI through `eval/quality_regression.py` in
+`tools-ci/run_tests.py`. MCP: `value_tools`,
+`value_tool_plan`, `value_normalize`, `value_dupe`,
+`value_compact`, `value_graph`, `value_pipeline`,
+`value_route`, `value_auto`. MCP grows to 193 tools, still
+no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

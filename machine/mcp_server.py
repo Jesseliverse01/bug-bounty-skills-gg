@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ad_protocol_audit  # noqa: E402
+import agent_quality  # noqa: E402
 import approval_replay  # noqa: E402
 import artex_delta as delta  # noqa: E402
 import attack_path  # noqa: E402
@@ -37,7 +38,9 @@ import fp_taxonomy  # noqa: E402
 import fuzz_pipeline  # noqa: E402
 import har_client  # noqa: E402
 import honesty_gate  # noqa: E402
+import humanize_learn  # noqa: E402
 import hunt as hunt_mod  # noqa: E402
+import hunt_value  # noqa: E402
 import idor as idor_mod  # noqa: E402
 import l1_node_audit  # noqa: E402
 import multi_model_review  # noqa: E402
@@ -49,6 +52,7 @@ import priority_updates  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
+import quality_learn  # noqa: E402
 import quantum_audit  # noqa: E402
 import quantum_proof  # noqa: E402
 import quantum_recall  # noqa: E402
@@ -505,6 +509,71 @@ TOOLS = {
         a.get("lessons"), a.get("surface", "")), []),
     "evidence_auto": (lambda a: evidence_verifier.auto_pipeline(
         a.get("bundle")), []),
+    "humanize_record_edit": (lambda a: humanize_learn.record_edit(
+        a["ledger"], a.get("before", ""), a.get("after", ""),
+        a.get("context", "")), ["ledger"]),
+    "humanize_record_outcome": (lambda a:
+        humanize_learn.record_outcome(
+            a["ledger"], a.get("draft", ""), a["outcome"],
+            a.get("feedback", ""), a.get("context", "")),
+        ["ledger", "outcome"]),
+    "humanize_recall": (lambda a: humanize_learn.recall(
+        a["ledger"], a.get("context", "")), ["ledger"]),
+    "humanize_auto": (lambda a: humanize_learn.auto_pipeline(
+        a.get("bundle")), []),
+    "quality_validate": (lambda a:
+        agent_quality.validate_cases(a.get("cases")), []),
+    "quality_score": (lambda a: agent_quality.score_run(
+        a.get("cases"), a.get("run")), []),
+    "quality_regression": (lambda a:
+        agent_quality.regression_gate(
+            a.get("baseline"), a.get("current"),
+            a.get("tolerance", agent_quality.DEFAULT_TOLERANCE)),
+        []),
+    "quality_compare": (lambda a: agent_quality.model_compare(
+        a.get("cases"), a.get("runs_by_model")), []),
+    "quality_auto": (lambda a: agent_quality.auto_pipeline(
+        a.get("bundle")), []),
+    "quality_learn_record": (lambda a:
+        quality_learn.record_run(
+            a["ledger"], a.get("cases"), a.get("run"),
+            a.get("score"), a.get("baseline"), a.get("gate"),
+            a.get("context", ""),
+            a.get("tolerance",
+                  agent_quality.DEFAULT_TOLERANCE)),
+        ["ledger"]),
+    "quality_learn_recall": (lambda a: quality_learn.recall(
+        a["ledger"], a.get("context", ""), a.get("lanes")),
+        ["ledger"]),
+    "quality_learn_promote": (lambda a:
+        quality_learn.promote(a["ledger"]), ["ledger"]),
+    "quality_learn_auto": (lambda a:
+        quality_learn.auto_pipeline(a.get("bundle")), []),
+    "value_tools": (lambda a:
+        hunt_value.tool_catalog(a.get("lane")), []),
+    "value_tool_plan": (lambda a:
+        hunt_value.tool_plan(a["tool"], a["target"],
+                             a.get("scope_hosts")),
+        ["tool", "target"]),
+    "value_normalize": (lambda a:
+        hunt_value.normalize_leads(a["tool"],
+                                   a.get("records")),
+        ["tool"]),
+    "value_dupe": (lambda a:
+        hunt_value.semantic_dupe(a.get("candidate"),
+                                 a.get("corpus")), []),
+    "value_compact": (lambda a:
+        hunt_value.compact_context(
+            a.get("events"), a.get("budget_chars", 4000)), []),
+    "value_graph": (lambda a:
+        hunt_value.surface_graph(a.get("surface")), []),
+    "value_pipeline": (lambda a:
+        hunt_value.recorded_pipeline(a.get("bundle")), []),
+    "value_route": (lambda a:
+        hunt_value.model_route(a["lane"], a.get("scores")),
+        ["lane"]),
+    "value_auto": (lambda a:
+        hunt_value.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

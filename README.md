@@ -177,5 +177,13 @@ dump proves you should not have been trusted with the finding.
 The agent prepares. A human decides what gets submitted and submits
 it. That line stays.
 
+Agent quality has one standard, `QUALITY.md`: reasoning, context,
+harness, evidence, memory, coordination, recovery, access limits,
+and a self-learning loop that learns from corrections, triage
+outcomes, and measured runs. Evaluation sits inside it as one
+section, with scoring detail in `BENCHMARK.md` and draft writing
+in `DESIGN.md`. No recorded model run exists yet, so per-lane
+scores read NOT RUN until one lands.
+
 Skills keep their upstream licenses, listed in `LICENSES.md` and in
 each group. My own writing here is MIT.
