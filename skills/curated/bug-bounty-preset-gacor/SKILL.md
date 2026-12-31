@@ -27,7 +27,7 @@ in `machine/hunt.py` and `machine/stitch.py`, not in memory.
 ## Always-on core (15)
 
 1. `hunt-orchestrator` for phase gates, budgets, coverage, and resume state.
-2. `cbh-bug-bounty` for the master hunting workflow and mindset.
+2. `bug-bounty` for the master hunting workflow and mindset.
 3. `cbh-hunt-dispatch` to route a surface to the right hunt skill.
 4. `cbh-recon-scope-triage` for scope checks and target scoring.
 5. `bug-bounty-hunting-checklist` so no class is silently skipped.
@@ -162,6 +162,9 @@ Load `cbh-web2-recon`, `subdomain-permutation-recon`, `shuffledns`,
 `cbh-hunt-subdomain`, `johnwick`, `cbh-hunt-spa-api`,
 `cbh-hunt-shadow-api`, `artex-api-recon`, `pii-hunter`,
 `recon-accuracy-quality`, and `asset-relatedness-triage`.
+For breadth-first event-graph recon when scanners are allowed, load
+`artex-bbot-recon` (bbot v3.0.2 at /usr/local/bin/bbot; passive mode
+only when the program bans active scanning).
 
 Rank live hosts by interest, with staging, dev, internal, admin, and API
 surface first. Harvest JS endpoints, hidden and legacy APIs, exposed logs,
@@ -297,6 +300,20 @@ redacted output. Mobile programs load `mobile-deep-audit` and
 `mobile-mastg-checklist`. Wallet, extension, and snap targets load
 `browser-wallet-extension`. AD, wireless, and privilege escalation
 surfaces route to `skills/zazy-picks/` by topic.
+
+ARTEX-derived lanes (23 skills under `skills/artex/`, artex-* prefix) fill
+the breadth gap: `artex-api-security` for BOLA/BFLA/JWT/OAuth/GraphQL,
+`artex-scopesentry` for scope triage, `artex-finding-evidence` for the
+proof bundle shape, `artex-nuclei-scan` for template-driven lead capture,
+`artex-playwright-cli` for browser flows, `artex-greybox-source` and
+`artex-codeaudit` for white-box source review, `artex-gsc-sast` for static
+scan triage, `artex-electron-fuses` for Electron apps, `artex-homoglyph`
+for IDN/brand-impersonation surface, `artex-third-party-code-review` for
+dependency review. Cloud/K8s and AD: `artex-cloud-k8s-audit`,
+`artex-ad-network-audit`. Android: `artex-android-device`,
+`artex-android-surface`. RE/binary: `artex-binary-security-review`,
+`artex-edr-bypass-re`, `artex-ghidra`, `artex-rea`. AI/agent:
+`artex-ai-app-security`.
 
 ## Web3 hunting
 

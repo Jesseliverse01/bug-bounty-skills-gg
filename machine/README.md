@@ -22,6 +22,116 @@ cache inside the workspace, because compiling httpx, nuclei, and
 katana died with "no space left on device" when the cache sat in a
 small `/tmp`.
 
+## Module index
+
+Every module in `machine/`, one line each. A section above
+explains the ones with a gate in the pipeline; this is the
+complete list so nothing is undocumented.
+
+- `ad_protocol_audit.py` — AD and Windows protocol audit: detection only.
+- `agent_guard.py` — Agent guard lanes: decoys, config fingerprints, intercepts.
+- `agent_quality.py` — Agent quality benchmark: disclosed cases, honest scores, no quality drop allowed through the regression gate.
+- `ai_slop_lint.py` — AI-slop lint for report prose.
+- `apimap.py` — apimap.py - endpoint x method x parameter matrix from an API spec.
+- `approval_replay.py` — Approval gate and task replay for consequential actions.
+- `archive_fork_probe.py` — Probe free public Ethereum RPC endpoints for archive access.
+- `artex_bridge.py` — ARTEX bridge: talk to a self-hosted ARTEX instance over its REST API.
+- `artex_delta.py` — ARTEX-class deltas, own-written.
+- `attack-graph.py` — Attack graph store: Goal -> Intent -> Fact/Finding -> Asset, in one JSON file.
+- `attack_path.py` — Attack path labels: Possible vs Evidence-Backed.
+- `auditor_trio.py` — Auditor trio: graph hypotheses, phase PoC gate, dual converge.
+- `auth_hardening.py` — Auth-lane hardening: adaptive rate limiting + session health.
+- `auto_machine.py` — Auto machine core: one orchestration layer over the hunt tools.
+- `autonomous.py` — Autonomous pentest engine: goal -> intent -> fact -> finding.
+- `benchmark_lab.py` — Public benchmark lab runner with an honest denominator.
+- `blitzstrike_filter.py` — Post-filter for BlitzStrike output: fewer require() false positives, plus the JavaScript SQLi string-concatenation cases it misses.
+- `browser_agent.py` — Autonomous browser-agent lane, Playwright pattern, own-written.
+- `budget_governor.py` — Budget governor: caps a hunt can actually feel.
+- `bug_map.py` — Bug home map plus pre-hunt duplicate gate.
+- `chain_plan.py` — Chain planning, tech fingerprint routing, and CVE enrichment.
+- `checkpoint.py` — Per-phase hunt checkpoints: die mid-hunt, resume where you fell.
+- `cross_protocol.py` — Cross-protocol chain modeling.
+- `cve_intel.py` — CVE intelligence lane: known-vuln verdicts before deep hunting.
+- `daemon.py` — vulnexgg daemon: queue, inbox trigger, resumable stages.
+- `dashboard.py` — One-page local dashboard.
+- `decompiler_lane.py` — Optional EVM decompiler lane.
+- `deep_crawl.py` — Authenticated crawl of a single-page app, with the parts a plain link crawler cannot see.
+- `defender_shield.py` — Defender shield: fingerprint, decoys, detection rules.
+- `dns_health.py` — DNS egress health check with a DoH fallback resolver.
+- `dupe_predict.py` — Dupe prediction with local semantic scoring, stdlib only, offline.
+- `egress_guard.py` — Egress containment: resolve-once dial guard anti DNS-rebinding.
+- `episodic_memory.py` — Episodic per-target memory across hunts.
+- `evidence.py` — Evidence packager: turn a recon run folder (or findings JSON) into one evidence folder per finding, with secrets redacted.
+- `evidence_media.py` — Capture screenshot and video evidence for one in-scope page.
+- `evidence_verifier.py` — Evidence verifier, OS sandbox scope, masked lessons.
+- `evm_quantum.py` — EVM post-quantum vault audit extension.
+- `fetch_bitsec_corpus.py` — Fetch the pinned Bitsec / Dickson Wu Web3 audit corpus release.
+- `foreign_benchmark.py` — Periodic foreign benchmark: DeFiHackLabs recall + Bitsec recall.
+- `foreign_eval.py` — Foreign eval runner: measured checks against foreign-style targets.
+- `fp_taxonomy.py` — False-positive taxonomy: every FP becomes a validation rule.
+- `fuzz_pipeline.py` — Browser/native fuzzing pipeline: stage state machine + crash triage.
+- `har_client.py` — HAR traffic to a typed API client, plus IDOR/auth test plans.
+- `honesty_gate.py` — Coverage honesty gate: every planned lane gets a label, or the report is not ready.
+- `human_report.py` — Engineer-to-engineer finding report, humanized by construction.
+- `humanize_learn.py` — Self-learning loop for humanized draft writing.
+- `hunt.py` — Hunt orchestrator: one state machine from scope to retest.
+- `hunt_value.py` — Value wave lanes that connect the machine to real surfaces.
+- `hypothesis.py` — Hypothesis engine: rank Critical/High candidates from surface facts.
+- `idor.py` — IDOR candidate checker: replay URLs as attacker / victim / no-auth.
+- `interactsh-poll.py` — interactsh-poll.py - run interactsh-client for a bounded time.
+- `jsast.py` — Pull hidden endpoints out of an obfuscated JS bundle.
+- `jsmine.py` — jsmine.py - mine API endpoints and (redacted) secrets from JS files.
+- `knowledge_rag.py` — Local knowledge index over skills and the dupe corpus.
+- `l1_node_audit.py` — L1 node consensus audit lane, deterministic and local.
+- `manifest.py` — Version pinning and retest lifecycle for a hunt.
+- `mcp_server.py` — vulnexgg MCP server over stdio.
+- `multi_model_review.py` — Multi-model peer review: disagreement is the signal.
+- `observability.py` — Structured logging and run metrics for the daemon and autonomous loop.
+- `opplan.py` — OPPLAN, fresh-context dispatch, model tiers, defend loop.
+- `oracle_sim.py` — TWAP and multi-source oracle manipulation simulation.
+- `origin_waf.py` — Fingerprint the WAF/CDN in front of a target and rank origin leads.
+- `outcome_ledger.py` — Outcome ledger: triage results feed back into hypothesis ranking.
+- `packet_recorder.py` — Packet recorder for your own test traffic.
+- `peer_review.py` — Adversarial peer review: try to kill a finding before triage does.
+- `platform_dedup.py` — Check a draft finding against what a platform already knows.
+- `priority_updates.py` — Six priority updates: proof, benchmark, harness, corpus, browser isolation, and real-outcome ledger.
+- `privacy_gateway.py` — Privacy gateway: tokenize identifiers before a cloud model.
+- `privy_wallet.py` — Privy connect-wallet lane for own test accounts.
+- `probe.py` — Fenced probe gateway: the one way out to a target.
+- `program_trust.py` — Program trust scorer: will this bounty program actually pay?
+- `proof_capsule.py` — Proof capsules and machine oracles.
+- `provision_accounts.py` — Provision two lawful test accounts for an in-scope bug bounty hunt.
+- `provision_adapters.py` — Signup adapters that sit next to provision_accounts.py.
+- `quality_learn.py` — Self-learning loop for agent quality.
+- `quality_runner.py` — Run the agent-quality pack against real models, honestly.
+- `quantum_audit.py` — Quantum security audit machine: callable, not just readable.
+- `quantum_proof.py` — Quantum proof stage: potential finding -> proven, or it stays potential.
+- `quantum_recall.py` — Automation recall for quantum vault audits.
+- `quantum_system.py` — Quantum audit system: orchestration over the recall entry.
+- `race.py` — Race-condition checker: fire N parallel requests at one explicit URL.
+- `report.py` — Build REPORT.md from one recon/hunt run folder.
+- `repro_gate.py` — Independent reproduction gate plus source-bound resume labels.
+- `repro_runner.py` — Re-run a recorded PoC command and compare it against its hashes.
+- `sandbox_postexploit.py` — Post-exploit sandbox lane: detection and hardening checks.
+- `sc_ci.py` — Smart-contract CI template and analyzer report normalizer.
+- `sc_decision_tree.py` — Smart-contract audit decision tree, enforced as a checklist.
+- `sc_profiler.py` — Smart-contract triage profiler, deterministic, no ML.
+- `scopeguard.py` — scopeguard -- strict, fail-closed scope validation for hunt targets.
+- `self_fingerprint.py` — Self-fingerprint check: what your own traffic tells defenders.
+- `self_learn.py` — Self-learning loop over the gg vuln-vs-safe eval.
+- `skill_scan.py` — Static SkillSpector scan of the curated skills, with baseline.
+- `slim_profile_check.py` — Profile contract for machine/install.sh: slim (default) vs full.
+- `stitch.py` — Stitching layer: the seams between components, enforced in code.
+- `submission_tracker.py` — Submission tracker: deadlines and follow-ups, never auto-submit.
+- `swarm_scheduler.py` — Stigmergic swarm scheduler over the hunt blackboard.
+- `tool_governance.py` — Governed tool execution, output sanitization, installer care.
+- `traffic_native.py` — Traffic-native session graph, rules-as-data, remote nodes.
+- `validation_gate.py` — Validation gate: a finding does not enter REPORT.md on a hunch.
+- `vault.py` — Evidence vault: write-once capture with SHA-256 manifest + verify.
+- `vulnexgg_cli.py` — vulnexgg one-command entry point.
+- `web_critical.py` — Web critical lanes: RCE, SSRF, cache, smuggling, auth, prototype.
+- `whitebox_run.py` — Whitebox run state machine with enforced coverage decisions.
+
 ## Recon pipeline
 
 ```bash
@@ -858,7 +968,7 @@ shell command strings are refused. Nothing here dials a network,
 executes an artifact, installs a tool, or starts a server.
 Lab: `labs/agent-guard/`. MCP: `guard_decoy`, `guard_decoy_tree`,
 `guard_fingerprint`, `guard_intercept`, `guard_presets`,
-`guard_preset_validate`, `guard_auto`. MCP grows to 205 tools,
+`guard_preset_validate`, `guard_auto`. MCP grows to 222 tools,
 still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
@@ -955,6 +1065,25 @@ vulnexgg delta triage findings.json
 
 MCP clients get `ingest_scan`, `repeater`, `auth_matrix`,
 `finding_triage`, and `coverage_frontier` tools.
+
+`artex_bridge.py` is a thin REST client for a self-hosted ARTEX
+instance (BaaRai/ARTEX). It does not vendor ARTEX and adds no
+dependency: it reads findings, coverage, frontier and the report from
+a running panel, and can start a finding retest, so a hunt can reuse an
+ARTEX deployment the operator already has. Configuration is by env var
+name only (`ARTEX_URL`, `ARTEX_TOKEN`); write calls also need
+recorded owner approval (`ARTEX_WRITE_OK=1`) and are blocked
+without it. With either connection value missing every call
+answers `{"ok": false, "reason": "artex not configured"}` instead of
+guessing. `import` converts ARTEX findings into vulnexgg leads with proof
+NOT RUN and claimed severity verbatim, in the finding
+list shape, but they enter as leads only: `validation_gate` and
+`peer_review` still decide. MCP tools: `artex_status`, `artex_companies`, `artex_tasks`, `artex_task`,
+`artex_create_task`, `artex_findings`, `artex_finding`, `artex_poc_bundle`,
+`artex_coverage`, `artex_frontier`, `artex_egress`, `artex_report`,
+`artex_retests`, `artex_active_retests`, `artex_retest`, `artex_set_status`,
+`artex_import_findings` (17 tools, mirroring the 16 in ARTEX's own MCP server
+plus the lead import).
 
 ## Whitebox coverage, privacy gateway, signed RoE, sandbox lane
 

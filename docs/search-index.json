@@ -7,6 +7,20 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/agentic-app-audit/SKILL.md"
  },
  {
+  "name": "agentic-cicd-security",
+  "description": "CI/CD pipeline security hunting \u2014 GitHub Actions workflow injection, secret exfiltration, self-hosted runner poisoning, dependency confusion, OIDC token theft, and supply chain attacks. Covers sisakulint scanning, manual workflow analysis, and chaining CI/CD bugs into critical findings. Use when a target has public repos, GitHub Actions, CircleCI, Jenkins, or GitLab CI.",
+  "group": "agentic-bug-hunter",
+  "path": "skills/agentic-bug-hunter/agentic-cicd-security/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/agentic-cicd-security/SKILL.md"
+ },
+ {
+  "name": "agentic-overview",
+  "description": "AwareXone Agentic-Bug-Hunter skills: full bug bounty hunting workflow (Web2 + Web3): recon, vuln classes, bug chaining, triage/validation, report writing, LLM red-teaming, token audits, and more. Use when Jesse asks about Agentic-Bug-Hunter, bug bounty hunting, or wants to hunt/audit a target.",
+  "group": "agentic-bug-hunter",
+  "path": "skills/agentic-bug-hunter/agentic-overview/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/agentic-overview/SKILL.md"
+ },
+ {
   "name": "argus",
   "description": "Argus \u2014 the all-seeing scanner suite. Six automated scanners for high-value web + LLM bug classes \u2014 CORS misconfiguration (origin reflection / null / credentialed read), CRLF & host-header injection, NoSQL injection (operator auth-bypass / $where blind), JWT attacks (alg:none / RS256\u2192HS256 confusion / secret crack), out-of-band confirmation of blind SSRF/XXE/SQLi/RCE/Log4Shell via interactsh, and an LLM red-team corpus (prompt-injection / jailbreak / system-prompt leak / exfil / indirect injection). Use when a target exposes a JSON API, a login endpoint, JWT auth, a parameter that might reach the server, a chatbot/agent, or any endpoint suspected of a blind/out-of-band bug.",
   "group": "agentic-bug-hunter",
@@ -14,7 +28,7 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/argus/SKILL.md"
  },
  {
-  "name": "bb-methodology",
+  "name": "agentic-bb-methodology",
   "description": "Use at the START of any bug bounty hunting session, when switching targets, or when feeling lost about what to do next. Master orchestrator that combines the 5-phase non-linear hunting workflow with the critical thinking framework (developer psychology, anomaly detection, What-If experiments). Routes to all other skills based on current hunting phase. Also use when asking \"what should I do next\" or \"where am I in the process.",
   "group": "agentic-bug-hunter",
   "path": "skills/agentic-bug-hunter/bb-methodology/SKILL.md",
@@ -33,20 +47,6 @@
   "group": "agentic-bug-hunter",
   "path": "skills/agentic-bug-hunter/bug-chaining/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/bug-chaining/SKILL.md"
- },
- {
-  "name": "bugcrowd-reporting",
-  "description": "Bugcrowd-specific reporting tactics complementing report-writing: VRT category search-and-fallback strategy when no exact match exists, manual severity override when VRT defaults underrate impact, severity-request paragraph as first body section, OOS-clause rebuttal templates (rate limiting on auth-flow endpoints, debug-info framing, user-enumeration with sensitive PII, theoretical-issue counter), chained-finding cross-reference patterns, target selection for QA-vs-prod programs, researcher-side hygiene (Bugcrowdninja email alias, account state restoration, friendly-tester posture). Use when filing a Bugcrowd submission, when VRT default seems wrong, when triager closes as OOS or downgrades severity, when chaining linked submissions, or when scope distinguishes production from QA. Pairs with report-writing and triage-validation.",
-  "group": "agentic-bug-hunter",
-  "path": "skills/agentic-bug-hunter/bugcrowd-reporting/SKILL.md",
-  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/bugcrowd-reporting/SKILL.md"
- },
- {
-  "name": "cicd-security",
-  "description": "CI/CD pipeline security hunting \u2014 GitHub Actions workflow injection, secret exfiltration, self-hosted runner poisoning, dependency confusion, OIDC token theft, and supply chain attacks. Covers sisakulint scanning, manual workflow analysis, and chaining CI/CD bugs into critical findings. Use when a target has public repos, GitHub Actions, CircleCI, Jenkins, or GitLab CI.",
-  "group": "agentic-bug-hunter",
-  "path": "skills/agentic-bug-hunter/cicd-security/SKILL.md",
-  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/cicd-security/SKILL.md"
  },
  {
   "name": "client-reverse",
@@ -105,7 +105,7 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/mcp-server-audit/SKILL.md"
  },
  {
-  "name": "meme-coin-audit",
+  "name": "agentic-meme-coin-audit",
   "description": "Meme coin and token security audit \u2014 rug pull detection (honeypot, hidden mint, fee manipulation, LP lock bypass), Solana SPL token analysis (freeze authority, mint authority, metadata mutability), Token-2022 extension risks (transfer hooks, permanent delegate), DEX liquidity pool attacks (sandwich amplification, LP drain, bonding curve exploits), pump.fun/Raydium/Jupiter integration risks, token_scanner.py automation, and real exploit examples from 2024-2025. Use for any token audit, rug pull assessment, meme coin security review, or pre-investment due diligence.",
   "group": "agentic-bug-hunter",
   "path": "skills/agentic-bug-hunter/meme-coin-audit/SKILL.md",
@@ -126,25 +126,11 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/omni-killchain/SKILL.md"
  },
  {
-  "name": "agentic-bug-hunter",
-  "description": "AwareXone Agentic-Bug-Hunter skills: full bug bounty hunting workflow (Web2 + Web3): recon, vuln classes, bug chaining, triage/validation, report writing, LLM red-teaming, token audits, and more. Use when Jesse asks about Agentic-Bug-Hunter, bug bounty hunting, or wants to hunt/audit a target.",
-  "group": "agentic-bug-hunter",
-  "path": "skills/agentic-bug-hunter/overview/SKILL.md",
-  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/overview/SKILL.md"
- },
- {
   "name": "pii-hunter",
   "description": ">",
   "group": "agentic-bug-hunter",
   "path": "skills/agentic-bug-hunter/pii-hunter/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/pii-hunter/SKILL.md"
- },
- {
-  "name": "report-writing",
-  "description": "Bug bounty report writing for H1/Bugcrowd/Intigriti/Immunefi \u2014 report templates, human tone guidelines, impact-first writing, CVSS 3.1 scoring, title formula, impact statement formula, severity decision guide, downgrade counters, pre-submit checklist. Use after validating a finding and before submitting. Never use \"could potentially\" \u2014 prove it or don't report.",
-  "group": "agentic-bug-hunter",
-  "path": "skills/agentic-bug-hunter/report-writing/SKILL.md",
-  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/report-writing/SKILL.md"
  },
  {
   "name": "security-arsenal",
@@ -154,7 +140,7 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/security-arsenal/SKILL.md"
  },
  {
-  "name": "triage-validation",
+  "name": "agentic-triage-validation",
   "description": "Finding validation before writing any report \u2014 7-Question Gate (all 7 questions), 4 pre-submission gates, always-rejected list, conditionally valid with chain table, CVSS 3.1 quick reference, severity decision guide, report title formula, 60-second pre-submit checklist. Use BEFORE writing any report. One wrong answer = kill the finding and move on. Saves N/A ratio.",
   "group": "agentic-bug-hunter",
   "path": "skills/agentic-bug-hunter/triage-validation/SKILL.md",
@@ -173,13 +159,6 @@
   "group": "agentic-bug-hunter",
   "path": "skills/agentic-bug-hunter/web2-vuln-classes/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/web2-vuln-classes/SKILL.md"
- },
- {
-  "name": "web3-audit",
-  "description": "Smart contract security audit \u2014 10 DeFi bug classes (accounting desync, access control, incomplete path, off-by-one, oracle, ERC4626, reentrancy, flash loan, signature replay, proxy), pre-dive kill signals (TVL < $500K etc), Foundry PoC template, grep patterns for each class, and real Immunefi paid examples. Use for any Solidity/Rust contract audit or when deciding whether a DeFi target is worth hunting.",
-  "group": "agentic-bug-hunter",
-  "path": "skills/agentic-bug-hunter/web3-audit/SKILL.md",
-  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/agentic-bug-hunter/web3-audit/SKILL.md"
  },
  {
   "name": "abusing-shadow-credentials-for-privesc",
@@ -623,6 +602,41 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/anthropic-picks/testing-websocket-api-security/SKILL.md"
  },
  {
+  "name": "ad-network-audit",
+  "description": "Invoke this skill when the task is an authorized audit of Active Directory or of internal network segmentation: inventory of SMB, LDAP, Kerberos and WinRM services, SMB and LDAP signing, anonymous sessions, share permissions, Kerberos delegation and weak service accounts, domain trusts, and the boundaries between network segments.",
+  "group": "artex",
+  "path": "skills/artex/artex-ad-network-audit/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-ad-network-audit/SKILL.md"
+ },
+ {
+  "name": "ai-app-security",
+  "description": "Invoke this skill when the task is authorized offensive testing of AI-enabled web applications: LLM chat/assistant endpoints, RAG knowledge bases, agentic tool-use workflows, and MCP (Model Context Protocol) servers (OWASP LLM Top 10, indirect prompt injection, cross-tenant RAG leakage, tool abuse, and OOB exfiltration verification).",
+  "group": "artex",
+  "path": "skills/artex/artex-ai-app-security/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-ai-app-security/SKILL.md"
+ },
+ {
+  "name": "android-device",
+  "description": "Device procedures for the android_apk workflow on an authorized Android target: launch exported activities, services and receivers, deliver deep links and intent extras, query content providers, read logcat, inspect app storage and shared preferences, and capture app traffic when the build trusts user certificates or is a debug build. Invoke after android-surface has seeded the coverage frontier and the task has a device, to close the device-required cells with evidence. TLS pinning and root or emulator detection are recorded as observed controls, never bypassed.",
+  "group": "artex",
+  "path": "skills/artex/artex-android-device/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-android-device/SKILL.md"
+ },
+ {
+  "name": "android-surface",
+  "description": "Deterministic static surface extraction for an Android APK from an authorized target: manifest components (activities, services, receivers, providers), exported flags, intent filters and deep links, permissions, network security config, embedded hosts/URLs/secrets and native libraries, without running the app or using the network. Invoke when a task has an APK artifact and needs its attack surface enumerated or an Android testing plan.",
+  "group": "artex",
+  "path": "skills/artex/artex-android-surface/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-android-surface/SKILL.md"
+ },
+ {
+  "name": "artex-api-recon",
+  "description": "Invoke this skill when collecting a website's API endpoints.",
+  "group": "artex",
+  "path": "skills/artex/artex-api-recon/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-api-recon/SKILL.md"
+ },
+ {
   "name": "api-security",
   "description": "Invoke this skill when the task is authorized offensive testing of a REST, GraphQL, WebSocket, or SOAP API beyond recon: authentication and authorization flaws (BOLA, IDOR, BFLA), JWT and OAuth weaknesses, GraphQL-specific abuse, input validation, business logic, rate-limit trust confusion, and excessive data exposure.",
   "group": "artex",
@@ -637,6 +651,20 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-bbot-recon/SKILL.md"
  },
  {
+  "name": "binary-security-review",
+  "description": "Invoke this skill when the task is an authorized security review of a compiled program or library: compiler hardening (PIE, NX, RELRO, stack canaries, FORTIFY, CFG), static and dynamic analysis method, memory safety and input parsing weaknesses, and reproducible proof of a defect. Use ghidra or rea for the analysis itself.",
+  "group": "artex",
+  "path": "skills/artex/artex-binary-security-review/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-binary-security-review/SKILL.md"
+ },
+ {
+  "name": "cloud-k8s-audit",
+  "description": "Invoke this skill when the task is an authorized configuration audit of Kubernetes, containers or a cloud account: RBAC and least privilege, exposure of Secrets, ConfigMaps and the API server, pod and container posture (capabilities, hostPath, mounted sockets, seccomp, AppArmor), network policies, and cloud metadata service settings (IMDSv1 or IMDSv2).",
+  "group": "artex",
+  "path": "skills/artex/artex-cloud-k8s-audit/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-cloud-k8s-audit/SKILL.md"
+ },
+ {
   "name": "codeaudit",
   "description": "Invoke this skill when the task is a white-box audit of source code the operator provided or fetched (a plugin, an application, a repository). Attacker-first forward analysis from every user-controllable input to dangerous sinks, adversarial verification, PoC with measured impact.",
   "group": "artex",
@@ -644,11 +672,95 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-codeaudit/SKILL.md"
  },
  {
+  "name": "edr-bypass-re",
+  "description": "Invoke this skill for authorized adversary-simulation work that must understand and evaluate endpoint defense telemetry: mapping what an EDR or AV actually monitors (user-mode hooks, kernel callbacks, ETW providers, AMSI), surveying installed hooks from memory, and evaluating countermeasure combinations in an isolated lab, mapped to MITRE ATT&CK T1562.",
+  "group": "artex",
+  "path": "skills/artex/artex-edr-bypass-re/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-edr-bypass-re/SKILL.md"
+ },
+ {
+  "name": "electron-fuses",
+  "description": "Offline, read-only Electron binary fuse wire and ASAR header hardening checker. Decodes V1 fuse flags, embedded Electron version strings, ASAR header structure, and macOS CVE-2026-70597 patch status without executing target binaries or touching the network.",
+  "group": "artex",
+  "path": "skills/artex/artex-electron-fuses/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-electron-fuses/SKILL.md"
+ },
+ {
+  "name": "finding-evidence",
+  "description": "Invoke when recording, reporting, or verifying a vulnerability finding in ARTEX, or when proving a goal. Require verbatim evidence bound to real captured HTTP traffic: use record_fact for exploration, report_finding only for confirmed vulns, bind_finding_traffic + update_finding_report with exact evidence quotes, prove_goal with verified provenance; keep third-party intel separate; never fabricate traffic ids, quotes, or reproducible proof; honor evidence_version.",
+  "group": "artex",
+  "path": "skills/artex/artex-finding-evidence/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-finding-evidence/SKILL.md"
+ },
+ {
+  "name": "ghidra",
+  "description": "Static reverse engineering of native binaries through a self-hosted Ghidra sidecar: decompile functions, rank attack surface, extract strings and imports. Invoke when a task has a compiled artifact (ELF, PE, Mach-O, .so/.dll inside an APK or JAR) and needs to know what it does, which functions parse untrusted input, or where secrets and endpoints are embedded.",
+  "group": "artex",
+  "path": "skills/artex/artex-ghidra/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-ghidra/SKILL.md"
+ },
+ {
+  "name": "greybox-source",
+  "description": "Deterministic grey-box web source surface extraction and coverage frontier seeding: inventory HTTP routes, auth hints, and bounded secret-redacted static sinks (sqli, rce, ssrf, path_traversal, deserialization, ssti, open_redirect, xss, hardcoded_secret) from an authorized target repository without executing application code, then seed ARTEX coverage frontier cells via ingest_source_surface.",
+  "group": "artex",
+  "path": "skills/artex/artex-greybox-source/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-greybox-source/SKILL.md"
+ },
+ {
+  "name": "gsc-sast",
+  "description": "When target source code, Git repos, dependency manifests, or build artifacts are exposed, call GSC MCP for SAST/SCA/secret scanning producing verifiable code-level findings with PoC verification.",
+  "group": "artex",
+  "path": "skills/artex/artex-gsc-sast/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-gsc-sast/SKILL.md"
+ },
+ {
+  "name": "homoglyph",
+  "description": "Opt-in, deterministic homoglyph test-vector generator for authorized Unicode normalization testing across input validation, WAF/proxy, and backend layers.",
+  "group": "artex",
+  "path": "skills/artex/artex-homoglyph/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-homoglyph/SKILL.md"
+ },
+ {
+  "name": "nuclei-scan",
+  "description": "Invoke this skill to run nuclei template scans on an authorized, in-scope target and turn the matches into evidence-backed facts: template detection of known CVEs, misconfigurations, exposures, default credentials and tech fingerprints, gated by program policy and severity, routed through the recording proxy, and ingested with ingest_scan_output (nuclei-jsonl) so the raw output never enters context. A nuclei match is a lead, not a finding until it is independently reproduced and bound to captured traffic.",
+  "group": "artex",
+  "path": "skills/artex/artex-nuclei-scan/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-nuclei-scan/SKILL.md"
+ },
+ {
   "name": "patch-diff",
   "description": "Invoke this skill when the task is recovering a vulnerability from a vendor fix: a CVE with a patch but no public PoC, Patch Tuesday triage, a distribution backport gap, or a closed-source security patch that needs root-cause analysis. Diff the patched and unpatched builds, infer the bug class from the added guards, and verify with a PoC that crashes only the unpatched build.",
   "group": "artex",
   "path": "skills/artex/artex-patch-diff/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-patch-diff/SKILL.md"
+ },
+ {
+  "name": "playwright-cli",
+  "description": "Automate browser interactions, test web pages and work with Playwright tests.",
+  "group": "artex",
+  "path": "skills/artex/artex-playwright-cli/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-playwright-cli/SKILL.md"
+ },
+ {
+  "name": "rea",
+  "description": "Reverse-engineer binaries and application packages (ELF, PE, Mach-O, APK, IPA, HAP, WASM, ZIP/JAR containers, JavaScript bundles) through the rea MCP server running on the host. Invoke when a task needs static analysis of a compiled or packaged target: embedded secrets, hardcoded endpoints, native library review, string and constant extraction, managed code structure, or deobfuscation.",
+  "group": "artex",
+  "path": "skills/artex/artex-rea/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-rea/SKILL.md"
+ },
+ {
+  "name": "scopesentry",
+  "description": "Manage the security scanning platform (projects, tasks, templates, assets, nodes) through the ScopeSentry MCP. Invoke this skill when the task needs ScopeSentry operations: creating scans, querying assets, or reading scan results.",
+  "group": "artex",
+  "path": "skills/artex/artex-scopesentry/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-scopesentry/SKILL.md"
+ },
+ {
+  "name": "third-party-code-review",
+  "description": "Mandatory before using any third-party code (public exploits/PoCs, GitHub raw files, gists, cloned repos, pip/npm/go packages, scripts piped to a shell). Read it whenever you are about to download, clone, install or run code you did not write yourself. Explains the operator-approval gate, how to pre-audit the code, and the SHA-256 blocklist.",
+  "group": "artex",
+  "path": "skills/artex/artex-third-party-code-review/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/artex/artex-third-party-code-review/SKILL.md"
  },
  {
   "name": "0xsimao-ai",
@@ -1400,11 +1512,11 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/auditors/hassan-algo-open-sesame/net-pentest/SKILL.md"
  },
  {
-  "name": "web-pentest",
+  "name": "open-sesame-web-pentest",
   "description": ">-",
   "group": "auditors",
-  "path": "skills/auditors/hassan-algo-open-sesame/web-pentest/SKILL.md",
-  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/auditors/hassan-algo-open-sesame/web-pentest/SKILL.md"
+  "path": "skills/auditors/hassan-algo-open-sesame/open-sesame-web-pentest/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/auditors/hassan-algo-open-sesame/open-sesame-web-pentest/SKILL.md"
  },
  {
   "name": "scv-scan",
@@ -1440,13 +1552,6 @@
   "group": "claude-bughunter",
   "path": "skills/claude-bughunter/cbh-bb-methodology/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/claude-bughunter/cbh-bb-methodology/SKILL.md"
- },
- {
-  "name": "bug-bounty",
-  "description": "Guide a bug bounty task from recon and HackerOne scope through research, vulnerability testing, finding validation, and reporting. Use for subdomain and asset discovery, fingerprinting, disclosed report research, threat modeling, source code audit, web and API bugs (IDOR, SSRF, XSS, SQLi, OAuth, request smuggling), LLM and AI security testing, bug chaining, proof-of-concept validation, CVSS, or preparing a submission. For local tool and wordlist paths, use bb-local-toolkit. \u4e2d\u6587\u89e6\u53d1\u8bcd\uff1a\u6f0f\u6d1e\u8d4f\u91d1\u3001\u5b89\u5168\u6d4b\u8bd5\u3001\u6e17\u900f\u6d4b\u8bd5\u3001\u6f0f\u6d1e\u6316\u6398\u3001\u4fe1\u606f\u6536\u96c6\u3001\u5b50\u57df\u540d\u679a\u4e3e\u3001XSS\u6d4b\u8bd5\u3001SQL\u6ce8\u5165\u3001SSRF\u3001\u5b89\u5168\u5ba1\u8ba1\u3001\u6f0f\u6d1e\u62a5\u544a",
-  "group": "claude-bughunter",
-  "path": "skills/claude-bughunter/cbh-bug-bounty/SKILL.md",
-  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/claude-bughunter/cbh-bug-bounty/SKILL.md"
  },
  {
   "name": "bugcrowd-reporting",
@@ -1995,7 +2100,7 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/claude-bughunter/cbh-report-writing/SKILL.md"
  },
  {
-  "name": "security-arsenal",
+  "name": "cbh-security-arsenal",
   "description": "Security payloads, bypass tables, wordlists, gf pattern names, always-rejected bug list, and conditionally-valid-with-chain table. Use when you need specific payloads for XSS/SSRF/SQLi/XXE/NoSQLi/command injection/SSTI/IDOR/path-traversal/HTTP smuggling/WebSocket/MFA bypass, or bypass techniques. Submittability and the always-rejected / what-NOT-to-submit decision are owned by triage-validation.",
   "group": "claude-bughunter",
   "path": "skills/claude-bughunter/cbh-security-arsenal/SKILL.md",
@@ -2023,7 +2128,7 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/claude-bughunter/cbh-vmware-vcenter-attack/SKILL.md"
  },
  {
-  "name": "web2-recon",
+  "name": "cbh-web2-recon",
   "description": "Web2 recon pipeline \u2014 subdomain enumeration (subfinder, Chaos API, assetfinder), live host discovery (dnsx, httpx), URL crawling (katana, waybackurls, gau), directory fuzzing (ffuf), JS analysis (LinkFinder, SecretFinder), continuous monitoring (new subdomain alerts, JS change detection, GitHub commit watch). Use when starting recon on any web2 target or when asked about asset discovery, subdomain enum, or attack surface mapping.",
   "group": "claude-bughunter",
   "path": "skills/claude-bughunter/cbh-web2-recon/SKILL.md",
@@ -2049,6 +2154,13 @@
   "group": "curated",
   "path": "skills/curated/account-abstraction-intents/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/account-abstraction-intents/SKILL.md"
+ },
+ {
+  "name": "ad-windows-protocol-audit",
+  "description": "Audit Active Directory and Windows protocol hardening from observed configuration: SMB signing, LDAP signing and channel binding, Kerberos pre-authentication and encryption types, NTLM version and EPA, LLMNR/NBT-NS fallbacks, and delegation. Detection only. Use when an in-scope enterprise, appliance, or identity surface exposes SMB, LDAP, or Kerberos, and when grading whether a relay or roasting surface exists without performing either.",
+  "group": "curated",
+  "path": "skills/curated/ad-windows-protocol-audit/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/ad-windows-protocol-audit/SKILL.md"
  },
  {
   "name": "agent-scope-safety",
@@ -2086,6 +2198,13 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/auditor-corpus/SKILL.md"
  },
  {
+  "name": "auth-bypass-hunting",
+  "description": "Hunt authentication bypass through JWT confusion, OAuth flow flaws, SAML wrapping, and password-reset poisoning. Use on any login, token, federation, or recovery surface.",
+  "group": "curated",
+  "path": "skills/curated/auth-bypass-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/auth-bypass-hunting/SKILL.md"
+ },
+ {
   "name": "auth-session-manager",
   "description": "Persistent attacker/victim auth sessions for bug bounty \u2014 login once with Playwright, save storageState per role, reuse across hunts, detect expiry and re-login. Use before IDOR/BOLA/business-logic testing that needs two accounts.",
   "group": "curated",
@@ -2114,6 +2233,13 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/autonomous-pentesting/SKILL.md"
  },
  {
+  "name": "browser-fuzzing-hunting",
+  "description": "Coverage-guided fuzzing lane for browsers and native parsers. Use when a program pays for memory corruption or sandbox escape, or when the surface is a native parser, codec, or library. Covers sanitizer builds, harness and corpus design, the build-seed-fuzz-triage-minimize-dedupe pipeline in machine/fuzz_pipeline.py, crash classification, and honest odds.",
+  "group": "curated",
+  "path": "skills/curated/browser-fuzzing-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/browser-fuzzing-hunting/SKILL.md"
+ },
+ {
   "name": "browser-wallet-extension",
   "description": "Browser wallet and extension trust lane \u2014 provider injection, postMessage origin checks, content-script boundaries, mXSS and sanitizer config bypass, snap and extension permission escalation, and HTTP leak vectors in wallet contexts. Use on wallet, extension, snap, or dapp-bridge targets.",
   "group": "curated",
@@ -2133,6 +2259,13 @@
   "group": "curated",
   "path": "skills/curated/bytecode-reverse/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/bytecode-reverse/SKILL.md"
+ },
+ {
+  "name": "cache-poisoning-hunting",
+  "description": "Hunt web cache poisoning and deception through unkeyed inputs and cache-key gaps. Use when a CDN or reverse proxy caches dynamic responses.",
+  "group": "curated",
+  "path": "skills/curated/cache-poisoning-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/cache-poisoning-hunting/SKILL.md"
  },
  {
   "name": "cloud-companion-service-audit",
@@ -2177,6 +2310,13 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/critical-target-hunter/SKILL.md"
  },
  {
+  "name": "decoy-honeytoken-awareness",
+  "description": "Recognize honeytokens, decoy credentials, honey users, canary secrets, and planted cloud vaults in recon material, and record them without touching them. Use before using any credential, key, or account found during recon, and when grading whether exposed material is real or bait.",
+  "group": "curated",
+  "path": "skills/curated/decoy-honeytoken-awareness/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/decoy-honeytoken-awareness/SKILL.md"
+ },
+ {
   "name": "deployment-config-audit",
   "description": "Census of what is actually deployed versus what was audited \u2014 initializer state, proxy admin, privileged addresses, timelocks, multisig signers, config values, chain ids, and feature flags. Use on every Web3 target before deep code review and on Web2 targets with environment-driven trust decisions.",
   "group": "curated",
@@ -2191,6 +2331,13 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/detection-behavior/SKILL.md"
  },
  {
+  "name": "discourse-hunting",
+  "description": "Hunt Discourse forums (Rails, Ember, Postgres, Redis, Sidekiq) as a permission system first and a web app second. Covers trust levels, groups, and private categories, the Guardian checks behind topics, posts, PMs, search, and notifications, DiscourseConnect and OAuth login, API and user API keys, plugins and theme components, uploads, onebox, and cooked markdown. Use when scope includes a Discourse instance, its SSO, or a plugin running on it.",
+  "group": "curated",
+  "path": "skills/curated/discourse-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/discourse-hunting/SKILL.md"
+ },
+ {
   "name": "dupe-check",
   "description": "Duplicate and known-issue check before submitting any bug-bounty finding. Fingerprints the root cause, then searches Jesse's old bug-bounty-skills corpus, the web3-audit-corpus, disclosed reports, program known-issues, and GitHub history for the same bug. Use after a finding looks real and before writing the report, or when triage says duplicate/known and an appeal needs root-cause comparison.",
   "group": "curated",
@@ -2203,6 +2350,13 @@
   "group": "curated",
   "path": "skills/curated/electron-desktop-audit/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/electron-desktop-audit/SKILL.md"
+ },
+ {
+  "name": "evm-quantum-vault-audit",
+  "description": "Audit EVM post-quantum vaults and quantum-resistant smart accounts, especially dual-signature designs pairing a classical key with Falcon (FN-DSA) or ML-DSA. Covers draft precompile assumptions (EIP-8051, EIP-8052, EIP-8355, EIP-8141), RIP-7212 confusion, Solidity verifier parsing, ERC-4337 UserOp binding, EIP-7702 classical control, hybrid leg removal, proxy admin keys, CREATE2 pubkey binding, and verify-gas griefing. Use when an EVM vault or account moves funds only after a post-quantum signature verifies.",
+  "group": "curated",
+  "path": "skills/curated/evm-quantum-vault-audit/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/evm-quantum-vault-audit/SKILL.md"
  },
  {
   "name": "formal-spec-adequacy",
@@ -2282,6 +2436,20 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/idor-critical-chain/SKILL.md"
  },
  {
+  "name": "keycloak-hunting",
+  "description": "Hunt Keycloak identity servers through realms, clients, and flows. Covers OIDC and SAML login, redirect URI and PKCE validation, token exchange and refresh token handling, identity brokering and LDAP federation, the admin REST API and fine-grained admin permissions, account console, themes and custom providers, and realm isolation. Use when scope includes a Keycloak deployment, a realm or client on it, or an application trusting its tokens.",
+  "group": "curated",
+  "path": "skills/curated/keycloak-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/keycloak-hunting/SKILL.md"
+ },
+ {
+  "name": "l1-node-consensus-audit",
+  "description": "Audit a Bitcoin-style L1 node and its fork surfaces: UTXO state transitions, script and Taproot verification, issuance and reorg, P2P message parsing and mempool policy, Plonky2/STARK proof-of-work binding, XMSS stateful signatures, SPV compact filters, and wallet key handling, with differential-versus-upstream triage and a regtest reproduction harness. Use when scope is a full node, light client, wallet, or proof-gated mining chain rather than a smart contract.",
+  "group": "curated",
+  "path": "skills/curated/l1-node-consensus-audit/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/l1-node-consensus-audit/SKILL.md"
+ },
+ {
   "name": "l2-rollup-security",
   "description": "L2 rollup security lane \u2014 sequencer and batcher trust, proposer and prover bonds, fraud and validity proof binding, forced inclusion, withdrawal paths, data availability, and upgrade keys. Use when the target is a rollup, an L2 bridge, or a protocol whose safety depends on L2 finality assumptions.",
   "group": "curated",
@@ -2315,6 +2483,13 @@
   "group": "curated",
   "path": "skills/curated/mobile-mastg-checklist/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/mobile-mastg-checklist/SKILL.md"
+ },
+ {
+  "name": "moodle-hunting",
+  "description": "Hunt Moodle LMS installs through the capability and context system that decides everything. Covers system, category, course, module, and user contexts, enrolment and guest access, auth plugins (LDAP, SAML, OAuth2, LTI), web service tokens, plugin and theme surface, pluginfile and draft files, backup and restore, gradebook, question bank, and SCORM or H5P content. Use when scope includes a Moodle site, its mobile web services, or a plugin running on it.",
+  "group": "curated",
+  "path": "skills/curated/moodle-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/moodle-hunting/SKILL.md"
  },
  {
   "name": "move-aptos-sui-deep",
@@ -2366,11 +2541,32 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/post-exploit-sandbox-detection/SKILL.md"
  },
  {
+  "name": "program-trust-scoring",
+  "description": "Score whether a bug bounty program will actually pay before hunting it. Use at target selection, after the fee gate, to weigh platform mediation against self-hosted triage, payout history, escrow, dup-close behaviour, and reward-table clarity.",
+  "group": "curated",
+  "path": "skills/curated/program-trust-scoring/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/program-trust-scoring/SKILL.md"
+ },
+ {
+  "name": "prototype-pollution-hunting",
+  "description": "Hunt prototype pollution in JavaScript merge paths and the gadgets that turn it into impact. Use when request JSON reaches a deep merge, extend, or defaults operation.",
+  "group": "curated",
+  "path": "skills/curated/prototype-pollution-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/prototype-pollution-hunting/SKILL.md"
+ },
+ {
   "name": "quantum-security-hunting",
   "description": "Post-quantum cryptography audit lane \u2014 ML-KEM, ML-DSA, and SLH-DSA implementation bugs, hybrid key exchange downgrade, harvest-now-decrypt-later exposure, RNG and seed handling, side channels, and wallet or chain migration to quantum-safe keys. Use when a target ships PQC, advertises quantum resistance, or is migrating keys, signatures, or TLS.",
   "group": "curated",
   "path": "skills/curated/quantum-security-hunting/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/quantum-security-hunting/SKILL.md"
+ },
+ {
+  "name": "rce-hunting",
+  "description": "Hunt remote code execution through command injection, unsafe deserialization, SSTI, XXE, and upload-to-shell. Use when a surface shells out, parses objects or templates, accepts XML, or stores uploads.",
+  "group": "curated",
+  "path": "skills/curated/rce-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/rce-hunting/SKILL.md"
  },
  {
   "name": "recon-accuracy-quality",
@@ -2380,11 +2576,25 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/recon-accuracy-quality/SKILL.md"
  },
  {
+  "name": "request-smuggling-hunting",
+  "description": "Hunt HTTP request smuggling and desync between front-end and back-end parsers. Use when a CDN, load balancer, or reverse proxy fronts an origin.",
+  "group": "curated",
+  "path": "skills/curated/request-smuggling-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/request-smuggling-hunting/SKILL.md"
+ },
+ {
   "name": "restaking-avs",
   "description": "Hunt Critical/High bugs in restaking and AVS protocols (EigenLayer, Symbiotic, Karak, Babylon-style, LRTs, operator sets). Use when a target has delegated stake, slashing, withdrawal queues/delays, operator registration, or off-chain task validation secured by restaked collateral.",
   "group": "curated",
   "path": "skills/curated/restaking-avs/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/restaking-avs/SKILL.md"
+ },
+ {
+  "name": "reverse-api-hunting",
+  "description": "Turn recorded HAR traffic into a typed API client and scriptable IDOR and auth-matrix tests. Use when the surface is an undocumented API behind a web or mobile frontend and manual requests are the bottleneck.",
+  "group": "curated",
+  "path": "skills/curated/reverse-api-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/reverse-api-hunting/SKILL.md"
  },
  {
   "name": "sandbox-vuln-coverage",
@@ -2443,11 +2653,25 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/solana-anchor-deep/SKILL.md"
  },
  {
+  "name": "solana-signature-vault-audit",
+  "description": "Audit Solana signature-gated vaults, especially dual-signature designs pairing Ed25519 with ML-DSA-44 (FIPS 204) in pinocchio or other non-Anchor programs. Covers ML-DSA verification at crate level, instructions sysvar introspection, PDA derivation binding, replay and close-reopen, token burn CPI, and overflow or rent edges, with a LiteSVM mutation harness. Use when a Solana vault moves funds only after one or more signatures verify, or when the program parses signatures itself instead of trusting the runtime.",
+  "group": "curated",
+  "path": "skills/curated/solana-signature-vault-audit/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/solana-signature-vault-audit/SKILL.md"
+ },
+ {
   "name": "soroban-stylus-fhe",
   "description": "Soroban, Stylus, and FHE confidential-contract lane \u2014 require_auth argument binding, storage TTL and archival griefing, SEP-41 and confidential token wrappers, fhEVM ACL and silent overflow, and Rust/WASM entrypoint traps. Use on Stellar Soroban, Arbitrum Stylus, or fully homomorphic encryption targets, where EVM and Solana habits both mislead.",
   "group": "curated",
   "path": "skills/curated/soroban-stylus-fhe/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/soroban-stylus-fhe/SKILL.md"
+ },
+ {
+  "name": "ssrf-metadata-hunting",
+  "description": "Hunt SSRF to cloud metadata and internal services. Use when the server fetches user-influenced URLs, imports from links, renders webhooks, or resolves hostnames it then connects to.",
+  "group": "curated",
+  "path": "skills/curated/ssrf-metadata-hunting/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/curated/ssrf-metadata-hunting/SKILL.md"
  },
  {
   "name": "subdomain-permutation-recon",
@@ -3311,18 +3535,18 @@
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/trailofbits/trailmark-variant-neighborhood/SKILL.md"
  },
  {
+  "name": "trailofbits-variant-analysis",
+  "description": "Hunts for the other instances of a bug already found \u2014 the variants of one root cause across a codebase. Use immediately after a vulnerability, logic bug, or bad pattern turns up in a specific file and the question becomes where else it occurs, including the bare conversational form (\"are there others like this?\", \"is this the same bug?\"). Also for generalizing one known instance into a CodeQL or Semgrep query for its whole pattern family, and for triaging a set of look-alike candidates against a known root cause. Not for initial discovery with no bug in hand.",
+  "group": "trailofbits",
+  "path": "skills/trailofbits/trailofbits-variant-analysis/SKILL.md",
+  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/trailofbits/trailofbits-variant-analysis/SKILL.md"
+ },
+ {
   "name": "validate-bug",
   "description": "Use when a bug PoC package needs an independent rerun and judgment before patching.",
   "group": "trailofbits",
   "path": "skills/trailofbits/validate-bug/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/trailofbits/validate-bug/SKILL.md"
- },
- {
-  "name": "variant-analysis",
-  "description": "Hunts for the other instances of a bug already found \u2014 the variants of one root cause across a codebase. Use immediately after a vulnerability, logic bug, or bad pattern turns up in a specific file and the question becomes where else it occurs, including the bare conversational form (\"are there others like this?\", \"is this the same bug?\"). Also for generalizing one known instance into a CodeQL or Semgrep query for its whole pattern family, and for triaging a set of look-alike candidates against a known root cause. Not for initial discovery with no bug in hand.",
-  "group": "trailofbits",
-  "path": "skills/trailofbits/variant-analysis/SKILL.md",
-  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/trailofbits/variant-analysis/SKILL.md"
  },
  {
   "name": "vector-forge",
@@ -3582,13 +3806,6 @@
   "group": "web3",
   "path": "skills/web3/api-fuzzing-bug-bounty/SKILL.md",
   "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/web3/api-fuzzing-bug-bounty/SKILL.md"
- },
- {
-  "name": "api-recon",
-  "description": "Invoke this skill when collecting a website's API endpoints.",
-  "group": "web3",
-  "path": "skills/web3/artex-api-recon/SKILL.md",
-  "url": "https://github.com/Jesseliverse01/vulnexgg/blob/main/skills/web3/artex-api-recon/SKILL.md"
  },
  {
   "name": "web3-bug-classes",

@@ -25,15 +25,15 @@ upstream and is not used.
 
 Every skill group keeps the license it came with. The license file
 inside each group folder is the one that applies to that group.
-Counts are SKILL.md files per group, checked 2026-12-28, 595 total.
+Counts are SKILL.md files per group, checked 2026-12-31, 632 total.
 
-- skills/agentic-bug-hunter/: 26 skills, MIT. Source: awarexone/Agentic-Bug-Hunter.
+- skills/agentic-bug-hunter/: 23 skills, MIT. Source: awarexone/Agentic-Bug-Hunter.
 - skills/anthropic-picks/: 63 skills, Apache-2.0. Source: mukul975/Anthropic-Cybersecurity-Skills.
-- skills/artex/: 4 skills, AGPL-3.0 upstream, pointer and own-written notes only; no AGPL code or text vendored. The same rule covers the BaaRai/ARTEX and failsafe-security/artex comparison behind machine/artex_delta.py and the electron-desktop-audit, homoglyph-identity-attacks, and greybox-source-review skills: ideas compared, writing original, nothing copied.
+- skills/artex/: 23 skills, AGPL-3.0. Source: BaaRai/ARTEX (github.com/BaaRai/ARTEX), community continuation of Autumn-27/ARTEX, LICENSE GNU Affero General Public License v3. Upstream skill text is vendored here under that license with its attribution kept; the AGPL applies to these skill files. machine/artex_delta.py and machine/artex_bridge.py are own-written AGPL-3.0 code that compares against BaaRai/ARTEX and failsafe-security/artex: ideas compared, writing original, nothing copied.
 - skills/auditors/: 109 skills from public auditor skill repos, each folder keeps its upstream license.
 - skills/bitsec/: 1 skill. Corpus metadata CC BY 4.0 with attribution to Dickson Wu; quoted finding text remains the publishers' copyright; dataset fetched locally, never committed.
-- skills/claude-bughunter/: 89 skills, MIT code and CC BY 4.0 skill content. Source: elementalsouls/Claude-BugHunter.
-- skills/curated/: 61 skills, original AGPL-3.0 writing for this repo, except humanizer below and adapted skills noted in this file.
+- skills/claude-bughunter/: 88 skills, MIT code and CC BY 4.0 skill content. Source: elementalsouls/Claude-BugHunter.
+- skills/curated/: 87 skills, original AGPL-3.0 writing for this repo, except humanizer below and adapted skills noted in this file.
 - skills/curated/humanizer/: humanizer v5.0.2, MIT, Copyright (c) Siqi Chen. Source: https://github.com/blader/humanizer . Imported verbatim with its LICENSE and used for report prose. It removes AI writing patterns; it does not promise any detector result.
 - skills/cyfrin/: 3 skills, AGPL-3.0 license copied in-folder. Source: Cyfrin/solskill.
 - skills/osmedeus-expert/: 1 skill, MIT. Source: j3ssie/osmedeus.
@@ -43,7 +43,7 @@ Counts are SKILL.md files per group, checked 2026-12-28, 595 total.
 - skills/tools-skills/: 2 skills, own-written usage notes for external tools.
 - skills/trailofbits/: 98 skills, CC-BY-SA-4.0, license copied in-folder. Source: trailofbits/skills.
 - skills/unboundcompute/: 30 skills, MIT, license in-folder. Source: UnboundCompute/security-agent-skills.
-- skills/web3/: 12 skills, own-written and adapted material, licenses in-folder where upstream applies.
+- skills/web3/: 11 skills, own-written and adapted material, licenses in-folder where upstream applies.
 - skills/zazy-picks/: 78 adapted skills, MIT. Source: AnandJogawade/Zazy-Pentest-Plugin-for-Claude; see CURATION.md in the folder.
 
 No skill was relicensed. Upstream groups are copies of the saved

@@ -1,22 +1,66 @@
 # vulnexgg
 
+A bug-bounty hunting loadout that runs end to end: recon, hypothesis
+ranking, hunting, validation, peer review, and report draft. 632 agent
+skills kept only because they help find Critical and High bugs in
+programs that pay for them, plus a machine that enforces the pipeline
+instead of hoping for it.
+
 I have been hunting bugs long enough to know the uncomfortable part.
 Most reports die before anyone reads the impact. Duplicate. Known
 issue. Out of scope. Informational. The finding was real, the work was
-real, and it still paid nothing.
+real, and it still paid nothing. This repo is how I stopped wasting
+hunts.
 
-This repo is how I stopped wasting hunts. 618 agent skills, kept only
-because they help find Critical and High bugs in programs that pay for
-them.
+## Quickstart
 
-It started as a much bigger collection, 939 skills. That version still
-exists in [bug-bounty-skills](https://github.com/Jesseliverse01/bug-bounty-skills),
-and I still use it, as training data and a duplicate-check corpus. As a
-hunting loadout it was a mistake. An agent carrying forensics,
-compliance, and enterprise playbooks into a web bounty spends its
-context on things that will never appear in scope. I cut it down to
-the classes that get paid, then put back the methodology from people
-who audit for a living.
+One command. It installs the recon tools, the Python environment, the
+extras, then proves the pipeline answers.
+
+```bash
+git clone https://github.com/Jesseliverse01/vulnexgg.git
+cd vulnexgg
+bash bootstrap.sh
+```
+
+`bootstrap.sh` runs six stages in order, each idempotent (a second run
+skips what exists):
+
+1. **preflight**: python >= 3.10, git, curl, 4 GB free disk
+2. **python env**: repo venv, `pip install -e .`, dev deps, `vulnexgg` CLI
+3. **recon tools**: `machine/install.sh` (Go binaries, venvs, resolvers,
+   wordlist, nuclei templates)
+4. **extras**: bbot, solc, clang (the lanes install.sh does not cover)
+5. **verify**: `validate.py` PASS, tools present
+6. **smoke**: `hunt.py`, `hunt_value.py`, MCP `tools/list` all answer
+
+Options:
+
+```bash
+bash bootstrap.sh --profile full   # + nuclei templates, formal fuzzers
+bash bootstrap.sh --doctor         # read-only preflight, writes nothing
+bash bootstrap.sh --dry-run        # print the plan, change nothing
+bash bootstrap.sh --skip-extras    # skip bbot/solc/clang
+bash bootstrap.sh --skip-tools     # Python only, no Go builds
+```
+
+Budget: about 0.5 GB on slim, 1.2 GB on full, half an hour on a small
+box. `machine/install.sh` alone is the lower-level installer with
+`--doctor`, `--dry-run`, `--rollback` and per-section skips; proof and
+numbers live in `machine/FRESH-INSTALL.md`.
+
+After install, a hunt:
+
+```bash
+export PATH="$HOME/workspace/hunt-machine/bin:$PATH"
+vulnexgg --help
+python3 machine/hunt.py init --platform <platform> --target <target>
+```
+
+Read `~/workspace/vulnexgg-logs/WORKFLOW.md` before any hunt. The
+pipeline order is scope, recon, hypothesis, hunt, validation, peer
+review, draft report. Nothing gets skipped silently: a stage that did
+not run is labelled NOT RUN in the denominator.
 
 ## How a hunt runs
 
@@ -24,7 +68,7 @@ The entry point is `skills/curated/bug-bounty-preset-gacor/`. It routes
 by phase, so the agent loads ten or fifteen skills at a time. Serious
 hunts run through `machine/hunt.py`, which enforces scope, recon,
 hypothesis ranking, hunting, validation, peer review, reporting, and
-retest as separate gates. Nobody loads 618 skills at once and hunts well.
+retest as separate gates. Nobody loads 632 skills at once and hunts well.
 I tried.
 
 After recon, `machine/hypothesis.py` ranks the tests by value at risk,
@@ -130,7 +174,7 @@ CDSecurity, DarkNavy, open-sesame. `skills/pashov/` (5) is Pashov
 Audit Group's Solidity auditor, x-ray, and fizz, MIT. `skills/cyfrin/`
 (3) is Cyfrin's solskill, AGPL-3.0 with license included.
 
-Contracts get `skills/web3/` (12) and `skills/quillshield/` (9):
+Contracts get `skills/web3/` (11) and `skills/quillshield/` (9):
 accounting desync, invariant detection, oracle and bridge classes.
 The curated set carries the specialist lanes the big auditors work:
 deployment and config census, Solana Anchor, L2 rollups, Uniswap v4
@@ -148,9 +192,9 @@ Firebase backends, and Windows credential material. It was chosen skill by
 skill, not copied wholesale.
 
 The rest: `skills/anthropic-picks/` (63) for the exploiting and testing
-skills worth keeping, `skills/artex/` (4) for API security and code
-audit, `skills/curated/` (78) for the router and the skills above,
-plus Osmedeus, katana, and Blitz Strike. `skills/zazy-picks/` (78) covers the mobile, Active Directory, wireless, and privilege escalation classes the rest of the set was thin on. `INDEX.md` lists everything
+skills worth keeping, `skills/artex/` (23) for API security and code
+audit, `skills/curated/` (87) for the router and the skills above,
+plus Osmedeus and katana. `skills/zazy-picks/` (78) covers the mobile, Active Directory, wireless, and privilege escalation classes the rest of the set was thin on. `INDEX.md` lists everything
 by group. `tools/` has short notes on the recon pipeline. `machine/` installs
 the recon tools and runs the pipeline end to end.
 
@@ -164,6 +208,27 @@ window, staleness, and a labeled cost estimate.
 only calls a path complete when every precondition is supplied.
 None of the three grades a finding; claimed severity passes through
 untouched.
+
+## Machine map
+
+`machine/` holds 104 Python modules. Start here:
+
+- hunt state: `hunt.py`
+- scope gate: `scopeguard.py`
+- request gateway: `probe.py`
+- hypothesis ranking: `hypothesis.py`
+- validation: `validation_gate.py`, `evidence_verifier.py`
+- peer review: `peer_review.py`
+- dupe check: `dupe_predict.py`
+- platform trust: `program_trust.py`
+- recon ingest: `hunt_value.py`
+- MCP server: `mcp_server.py` (222 tools)
+- ARTEX bridge: `artex_bridge.py`
+- quality loop: `quality_learn.py`, `humanize_learn.py`
+- agent guard: `agent_guard.py`
+
+Maps: `INDEX.md` (skills), `machine/README.md` (modules),
+`eval/README.md` (benchmarks).
 
 ## Ground rules
 
@@ -183,7 +248,4 @@ and a self-learning loop that learns from corrections, triage
 outcomes, and measured runs. Evaluation sits inside it as one
 section, with scoring detail in `BENCHMARK.md` and draft writing
 in `DESIGN.md`. No recorded model run exists yet, so per-lane
-scores read NOT RUN until one lands.
-
-Skills keep their upstream licenses, listed in `LICENSES.md` and in
-each group. My own writing here is AGPL-3.0.
+scores read NOT RUN until one lands, and skills keep their upstream licenses, listed in `LICENSES.md` and in each group, with my own writing here under AGPL-3.0.

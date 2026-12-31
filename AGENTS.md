@@ -4,8 +4,8 @@ Thin entry point. Depth lives in skills and machine; this file says where to sta
 
 ## Start here
 
-- Skills: 618, never all at once. Start at `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
-- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py` (205 tools, no submit tool, on purpose).
+- Skills: 632, never all at once. Start at `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
+- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py` (222 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit` first (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run `machine/quantum_system.py run <address|owner/repo|path>` before deep reading;
   `quantum_proof.py` upgrades potential to proven only on differential over-acceptance with balance-delta impact and both controls passing.
@@ -14,7 +14,7 @@ Thin entry point. Depth lives in skills and machine; this file says where to sta
   finding), then `sc_decision_tree.py auto`, NOT RUN. Owned-repo CI: `sc_ci.py render/check/normalize`, pinned. AD: `ad_protocol_audit.py
   auto`, detection only. L1 node: `l1_node_audit.py auto`, regtest proof only. Traffic: `traffic_native.py auto`. Swarm: `swarm_scheduler.py
   run`, shared blackboard; `egress_guard.py probe/jail` pinned dial, netns jail; benchmark quotes both rates, NOT RUN in total; agent quality per `QUALITY.md` (evaluation in `BENCHMARK.md`: `agent_quality.py` disclosed cases, per-lane scores, 2-of-3 reliability, regression quality lock, model compare; `quality_runner.py` runs DeepSeek/Qwen/HY on blind prompts via `BENCH_*` env names, text-only proof = NOT RUN; no recorded runs = NOT RUN), and the loop learns from it (`quality_learn.py` masked run/lane/gate lessons in a ledger outside the repo, recall ranked by lane weakness before the next benchmark or hunt, recurring lessons promoted as BENCHMARK.md/DESIGN.md proposals for the owner, pending and NOT RUN excluded from denominators). Priority:
-  `priority_updates.py auto`. Value wave: `hunt_value.py` external Wave 1 tools as scope-gated subprocess lead sources (output is a lead, evidence verifier or fork proof decides), semantic root-cause dupe, context compaction with pinned scope and NOT RUN, one-page surface graph, recorded pipeline stopping at draft, model routing by measured score or labelled default-unmeasured. Privy connect wallet: `privy_wallet.py` embedded email/OAuth/passkey, external SIWE/SIWS, bounded session signer and server wallet by env var name only, own test accounts in named scope, one-time code entry and value/mainnet/grant signatures stop for the owner, evidence records the address masked user id, NOT RUN until recorded. Agent guard: `agent_guard.py` decoy and honeypot scan before open or execute, fingerprint config audit with values redacted, intercept approval for clone install pipe-shell secret access and fresh artifacts, MCP presets disabled by default until owner pin and checksum. Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
+  `priority_updates.py auto`. ARTEX lane: 23 skills in `skills/artex/` route Critical and High homes first (API, nuclei, code audit, cloud, Android, binary); bridge `artex_bridge.py` talks to a self-hosted ARTEX panel by REST when `ARTEX_URL` + `ARTEX_TOKEN` are set, reads fail closed when unconfigured, writes need recorded owner approval (`ARTEX_WRITE_OK=1`), and imported ARTEX findings enter as leads only with proof NOT RUN and claimed severity verbatim. Value wave: `hunt_value.py` external Wave 1 tools as scope-gated subprocess lead sources (output is a lead, evidence verifier or fork proof decides), semantic root-cause dupe, context compaction with pinned scope and NOT RUN, one-page surface graph, recorded pipeline stopping at draft, model routing by measured score or labelled default-unmeasured. Privy connect wallet: `privy_wallet.py` embedded email/OAuth/passkey, external SIWE/SIWS, bounded session signer and server wallet by env var name only, own test accounts in named scope, one-time code entry and value/mainnet/grant signatures stop for the owner, evidence records the address masked user id, NOT RUN until recorded. Agent guard: `agent_guard.py` decoy and honeypot scan before open or execute, fingerprint config audit with values redacted, intercept approval for clone install pipe-shell secret access and fresh artifacts, MCP presets disabled by default until owner pin and checksum. Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
 
 ## Pipeline, in one breath
 
@@ -61,8 +61,8 @@ denominator, never read as clean or proven.
 - No C2, implants, webshells, or post-exploit frameworks, including for sandbox use. The sandbox lane is detection and hardening on local
   fixtures only.
 - Private target lists and credentials never enter this repo. Credentials are referenced by env var name only, never by value.
-- Upstream skill text keeps its license and attribution. AGPL and CC-BY-SA material is never copied into this AGPL-3.0 repo; ideas get rewritten
-  own-written with attribution in `LICENSES.md`.
+- Upstream skill text keeps its license and attribution. AGPL material vendored here keeps its LICENSE file and attribution in
+  `LICENSES.md`; CC-BY-SA material keeps its own license and is never relicensed.
 
 ## Working in this repo
 
