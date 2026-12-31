@@ -723,6 +723,23 @@ masking are refused. Lab: `labs/humanize-learn/`. MCP:
 `humanize_recall`, `humanize_auto`. MCP grows to 175 tools,
 still no submit tool.
 
+## Agent quality benchmark
+
+`agent_quality.py` is the evaluation layer under
+`BENCHMARK.md`: disclosed cases with provenance only
+(`eval/agent-quality/cases.json`, 12 seed cases), per-lane
+detection/proof/dupe/report precision-recall-F1 over an
+explicit denominator, NOT RUN cases staying in that
+denominator, claimed severity preserved verbatim, 2-of-3
+reliability on Critical/High, a hash-verified baseline with a
+regression gate that blocks any lane, composite, denominator,
+or NOT RUN drop past tolerance, and same-pack model
+comparison with cost and time per solved case. No recorded
+runs means NOT RUN, never a score. Lab: `labs/agent-quality/`.
+MCP: `quality_validate`, `quality_score`,
+`quality_regression`, `quality_compare`, `quality_auto`.
+MCP grows to 180 tools, still no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

@@ -1,0 +1,121 @@
+# Agent quality benchmark
+
+This file says how vulnexgg measures itself. The gates already
+existed. What was missing was a number the owner can trust, per
+lane, on cases nobody here wrote, with a lock that stops
+measured quality from sliding backwards.
+
+The machinery is `machine/agent_quality.py`. The seed pack is
+`eval/agent-quality/cases.json`: 12 disclosed cases, six Web2
+and six Web3, each with an https source and a disclosure date.
+Scores exist only when runs are recorded. With no recorded
+runs, every stage reports NOT RUN and this benchmark claims
+nothing.
+
+## Cases carry provenance or they do not count
+
+Every case needs an id, an https source URL, an ISO disclosure
+date, a class, a severity, a surface, and a disclosed origin.
+Author-written cases are rejected by the validator. Duplicate
+ids and duplicate source URLs are rejected too, because the
+same disclosure counted twice inflates the denominator.
+
+Grow the pack by adding disclosed cases. Never edit ground
+truth to fit a run that already happened. The pack hash rides
+on every score, so a score always names the pack it came from.
+
+## Four lanes, one denominator
+
+A recorded run answers per case: found, proof, dupe flagged,
+report passed. Scoring reports precision, recall, and F1 for
+each lane.
+
+- Detection: the finding was raised at all.
+- Proof: a proof record exists, canary or fork, graded by the
+  evidence lanes. A claim without a record scores as a miss.
+- Dupe: the known-duplicate flag went up before report.
+- Report: the draft passed the report gate in `DESIGN.md`.
+
+A case the run never answered is NOT RUN in every lane and
+stays in the denominator. Extra findings outside ground truth
+are detection false positives. Claimed severity is printed
+beside ground truth and preserved verbatim. Scoring flags a
+mismatch; it never overwrites the claim.
+
+The composite weights detection and proof at 0.35 each, dupe
+and report at 0.15 each. The composite never replaces the lane
+table. A model strong on detection and weak on proof should
+look exactly like that.
+
+## Reliability is 2 of 3, no partial credit
+
+Three runs of the same model, and two of them must find every
+Critical and High case. That rule comes from
+`machine/auditor_trio.py` and it does not bend here. Fewer
+than three runs is NOT RUN. One missed Critical fails that
+run, however good the rest looks.
+
+## The regression gate is the quality lock
+
+A full-denominator score can be frozen as a baseline with
+`make_baseline`. The baseline carries its own hash, so a
+quietly edited baseline fails verification instead of locking
+in a lower bar.
+
+Against that baseline, the gate blocks when:
+
+- any lane F1 drops more than the tolerance, 0.02 by default
+- the composite drops more than the tolerance
+- the denominator shrinks
+- the NOT RUN count grows
+- the current run is partial
+
+Adding a lane, a case, or a model must never silently lower
+measured quality. If a change is worth a lower number, the
+owner records a new baseline on purpose, with the reason in
+the baseline metadata. The gate never decides that alone.
+
+## Models compare on the same pack
+
+`model_compare` scores every model on the same cases and the
+same denominator, then ranks complete models by composite,
+with cost and seconds per solved case beside the score. A
+model with only partial runs ranks below every complete
+model, whatever its partial composite says. Reliability rides
+along per model, so a fast model that misses Criticals in two
+runs of three cannot hide behind one lucky run.
+
+Vendor benchmarks use different harnesses and different
+cases. This pack is how DeepSeek, Qwen, HY, or any other
+model gets compared inside this machine, on this work.
+
+## Running it
+
+```bash
+python3 machine/agent_quality.py validate eval/agent-quality/cases.json
+python3 machine/agent_quality.py score bundle.json
+python3 machine/agent_quality.py reliability bundle.json
+python3 machine/agent_quality.py baseline bundle.json
+python3 machine/agent_quality.py regression bundle.json
+python3 machine/agent_quality.py compare bundle.json
+python3 machine/agent_quality.py auto bundle.json
+python3 labs/agent-quality/run_lab.py
+```
+
+A bundle is one JSON file: `cases`, plus `run` for scoring,
+`runs` for reliability, `runs_by_model` for comparison, and
+`baseline` for the regression gate. MCP exposes the same
+stages as `quality_validate`, `quality_score`,
+`quality_regression`, `quality_compare`, and `quality_auto`.
+There is still no submit tool.
+
+## Honest limits
+
+Twelve seed cases measure direction, not mastery. The pack
+needs to grow before small score differences mean much, and
+the regression tolerance exists for that reason. The scorer
+grades recorded run results; it does not hunt, dial targets,
+or judge proof records itself. Proof truth still comes from
+the evidence verifier and the fork proof lane. A benchmark
+score is evidence about the agent, never evidence about a
+target.

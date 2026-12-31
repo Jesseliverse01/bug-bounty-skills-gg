@@ -282,6 +282,17 @@ LANE_REGISTRY = {
                                   "lessons promoted as DESIGN.md "
                                   "proposals, pending excluded "
                                   "from the denominator"},
+    "agent_quality": {"module": "machine/agent_quality.py",
+                      "phase": "peer-review",
+                      "purpose": "agent quality benchmark on "
+                                 "disclosed cases with "
+                                 "provenance: per-lane "
+                                 "detection proof dupe report "
+                                 "scores, 2-of-3 reliability, "
+                                 "regression quality lock, "
+                                 "same-pack model comparison, "
+                                 "NOT RUN without recorded "
+                                 "runs"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

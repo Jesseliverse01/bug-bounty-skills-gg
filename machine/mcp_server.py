@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ad_protocol_audit  # noqa: E402
+import agent_quality  # noqa: E402
 import approval_replay  # noqa: E402
 import artex_delta as delta  # noqa: E402
 import attack_path  # noqa: E402
@@ -517,6 +518,19 @@ TOOLS = {
     "humanize_recall": (lambda a: humanize_learn.recall(
         a["ledger"], a.get("context", "")), ["ledger"]),
     "humanize_auto": (lambda a: humanize_learn.auto_pipeline(
+        a.get("bundle")), []),
+    "quality_validate": (lambda a:
+        agent_quality.validate_cases(a.get("cases")), []),
+    "quality_score": (lambda a: agent_quality.score_run(
+        a.get("cases"), a.get("run")), []),
+    "quality_regression": (lambda a:
+        agent_quality.regression_gate(
+            a.get("baseline"), a.get("current"),
+            a.get("tolerance", agent_quality.DEFAULT_TOLERANCE)),
+        []),
+    "quality_compare": (lambda a: agent_quality.model_compare(
+        a.get("cases"), a.get("runs_by_model")), []),
+    "quality_auto": (lambda a: agent_quality.auto_pipeline(
         a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],

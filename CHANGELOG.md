@@ -7,6 +7,21 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Agent quality benchmark, `BENCHMARK.md` plus
+  `machine/agent_quality.py`: disclosed cases with provenance
+  only (seed pack `eval/agent-quality/cases.json`, 12 cases,
+  author-written rejected), per-lane detection/proof/dupe/
+  report precision-recall-F1 with NOT RUN kept in the
+  denominator, claimed severity preserved verbatim, 2-of-3
+  reliability on Critical/High, hash-verified baseline and a
+  regression gate that blocks lane, composite, denominator,
+  or NOT RUN drops past tolerance so measured quality cannot
+  slide backwards, and same-pack model comparison with cost
+  and time per solved case. Lab `labs/agent-quality/`, MCP
+  grows to 180 tools (`quality_validate`, `quality_score`,
+  `quality_regression`, `quality_compare`, `quality_auto`),
+  still no submit tool. No recorded runs yet, so the
+  benchmark itself reports NOT RUN until runs land.
 - Humanize self-learning loop, `machine/humanize_learn.py`: every
   draft cycle feeds a masked append-only ledger. Edits teach
   which lint patterns keep getting cut and flag protected
