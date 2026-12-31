@@ -24,6 +24,7 @@ SUITES = [
     # integrity, strong above weak, regression lock blocks.
     ["eval/quality_regression.py", "check"],
     ["labs/value-wave/run_lab.py"],
+    ["labs/privy-wallet/run_lab.py"],
 ]
 
 

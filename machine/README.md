@@ -804,6 +804,34 @@ gate runs in CI through `eval/quality_regression.py` in
 `value_route`, `value_auto`. MCP grows to 193 tools, still
 no submit tool.
 
+## Privy connect wallet: own test accounts, gated signing
+
+`privy_wallet.py` plans the Privy connect flow that Web2 and
+Web3 targets put in front of a hunt. Embedded wallets log in
+by email one-time code, OAuth, or passkey and stay
+self-custodial under the test account session. External
+wallets connect by SIWE on EVM and SIWS on Solana, signed in
+the owner's own test wallet. Session signer delegation is a
+bounded grant only: named chains, contracts, and methods, a
+value cap, and an expiry, with wildcards refused. Server
+wallets are custodial under an authorization key and need the
+owner decision recorded before creation. The app secret and
+authorization private key are referenced by env var name
+only; secret values and one-time codes in a plan, gate
+request, or evidence record are refused outright. The target
+host must sit inside the named scope and the account must be
+the hunter's own test account, fail closed. Every signature
+passes the sign gate: value, mainnet transactions, spender
+approvals, and signer grants stop for the owner, unlimited
+approvals are refused, and delegated signatures must stay
+inside the grant bounds. Evidence records the wallet address
+and chain, masks the Privy user id, hashes the public record,
+and stays NOT RUN until a connect is actually recorded; proof
+stays NOT RUN without a signature or transaction hash. Lab:
+`labs/privy-wallet/`. MCP: `privy_catalog`, `privy_plan`,
+`privy_sign_gate`, `privy_evidence`, `privy_auto`. MCP grows
+to 198 tools, still no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

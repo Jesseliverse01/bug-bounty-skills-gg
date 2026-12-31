@@ -323,6 +323,20 @@ LANE_REGISTRY = {
                               "stopping at draft, model "
                               "routing by measured score or "
                               "labelled default"},
+    "privy_wallet": {"module": "machine/privy_wallet.py",
+                     "phase": "hunt",
+                     "purpose": "Privy connect wallet for "
+                                "own test accounts: embedded "
+                                "email OAuth passkey wallet, "
+                                "external SIWE and SIWS "
+                                "connect, bounded session "
+                                "signer grants, server wallet "
+                                "by env var name only, "
+                                "one-time code and value "
+                                "signatures stop for the "
+                                "owner, evidence records the "
+                                "address and masks the user "
+                                "id, NOT RUN until recorded"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

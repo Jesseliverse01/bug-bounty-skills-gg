@@ -49,6 +49,7 @@ import oracle_sim  # noqa: E402
 import outcome_ledger  # noqa: E402
 import platform_dedup  # noqa: E402
 import priority_updates  # noqa: E402
+import privy_wallet  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
@@ -574,6 +575,16 @@ TOOLS = {
         ["lane"]),
     "value_auto": (lambda a:
         hunt_value.auto_pipeline(a.get("bundle")), []),
+    "privy_catalog": (lambda a:
+        privy_wallet.catalog(a.get("mode")), []),
+    "privy_plan": (lambda a:
+        privy_wallet.connect_plan(a.get("bundle")), []),
+    "privy_sign_gate": (lambda a:
+        privy_wallet.sign_gate(a.get("request")), []),
+    "privy_evidence": (lambda a:
+        privy_wallet.evidence_record(a.get("record")), []),
+    "privy_auto": (lambda a:
+        privy_wallet.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
