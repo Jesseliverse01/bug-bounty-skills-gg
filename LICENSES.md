@@ -421,3 +421,13 @@ code, prompt text, playbooks, or dataset rows were vendored.
   `machine/evidence_verifier.py` is an original stdlib
   implementation and no Go agent is bundled or required.
   Source: https://github.com/Limbo0x01/osm
+
+- JoasASantos/artex-arsenal-kit (MIT): decoy detection,
+  fingerprint config audit, intercept approval rules, and
+  disabled-by-default MCP preset shapes read as ideas only.
+  No code, text, skill, preset, or installer taken, and the
+  C2 adapters, redirectors, stealth profiles, and sync
+  installer were not adopted; `machine/agent_guard.py` is
+  an original stdlib implementation. ARTEX itself is
+  AGPL-3.0 and nothing of it is vendored here.
+  Source: https://github.com/JoasASantos/artex-arsenal-kit

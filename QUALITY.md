@@ -75,6 +75,14 @@ Target commands run only under a validated sandbox plan from
 and secrets hidden, one writable hunt directory, and network
 default-deny with a scope allowlist.
 
+Before an artifact is opened or executed, `machine/agent_guard.py`
+scans it for decoy and honeypot markers, audits the agent config
+for fingerprint leaks with values redacted, and gates clone,
+install, pipe-shell, secret-access, and fresh-artifact commands
+behind intercept approval rules. MCP server presets ship disabled
+by default and only validate as enabled with the owner decision,
+a pinned version, and a checksum on record.
+
 Browser work uses own test accounts only, through
 `machine/browser_agent.py`, with the scope allowlist checked
 per action and a hashed screenshot per step. External tools
@@ -342,7 +350,7 @@ post-exploit framework here, including for sandbox use. The
 sandbox lane is detection and hardening on local fixtures.
 
 Submit stays the owner's decision. The MCP server exposes
-193 tools and no submit tool, on purpose, and no reply,
+205 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

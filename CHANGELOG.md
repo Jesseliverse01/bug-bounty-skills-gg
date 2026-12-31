@@ -7,6 +7,48 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Agent guard, `machine/agent_guard.py`: three gate shapes
+  taken own-written from the JoasASantos/artex-arsenal-kit
+  comparison (kit MIT, attribution in `LICENSES.md`; no
+  code, text, skill, preset, or installer taken), with the
+  C2 adapters, redirectors, stealth profiles, and sync
+  installer left out. Decoy and honeypot detection scans
+  artifact records or a local tree read-only before open,
+  import, or execute: pickle payloads, shadowed bytecode,
+  hostile git config, hidden form decoders, helper-binary
+  lures, canary markers, symlink escapes, macro documents;
+  high risk blocks execution and an empty scan is NOT RUN.
+  Fingerprint audit checks agent config for assessment
+  labels, identifying user agents, update checks, browser
+  sharing, telemetry, verbose noise, and secret values in
+  place of env var names, with values redacted. Intercept
+  rules deny piped remote shells, secret access, and
+  flagged decoys outright, and ask for the recorded owner
+  decision on clone, install, download, destructive,
+  privilege, and fresh-artifact execution. MCP presets for
+  analysis tools ship disabled by default and only validate
+  as enabled with the owner decision, a pinned version, and
+  the binary sha256 on record. Lab: `labs/agent-guard/`,
+  wired into `tools-ci/run_tests.py`. MCP grows to 205
+  tools, still no submit tool. Nothing dials, executes an
+  artifact, installs, or starts a server from this lane.
+- Privy connect wallet, `machine/privy_wallet.py`: the connect
+  flow in front of Web2 and Web3 hunts, gated. Embedded
+  wallets by email one-time code, OAuth, or passkey for own
+  test accounts in named scope; external wallet connect by
+  SIWE and SIWS; session signer delegation only as a bounded
+  grant with named chains, contracts, methods, value cap, and
+  expiry; server wallets only with the owner decision
+  recorded. App secret and authorization key referenced by
+  env var name only, secret values and one-time codes refused
+  in plans, gate requests, and evidence. Sign gate stops
+  value, mainnet, approval, and grant signatures for the
+  owner and refuses unlimited approvals. Evidence records the
+  wallet address and chain, masks the Privy user id, and
+  stays NOT RUN until a connect is recorded. Lab:
+  `labs/privy-wallet/`, wired into `tools-ci/run_tests.py`.
+  MCP grows to 198 tools, still no submit tool. No live Privy
+  connect has been recorded yet; that stays NOT RUN.
 - Value wave, `machine/hunt_value.py`: hands for the gates.
   Wave 1 external tools (nuclei, subfinder, httpx, katana,
   ffuf, dalfox, sqlmap, interactsh, foundry, slither,
