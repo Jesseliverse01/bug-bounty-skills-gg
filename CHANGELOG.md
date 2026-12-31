@@ -7,6 +7,17 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Agent quality runner, `machine/quality_runner.py` plus
+  blind prompts `eval/agent-quality/prompts.json`: DeepSeek,
+  Qwen, and HY run the same disclosed pack three times each
+  through OpenAI-compatible endpoints wired by `BENCH_*`
+  env var names only. Detection needs a class match, dupe
+  needs the known-disclosed flag, report needs the humanize
+  lint, and the proof lane stays NOT RUN for text-only runs
+  so composite caps at 0.65 until canary or fork records
+  attach. Missing provider keys block by env var name with
+  no bundle and no score; baseline freezing is owner
+  opt-in. No recorded model runs yet.
 - Agent quality benchmark, `BENCHMARK.md` plus
   `machine/agent_quality.py`: disclosed cases with provenance
   only (seed pack `eval/agent-quality/cases.json`, 12 cases,

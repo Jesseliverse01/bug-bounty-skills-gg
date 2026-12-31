@@ -13,7 +13,7 @@ Thin entry point. Depth lives in skills and machine; this file says where to sta
   `doctor`/`dry-run` before install. Web2: `web_critical.py auto`. Solidity: `sc_profiler.py auto` ranks audit order (signal, never a
   finding), then `sc_decision_tree.py auto`, NOT RUN. Owned-repo CI: `sc_ci.py render/check/normalize`, pinned. AD: `ad_protocol_audit.py
   auto`, detection only. L1 node: `l1_node_audit.py auto`, regtest proof only. Traffic: `traffic_native.py auto`. Swarm: `swarm_scheduler.py
-  run`, shared blackboard; `egress_guard.py probe/jail` pinned dial, netns jail; benchmark quotes both rates, NOT RUN in total; agent quality per `BENCHMARK.md` (`agent_quality.py` disclosed cases, per-lane scores, 2-of-3 reliability, regression quality lock, model compare; no recorded runs = NOT RUN). Priority:
+  run`, shared blackboard; `egress_guard.py probe/jail` pinned dial, netns jail; benchmark quotes both rates, NOT RUN in total; agent quality per `BENCHMARK.md` (`agent_quality.py` disclosed cases, per-lane scores, 2-of-3 reliability, regression quality lock, model compare; `quality_runner.py` runs DeepSeek/Qwen/HY on blind prompts via `BENCH_*` env names, text-only proof = NOT RUN; no recorded runs = NOT RUN). Priority:
   `priority_updates.py auto`. Maps: `INDEX.md`, `machine/README.md`, `eval/README.md`.
 
 ## Pipeline, in one breath

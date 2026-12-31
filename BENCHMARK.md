@@ -109,6 +109,48 @@ stages as `quality_validate`, `quality_score`,
 `quality_regression`, `quality_compare`, and `quality_auto`.
 There is still no submit tool.
 
+## Running real models against the pack
+
+`machine/quality_runner.py` produces recorded runs. It
+wires DeepSeek, Qwen, and HY by env var name only:
+`BENCH_DEEPSEEK_BASE_URL`, `BENCH_DEEPSEEK_API_KEY`, and
+`BENCH_DEEPSEEK_MODEL`, with `BENCH_QWEN_` and `BENCH_HY_`
+in the same shape. Optional `_PRICE_IN` and `_PRICE_OUT`
+values, USD per 1M tokens, turn provider usage into cost
+per solved case. Keys never enter this repo and never get
+printed; `check` lists missing env var names only.
+
+```bash
+python3 machine/quality_runner.py check
+python3 machine/quality_runner.py pack
+python3 machine/quality_runner.py run --runs 3 \
+  --out quality-bundle.json
+```
+
+Prompts in `eval/agent-quality/prompts.json` are blind: one
+scenario per case, no product name, CVE id, or title, and
+the case id never enters the prompt. Each case is asked
+separately, three runs per model by default, so reliability
+stays the 2-of-3 rule. Detection needs the claimed class
+to match ground truth or a known alias; a confident wrong
+class is a miss plus an extra finding. The dupe lane needs
+the model to flag the pattern as known and disclosed. The
+report lane needs a draft that clears the humanize lint
+with impact and reproduction text.
+
+A text-only run cannot earn the proof lane. A proof plan
+in prose is not a canary or fork record, so proof scores
+as a miss, the run meta says proof was NOT RUN, and the
+composite caps at 0.65 until real proof records attach.
+For that reason the runner does not freeze a baseline by
+default. `--freeze-baseline` exists for the owner to lock
+a text-only bar on purpose, with that limit written into
+the baseline metadata.
+
+With no key in the environment, `run` exits 2, writes no
+bundle, and reports the blocked models by missing env var
+name. A missing key is NOT RUN, never a zero score.
+
 ## Honest limits
 
 Twelve seed cases measure direction, not mastery. The pack

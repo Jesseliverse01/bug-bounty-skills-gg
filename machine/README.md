@@ -739,6 +739,14 @@ runs means NOT RUN, never a score. Lab: `labs/agent-quality/`.
 MCP: `quality_validate`, `quality_score`,
 `quality_regression`, `quality_compare`, `quality_auto`.
 MCP grows to 180 tools, still no submit tool.
+`quality_runner.py` produces the recorded runs: DeepSeek,
+Qwen, and HY wired by `BENCH_*` env var names only, blind
+prompts from `eval/agent-quality/prompts.json`, three runs
+per model, class-alias detection grading, dupe flag, and
+the humanize lint as the report gate. Text-only runs score
+the proof lane as NOT RUN and cap composite at 0.65; no
+key in env means blocked by missing env var name, no
+bundle, no score. Baseline freezing is owner opt-in.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
