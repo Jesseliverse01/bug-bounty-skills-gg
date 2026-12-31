@@ -1,22 +1,66 @@
 # vulnexgg
 
+A bug-bounty hunting loadout that runs end to end: recon, hypothesis
+ranking, hunting, validation, peer review, and report draft. 632 agent
+skills kept only because they help find Critical and High bugs in
+programs that pay for them, plus a machine that enforces the pipeline
+instead of hoping for it.
+
 I have been hunting bugs long enough to know the uncomfortable part.
 Most reports die before anyone reads the impact. Duplicate. Known
 issue. Out of scope. Informational. The finding was real, the work was
-real, and it still paid nothing.
+real, and it still paid nothing. This repo is how I stopped wasting
+hunts.
 
-This repo is how I stopped wasting hunts. 632 agent skills, kept only
-because they help find Critical and High bugs in programs that pay for
-them.
+## Quickstart
 
-It started as a much bigger collection, 939 skills. That version still
-exists in [bug-bounty-skills](https://github.com/Jesseliverse01/bug-bounty-skills),
-and I still use it, as training data and a duplicate-check corpus. As a
-hunting loadout it was a mistake. An agent carrying forensics,
-compliance, and enterprise playbooks into a web bounty spends its
-context on things that will never appear in scope. I cut it down to
-the classes that get paid, then put back the methodology from people
-who audit for a living.
+One command. It installs the recon tools, the Python environment, the
+extras, then proves the pipeline answers.
+
+```bash
+git clone https://github.com/Jesseliverse01/vulnexgg.git
+cd vulnexgg
+bash bootstrap.sh
+```
+
+`bootstrap.sh` runs six stages in order, each idempotent (a second run
+skips what exists):
+
+1. **preflight** — python >= 3.10, git, curl, 4 GB free disk
+2. **python env** — repo venv, `pip install -e .`, dev deps, `vulnexgg` CLI
+3. **recon tools** — `machine/install.sh` (Go binaries, venvs, resolvers,
+   wordlist, nuclei templates)
+4. **extras** — bbot, solc, clang (the lanes install.sh does not cover)
+5. **verify** — `validate.py` PASS, tools present
+6. **smoke** — `hunt.py`, `hunt_value.py`, MCP `tools/list` all answer
+
+Options:
+
+```bash
+bash bootstrap.sh --profile full   # + nuclei templates, formal fuzzers
+bash bootstrap.sh --doctor         # read-only preflight, writes nothing
+bash bootstrap.sh --dry-run        # print the plan, change nothing
+bash bootstrap.sh --skip-extras    # skip bbot/solc/clang
+bash bootstrap.sh --skip-tools     # Python only, no Go builds
+```
+
+Budget: about 0.5 GB on slim, 1.2 GB on full, half an hour on a small
+box. `machine/install.sh` alone is the lower-level installer with
+`--doctor`, `--dry-run`, `--rollback` and per-section skips; proof and
+numbers live in `machine/FRESH-INSTALL.md`.
+
+After install, a hunt:
+
+```bash
+export PATH="$HOME/workspace/hunt-machine/bin:$PATH"
+vulnexgg --help
+python3 machine/hunt.py init --platform <platform> --target <target>
+```
+
+Read `~/workspace/vulnexgg-logs/WORKFLOW.md` before any hunt. The
+pipeline order is scope, recon, hypothesis, hunt, validation, peer
+review, draft report. Nothing gets skipped silently: a stage that did
+not run is labelled NOT RUN in the denominator.
 
 ## How a hunt runs
 
@@ -164,6 +208,27 @@ window, staleness, and a labeled cost estimate.
 only calls a path complete when every precondition is supplied.
 None of the three grades a finding; claimed severity passes through
 untouched.
+
+## Machine map
+
+`machine/` holds 104 Python modules. Start here:
+
+- hunt state — `hunt.py`
+- scope gate — `scopeguard.py`
+- request gateway — `probe.py`
+- hypothesis ranking — `hypothesis.py`
+- validation — `validation_gate.py`, `evidence_verifier.py`
+- peer review — `peer_review.py`
+- dupe check — `dupe_predict.py`
+- platform trust — `program_trust.py`
+- recon ingest — `hunt_value.py`
+- MCP server — `mcp_server.py` (222 tools)
+- ARTEX bridge — `artex_bridge.py`
+- quality loop — `quality_learn.py`, `humanize_learn.py`
+- agent guard — `agent_guard.py`
+
+Maps: `INDEX.md` (skills), `machine/README.md` (modules),
+`eval/README.md` (benchmarks).
 
 ## Ground rules
 

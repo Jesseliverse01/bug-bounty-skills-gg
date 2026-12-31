@@ -7,6 +7,21 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- One-command install, `bootstrap.sh` at the repo root: six idempotent
+  stages (preflight, repo venv + dev deps + CLI, `machine/install.sh`
+  recon tools, bbot/solc/clang extras, verify, smoke). Flags
+  `--profile slim|full`, `--doctor`, `--dry-run`, `--skip-extras`,
+  `--skip-tools`. It wraps the existing installer and adds the parts it
+  does not cover; README now opens with the Quickstart.
+- ARTEX bridge, `machine/artex_bridge.py`: thin REST client for a
+  self-hosted ARTEX panel, 17 MCP tools mirroring the 16 in ARTEX's own
+  MCP server plus a lead import. Env only (`ARTEX_URL`, `ARTEX_TOKEN`),
+  fail-closed when unset, imported findings enter as leads only.
+- Skill dedupe: 636 to 632. Four near-identical duplicates removed
+  (`cbh-bug-bounty`, `bugcrowd-reporting`, `report-writing`,
+  `web3-audit`), eight colliding names renamed so every frontmatter
+  name and directory name is unique. `INDEX.md` regenerated.
+
 - Agent guard, `machine/agent_guard.py`: three gate shapes
   taken own-written from the JoasASantos/artex-arsenal-kit
   comparison (kit MIT, attribution in `LICENSES.md`; no

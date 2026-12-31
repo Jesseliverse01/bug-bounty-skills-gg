@@ -107,3 +107,20 @@ were not part of this run.
 A full install on a fresh box is just `bash machine/install.sh`
 with no overrides. Budget half an hour and about 8 GB of disk on a
 box this size, less time on a faster one.
+
+## One command, everything
+
+`bootstrap.sh` at the repo root wraps this installer and the parts it
+does not cover (repo venv, dev deps, `vulnexgg` CLI, bbot, solc,
+clang), then verifies and smoke-tests the pipeline. It is idempotent:
+a second run skips what exists.
+
+```bash
+bash bootstrap.sh                 # slim profile, all six stages
+bash bootstrap.sh --profile full  # + nuclei templates, formal fuzzers
+bash bootstrap.sh --doctor        # read-only preflight
+bash bootstrap.sh --dry-run       # print the plan, change nothing
+```
+
+Stage 3 of bootstrap calls this file's installer unchanged; the flags
+above still work if you want the lower-level control.
