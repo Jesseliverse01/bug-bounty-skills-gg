@@ -1,3 +1,7 @@
+import contextlib
+import io
+import json
+import os
 import sys
 import tempfile
 import unittest
@@ -86,6 +90,132 @@ class HumanizeLearnTest(unittest.TestCase):
                      "humanize_record_outcome",
                      "humanize_recall", "humanize_auto"):
             self.assertIn(name, mcp_server.TOOLS)
+
+    def test_pattern_added_and_edit_kept(self):
+        out = hl.edit_lessons(AFTER, BEFORE, "report")
+        kinds = {x["kind"] for x in out["warnings"]}
+        self.assertIn("pattern-added", kinds)
+        kept = hl.edit_lessons(
+            "Clean plain sentence here.\n",
+            "Clean plain sentence here, edited.\n")
+        self.assertEqual(kept["lessons"][0]["kind"], "edit-kept")
+        same = hl.edit_lessons(AFTER, AFTER)
+        self.assertEqual(same["lessons"], [])
+        self.assertEqual(same["changed_lines"], 0)
+
+    def test_protected_code_quotes_severity_move(self):
+        before = 'Run `probe.py` and read "the other record" now. '
+        before += "Severity is High.\n"
+        after = 'Run `other.py` and read "a different record" now. '
+        after += "Severity is Low.\n"
+        out = hl.edit_lessons(before, after)
+        self.assertEqual(set(out["protected_moved"]),
+                         {"code", "quotes", "severity"})
+
+    def test_ledger_refusal_repeat_and_blank_lines(self):
+        marker = "-----" + "BEGIN" + " PRIVATE KEY-----"
+        out = hl.append_ledger(self.ledger, [
+            {"record": "edit", "detail": marker},
+            {"record": "edit", "detail": "plain lesson"},
+            {"record": "edit", "detail": "plain lesson"},
+        ])
+        self.assertEqual(out["refused"], 1)
+        self.assertEqual(out["stored"], 2)
+        self.assertTrue(out["rows"][1]["repeat"])
+        with open(self.ledger, "a", encoding="utf-8") as fh:
+            fh.write("\n\n")
+        self.assertEqual(len(hl.load_ledger(self.ledger)), 2)
+        missing = str(Path(self.dir.name) / "nope.jsonl")
+        self.assertEqual(hl.load_ledger(missing), [])
+
+    def test_outcomes_all_kinds_and_invalid(self):
+        bad = hl.record_outcome(self.ledger, AFTER, "bogus")
+        self.assertFalse(bad["ok"])
+        gap = hl.record_outcome(self.ledger, AFTER, "needs-info",
+                                "repro steps missing", "report")
+        self.assertEqual(gap["lessons"][0]["signal"], "needs-info")
+        gap2 = hl.record_outcome(self.ledger, AFTER, "needs-info")
+        self.assertIn("no feedback", gap2["lessons"][0]["detail"])
+        dirty = hl.record_outcome(self.ledger, BEFORE, "paid")
+        self.assertEqual(dirty["lessons"], [])
+        for outcome in ("duplicate", "closed-known", "rejected",
+                        "bounced"):
+            out = hl.record_outcome(self.ledger, AFTER, outcome)
+            self.assertTrue(out["ok"])
+        st = hl.stats(self.ledger)
+        self.assertEqual(st["decided_denominator"], 6)
+        self.assertEqual(st["outcomes"]["bounced"], 1)
+        self.assertIsNotNone(st["lint_clean_of_decided"])
+
+    def test_stats_and_recall_empty(self):
+        st = hl.stats(self.ledger)
+        self.assertEqual(st["records"], 0)
+        self.assertIsNone(st["lint_clean_rate"])
+        self.assertIsNone(st["accepted_of_decided"])
+        rec = hl.recall(self.ledger, "report web2")
+        self.assertEqual(rec["lessons"], [])
+        self.assertEqual(hl.promote(self.ledger)["proposals"], [])
+
+    def test_promote_non_pattern_and_recall_limit(self):
+        bad = AFTER.replace("42 accounts", "4200 accounts")
+        for _ in range(3):
+            hl.record_edit(self.ledger, BEFORE, bad, "report web2")
+            hl.record_edit(self.ledger, BEFORE, AFTER,
+                           "report graphql")
+        prop = hl.promote(self.ledger)
+        targets = {p["target"] for p in prop["proposals"]}
+        self.assertIn("DESIGN.md patterns to cut", targets)
+        rec = hl.recall(self.ledger, "report web2 idor", limit=1)
+        self.assertEqual(len(rec["lessons"]), 1)
+        self.assertGreater(rec["distinct"], 1)
+
+    def test_auto_pipeline_outcome_and_default_ledger(self):
+        out = hl.auto_pipeline({
+            "ledger": self.ledger, "draft": AFTER,
+            "outcome": "accepted", "feedback": "clean",
+            "context": "report web2"})
+        self.assertTrue(out["outcome"]["ok"])
+        self.assertIn("lint", out)
+        cwd = os.getcwd()
+        os.chdir(self.dir.name)
+        try:
+            empty = hl.auto_pipeline(None)
+        finally:
+            os.chdir(cwd)
+        self.assertEqual(empty["ledger"], "humanize-ledger.jsonl")
+        self.assertEqual(empty["stats"]["records"], 0)
+
+    def test_cli_all_subcommands(self):
+        root = Path(self.dir.name)
+        before = root / "before.md"
+        after = root / "after.md"
+        before.write_text(BEFORE, encoding="utf-8")
+        after.write_text(AFTER, encoding="utf-8")
+
+        def run(*argv):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = hl.main(list(argv))
+            self.assertEqual(code, 0)
+            return json.loads(buf.getvalue())
+
+        out = run("record-edit", self.ledger, str(before),
+                  str(after), "--context", "report web2 idor")
+        self.assertGreater(out["stored"], 0)
+        out = run("record-lint", self.ledger, str(after))
+        self.assertIn("clean", out)
+        out = run("record-outcome", self.ledger, str(after),
+                  "needs-info", "thin repro")
+        self.assertTrue(out["ok"])
+        out = run("record-outcome", self.ledger, str(after),
+                  "accepted")
+        self.assertTrue(out["ok"])
+        out = run("recall", self.ledger, "report", "web2")
+        self.assertTrue(out["lessons"])
+        out = run("stats", self.ledger)
+        self.assertGreater(out["records"], 0)
+        out = run("promote", self.ledger)
+        self.assertIn("proposals", out)
 
 
 if __name__ == "__main__":
