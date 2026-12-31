@@ -27,7 +27,7 @@ Counts are SKILL.md files per group, checked 2026-12-28, 595 total.
 
 - skills/agentic-bug-hunter/: 26 skills, MIT. Source: awarexone/Agentic-Bug-Hunter.
 - skills/anthropic-picks/: 63 skills, Apache-2.0. Source: mukul975/Anthropic-Cybersecurity-Skills.
-- skills/artex/: 4 skills, AGPL-3.0 upstream, pointer and own-written notes only; no AGPL code or text vendored. The same rule covers the BaaRai/ARTEX and failsafe-security/artex comparison behind machine/artex_delta.py and the electron-desktop-audit, homoglyph-identity-attacks, and greybox-source-review skills: ideas compared, writing original, nothing copied.
+- skills/artex/: 23 skills, AGPL-3.0. Source: BaaRai/ARTEX (github.com/BaaRai/ARTEX), community continuation of Autumn-27/ARTEX, LICENSE GNU Affero General Public License v3. Upstream skill text is vendored here under that license with its attribution kept; the AGPL applies to these skill files. machine/artex_delta.py and machine/artex_bridge.py are own-written MIT code that compares against BaaRai/ARTEX and failsafe-security/artex: ideas compared, writing original, nothing copied.
 - skills/auditors/: 109 skills from public auditor skill repos, each folder keeps its upstream license.
 - skills/bitsec/: 1 skill. Corpus metadata CC BY 4.0 with attribution to Dickson Wu; quoted finding text remains the publishers' copyright; dataset fetched locally, never committed.
 - skills/claude-bughunter/: 89 skills, MIT code and CC BY 4.0 skill content. Source: elementalsouls/Claude-BugHunter.
