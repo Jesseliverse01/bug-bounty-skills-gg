@@ -7,6 +7,31 @@ checked by release-qa/check.py.
 ## [Unreleased]
 
 ### Added
+- Agent guard, `machine/agent_guard.py`: three gate shapes
+  taken own-written from the JoasASantos/artex-arsenal-kit
+  comparison (kit MIT, attribution in `LICENSES.md`; no
+  code, text, skill, preset, or installer taken), with the
+  C2 adapters, redirectors, stealth profiles, and sync
+  installer left out. Decoy and honeypot detection scans
+  artifact records or a local tree read-only before open,
+  import, or execute: pickle payloads, shadowed bytecode,
+  hostile git config, hidden form decoders, helper-binary
+  lures, canary markers, symlink escapes, macro documents;
+  high risk blocks execution and an empty scan is NOT RUN.
+  Fingerprint audit checks agent config for assessment
+  labels, identifying user agents, update checks, browser
+  sharing, telemetry, verbose noise, and secret values in
+  place of env var names, with values redacted. Intercept
+  rules deny piped remote shells, secret access, and
+  flagged decoys outright, and ask for the recorded owner
+  decision on clone, install, download, destructive,
+  privilege, and fresh-artifact execution. MCP presets for
+  analysis tools ship disabled by default and only validate
+  as enabled with the owner decision, a pinned version, and
+  the binary sha256 on record. Lab: `labs/agent-guard/`,
+  wired into `tools-ci/run_tests.py`. MCP grows to 205
+  tools, still no submit tool. Nothing dials, executes an
+  artifact, installs, or starts a server from this lane.
 - Privy connect wallet, `machine/privy_wallet.py`: the connect
   flow in front of Web2 and Web3 hunts, gated. Embedded
   wallets by email one-time code, OAuth, or passkey for own

@@ -337,6 +337,18 @@ LANE_REGISTRY = {
                                 "owner, evidence records the "
                                 "address and masks the user "
                                 "id, NOT RUN until recorded"},
+    "agent_guard": {"module": "machine/agent_guard.py",
+                    "phase": "scope",
+                    "purpose": "agent guard lanes: decoy and "
+                               "honeypot detection before "
+                               "open or execute, fingerprint "
+                               "and config leak audit with "
+                               "values redacted, intercept "
+                               "approval rules for clone "
+                               "install pipe-shell secret "
+                               "and artifact execute, MCP "
+                               "presets disabled by default "
+                               "until owner pin and checksum"},
     "quantum_system": {"module": "machine/quantum_system.py",
                        "phase": "hunt",
                        "purpose": "orchestration state machine "

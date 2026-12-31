@@ -832,6 +832,35 @@ stays NOT RUN without a signature or transaction hash. Lab:
 `privy_sign_gate`, `privy_evidence`, `privy_auto`. MCP grows
 to 198 tools, still no submit tool.
 
+## Agent guard: decoys, fingerprints, intercepts
+
+`agent_guard.py` holds the three gate shapes taken own-written
+from the artex-arsenal-kit comparison, with the C2 adapters,
+redirectors, stealth profiles, and sync installer left out.
+Decoy detection scans artifact records or a local tree read-only
+before anything is opened, imported, or executed: pickle
+payloads, shadowed bytecode with no source, hostile git config
+keys, hidden form decoders, helper-binary lures, canary markers,
+symlink escapes, and macro documents. A high-risk marker blocks
+execution, and an empty scan is NOT RUN, never clean. The
+fingerprint audit checks the agent's own config for assessment
+labels, identifying user agents, update checks, browser sharing,
+telemetry, verbose noise, and secret values sitting where an env
+var name belongs; values are redacted, never echoed. Intercept
+rules gate command shapes: piped remote shells, secret access,
+and flagged decoys are denied outright, while clone, install,
+download, destructive, privilege, and fresh-artifact execution
+ask for the recorded owner decision. MCP presets for analysis
+tools ship disabled by default over stdio-local transport and
+only validate as enabled with the owner decision, a pinned
+version, and the binary sha256 on record; remote endpoints and
+shell command strings are refused. Nothing here dials a network,
+executes an artifact, installs a tool, or starts a server.
+Lab: `labs/agent-guard/`. MCP: `guard_decoy`, `guard_decoy_tree`,
+`guard_fingerprint`, `guard_intercept`, `guard_presets`,
+`guard_preset_validate`, `guard_auto`. MCP grows to 205 tools,
+still no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

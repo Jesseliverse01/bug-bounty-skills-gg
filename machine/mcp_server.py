@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ad_protocol_audit  # noqa: E402
+import agent_guard  # noqa: E402
 import agent_quality  # noqa: E402
 import approval_replay  # noqa: E402
 import artex_delta as delta  # noqa: E402
@@ -585,6 +586,20 @@ TOOLS = {
         privy_wallet.evidence_record(a.get("record")), []),
     "privy_auto": (lambda a:
         privy_wallet.auto_pipeline(a.get("bundle")), []),
+    "guard_decoy": (lambda a:
+        agent_guard.decoy_scan(a.get("bundle")), []),
+    "guard_decoy_tree": (lambda a:
+        agent_guard.decoy_scan_tree(a["path"]), ["path"]),
+    "guard_fingerprint": (lambda a:
+        agent_guard.fingerprint_audit(a.get("config")), []),
+    "guard_intercept": (lambda a:
+        agent_guard.intercept_gate(a.get("request")), []),
+    "guard_presets": (lambda a:
+        agent_guard.mcp_presets(a.get("name")), []),
+    "guard_preset_validate": (lambda a:
+        agent_guard.preset_validate(a.get("preset")), []),
+    "guard_auto": (lambda a:
+        agent_guard.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

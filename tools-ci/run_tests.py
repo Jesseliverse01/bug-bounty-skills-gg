@@ -25,6 +25,7 @@ SUITES = [
     ["eval/quality_regression.py", "check"],
     ["labs/value-wave/run_lab.py"],
     ["labs/privy-wallet/run_lab.py"],
+    ["labs/agent-guard/run_lab.py"],
 ]
 
 
