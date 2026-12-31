@@ -39,8 +39,8 @@ import fuzz_pipeline  # noqa: E402
 import har_client  # noqa: E402
 import honesty_gate  # noqa: E402
 import humanize_learn  # noqa: E402
-import hunt_value  # noqa: E402
 import hunt as hunt_mod  # noqa: E402
+import hunt_value  # noqa: E402
 import idor as idor_mod  # noqa: E402
 import l1_node_audit  # noqa: E402
 import multi_model_review  # noqa: E402
