@@ -57,9 +57,67 @@ class ArtexBridgeTest(unittest.TestCase):
             input=msg, capture_output=True, text=True, timeout=60,
         ).stdout
         tools = [t["name"] for t in json.loads(out)["result"]["tools"]]
-        for name in ("artex_status", "artex_findings", "artex_import_findings",
-                     "artex_retest", "artex_coverage", "artex_frontier"):
+        for name in ("artex_status", "artex_companies", "artex_tasks",
+                     "artex_task", "artex_create_task", "artex_findings",
+                     "artex_finding", "artex_poc_bundle", "artex_coverage",
+                     "artex_frontier", "artex_egress", "artex_report",
+                     "artex_retests", "artex_active_retests", "artex_retest",
+                     "artex_set_status", "artex_import_findings"):
             self.assertIn(name, tools)
+
+    def test_set_status_rejects_unknown_value(self):
+        res = artex_bridge.set_status(1, "not-a-status")
+        self.assertFalse(res["ok"])
+        self.assertIn("status must be one of", res["reason"])
+
+    def test_poc_bundle_format_validated(self):
+        res = artex_bridge.poc_bundle(1, "bogus")
+        self.assertFalse(res["ok"])
+        self.assertIn("not configured", res["reason"])
+
+    def test_all_16_artex_paths_are_reachable(self):
+        """Each bridge function must hit the same path ARTEX MCP server uses."""
+        seen = []
+        orig = artex_bridge._call
+
+        def spy(method, path, *a, **kw):
+            seen.append((method, path))
+            return orig(method, path, *a, **kw)
+
+        artex_bridge._call = spy
+        try:
+            artex_bridge.health()
+            artex_bridge.companies()
+            artex_bridge.tasks()
+            artex_bridge.task(7)
+            artex_bridge.findings(7)
+            artex_bridge.finding(9)
+            artex_bridge.poc_bundle(9)
+            artex_bridge.coverage(7)
+            artex_bridge.frontier(7)
+            artex_bridge.egress(7)
+            artex_bridge.report(7)
+            artex_bridge.retests(9)
+            artex_bridge.active_retests()
+            artex_bridge.start_retest(9)
+            artex_bridge.set_status(9, "valid")
+            artex_bridge.create_task("d", "g")
+        finally:
+            artex_bridge._call = orig
+        paths = [p.split("?")[0] for _, p in seen]
+        self.assertIn("/api/health", paths)
+        self.assertIn("/api/companies", paths)
+        self.assertIn("/api/tasks", paths)
+        self.assertIn("/api/tasks/7", paths)
+        self.assertIn("/api/tasks/7/coverage", paths)
+        self.assertIn("/api/tasks/7/coverage/frontier", paths)
+        self.assertIn("/api/tasks/7/egress", paths)
+        self.assertIn("/api/report", paths)
+        self.assertIn("/api/exploration/findings", paths)
+        self.assertIn("/api/exploration/findings/9", paths)
+        self.assertIn("/api/exploration/findings/9/poc-bundle", paths)
+        self.assertIn("/api/exploration/findings/9/retests", paths)
+        self.assertIn("/api/exploration/findings/retests/active", paths)
 
 
 if __name__ == "__main__":

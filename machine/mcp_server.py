@@ -120,19 +120,36 @@ TOOLS = {
     "ingest_scan": (lambda a: delta.ingest_scan(a["tool"], a["text"]),
                     ["tool", "text"]),
     "artex_status": (lambda a: artex_bridge.health(), []),
+    "artex_companies": (lambda a: artex_bridge.companies(), []),
     "artex_tasks": (lambda a: artex_bridge.tasks(), []),
-    "artex_findings": (lambda a: artex_bridge.findings(a["task_id"]),
-                       ["task_id"]),
+    "artex_task": (lambda a: artex_bridge.task(a["task_id"]), ["task_id"]),
+    "artex_create_task": (lambda a: artex_bridge.create_task(
+        a["description"], a["goal"], a.get("company_ids"), a.get("turbo", False),
+        a.get("task_mode", "goal"), a.get("coverage_profile")),
+        ["description", "goal"]),
+    "artex_findings": (lambda a: artex_bridge.findings(a.get("task_id")),
+                       []),
+    "artex_finding": (lambda a: artex_bridge.finding(
+        a["finding_id"], a.get("context_task")), ["finding_id"]),
+    "artex_poc_bundle": (lambda a: artex_bridge.poc_bundle(
+        a["finding_id"], a.get("format", "json"), a.get("context_task")),
+        ["finding_id"]),
     "artex_coverage": (lambda a: artex_bridge.coverage(a["task_id"]),
                        ["task_id"]),
-    "artex_frontier": (lambda a: artex_bridge.frontier(a["task_id"]),
-                       ["task_id"]),
+    "artex_frontier": (lambda a: artex_bridge.frontier(
+        a["task_id"], a.get("limit", 50)), ["task_id"]),
+    "artex_egress": (lambda a: artex_bridge.egress(a["task_id"]), ["task_id"]),
     "artex_report": (lambda a: artex_bridge.report(a["task_id"]),
                      ["task_id"]),
+    "artex_retests": (lambda a: artex_bridge.retests(a["finding_id"]),
+                      ["finding_id"]),
+    "artex_active_retests": (lambda a: artex_bridge.active_retests(), []),
+    "artex_retest": (lambda a: artex_bridge.start_retest(
+        a["finding_id"], a.get("note", "")), ["finding_id"]),
+    "artex_set_status": (lambda a: artex_bridge.set_status(
+        a["finding_id"], a["status"]), ["finding_id", "status"]),
     "artex_import_findings": (lambda a: artex_bridge.import_findings(
         a["task_id"], a.get("out", "")), ["task_id"]),
-    "artex_retest": (lambda a: artex_bridge.start_retest(a["finding_id"]),
-                     ["finding_id"]),
     "repeater": (lambda a: delta.repeater(a["exchange"], a["scope_file"],
                                           a.get("identity_headers"),
                                           a.get("mutations")),

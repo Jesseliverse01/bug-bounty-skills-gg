@@ -965,9 +965,12 @@ name only (`ARTEX_URL`, `ARTEX_TOKEN`); with either missing every call
 answers `{"ok": false, "reason": "artex not configured"}` instead of
 guessing. `import` converts ARTEX findings into the vulnexgg finding
 list shape, but they enter as leads only: `validation_gate` and
-`peer_review` still decide. MCP tools: `artex_status`, `artex_tasks`,
-`artex_findings`, `artex_coverage`, `artex_frontier`, `artex_report`,
-`artex_import_findings`, `artex_retest`.
+`peer_review` still decide. MCP tools: `artex_status`, `artex_companies`, `artex_tasks`, `artex_task`,
+`artex_create_task`, `artex_findings`, `artex_finding`, `artex_poc_bundle`,
+`artex_coverage`, `artex_frontier`, `artex_egress`, `artex_report`,
+`artex_retests`, `artex_active_retests`, `artex_retest`, `artex_set_status`,
+`artex_import_findings` (17 tools, mirroring the 16 in ARTEX's own MCP server
+plus the lead import).
 
 ## Whitebox coverage, privacy gateway, signed RoE, sandbox lane
 
