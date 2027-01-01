@@ -128,6 +128,7 @@ complete list so nothing is undocumented.
 - `proof_harness.py` — Dual-run control gate, fresh replay, review merge/drop, authz two-account pass, egress and consent plans, checkpoint limits.
 - `autonomous_graph.py` — Dual asset/exploration graph, intent frontier, worker lease claims, fact expansion, coverage map, hash-chained checkpoint.
 - `orchestrator.py` — Scheduler ticks, worker assignment by lane/capacity/load, budget and stop conditions, proof queue grading.
+- `drain_web3.py` — Web3 drain taxonomy, invariant property plan, variant checklists, weird-token fixtures, fork canary grading.
 - `tool_governance.py` — Governed tool execution, output sanitization, installer care.
 - `traffic_native.py` — Traffic-native session graph, rules-as-data, remote nodes.
 - `validation_gate.py` — Validation gate: a finding does not enter REPORT.md on a hunch.
@@ -1057,6 +1058,25 @@ deterministically. Nothing dials, executes, or submits. Lab:
 `orch_ingest`, `orch_proof`, `orch_status`, `orch_run`,
 `orch_checkpoint`, `orch_auto`. MCP grows to 254 tools, still
 no submit tool.
+
+`drain_web3.py` turns the Web3 drain classes into machine checks:
+twelve classes from reentrancy and oracle/flash manipulation to
+share inflation, bridge messages, weird tokens, and decimal
+scaling, each with value path, surface signals, invariants, and
+proof checks. Taxonomy classifies incident or lead records with a
+semantic fingerprint for dupe comparison, and an empty corpus is
+incomplete, never clean. The invariant plan needs named contract
+scope, empty scope refuses, and emits property names plus runner
+argv shapes for Foundry, Echidna, and Medusa without executing
+anything. Reentrancy, bridge, and weird-token checklists and the
+fixture matrix keep NOT RUN in the denominator. The fork canary
+grader confirms only a pinned-block record with positive attack
+delta, zero control delta, and an output hash inside named scope;
+missing pieces stay NOT RUN, claimed severity stays verbatim, and
+a class match alone is a lead. Lab: `labs/drain-web3/`. MCP:
+`drain_catalog`, `drain_taxonomy`, `drain_invariant`,
+`drain_checklist`, `drain_fixture`, `drain_canary`, `drain_rank`,
+`drain_auto`. MCP grows to 262 tools, still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 

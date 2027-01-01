@@ -30,6 +30,7 @@ SUITES = [
     ["labs/proof-harness/run_lab.py"],
     ["labs/autonomous-graph/run_lab.py"],
     ["labs/orchestrator/run_lab.py"],
+    ["labs/drain-web3/run_lab.py"],
 ]
 
 

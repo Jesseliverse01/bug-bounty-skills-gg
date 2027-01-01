@@ -30,6 +30,7 @@ import bug_map  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cross_protocol  # noqa: E402
 import cve_intel  # noqa: E402
+import drain_web3  # noqa: E402
 import decompiler_lane  # noqa: E402
 import defender_shield  # noqa: E402
 import dns_health  # noqa: E402
@@ -676,6 +677,18 @@ TOOLS = {
     "orch_run": (lambda a: orchestrator.run(a.get("bundle")), []),
     "orch_checkpoint": (lambda a: orchestrator.checkpoint(a.get("bundle")), []),
     "orch_auto": (lambda a: orchestrator.auto_pipeline(a.get("bundle")), []),
+    "drain_catalog": (lambda a: drain_web3.catalog(a.get("bundle")), []),
+    "drain_taxonomy": (lambda a: drain_web3.taxonomy(a.get("bundle")), []),
+    "drain_invariant": (lambda a:
+        drain_web3.invariant_plan(a.get("bundle")), []),
+    "drain_checklist": (lambda a:
+        drain_web3.checklist(a.get("bundle")), []),
+    "drain_fixture": (lambda a:
+        drain_web3.fixture_plan(a.get("bundle")), []),
+    "drain_canary": (lambda a: drain_web3.canary(a.get("bundle")), []),
+    "drain_rank": (lambda a: drain_web3.rank(a.get("bundle")), []),
+    "drain_auto": (lambda a:
+        drain_web3.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

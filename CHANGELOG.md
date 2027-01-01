@@ -17,6 +17,21 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Web3 drain lane, `machine/drain_web3.py`: twelve drain classes
+  (reentrancy, oracle/flash, share inflation, access/upgrade,
+  signature replay, bridge message, accounting invariant,
+  liquidation, weird token, governance flash, decimal scaling,
+  arbitrary call) with value path, signals, invariants, and proof
+  checks, own-written from public incident taxonomy and property
+  patterns with no PoC or fixture code copied. Taxonomy classifies
+  records with a semantic fingerprint and an empty corpus stays
+  incomplete; invariant plans need named contract scope and emit
+  Foundry/Echidna/Medusa runner shapes without executing;
+  reentrancy, bridge, and weird-token checklists plus the fixture
+  matrix keep NOT RUN in the denominator; fork canary grading
+  confirms only pinned-block attack delta with inert control and
+  output hash. Lab `labs/drain-web3/`. MCP grows 254 to 262
+  tools, still no submit tool.
 - Orchestration, `machine/orchestrator.py`: scheduler ticks over
   the autonomous graph that reclaim expired leases, check hard
   stop conditions (spend, time, rounds, no progress, coverage

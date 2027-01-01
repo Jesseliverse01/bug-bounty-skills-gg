@@ -200,6 +200,19 @@ code, prompt text, playbooks, or dataset rows were vendored.
   or installed for this module. Vendored ARTEX skills keep the
   separate attribution above.
   Source: https://github.com/BaaRai/ARTEX
+- Web3 drain patterns, compared 2027-01-01 and adapted as
+  original code in `machine/drain_web3.py`, no incident PoC,
+  property text, checklist text, or fixture code copied:
+  SunWeb3Sec/DeFiHackLabs (Apache-2.0 repo) for incident
+  taxonomy shape, crytic/properties (AGPL-3.0) and
+  a16z/erc4626-tests (AGPL-3.0) for invariant property shape,
+  pcaversaccio/reentrancy-attacks (AGPL-3.0) for reentrancy
+  variant shape, coinspect/learn-evm-attacks (MIT) for bridge
+  and liquidation pattern shape, d-xo/weird-erc20 (no license
+  detected, pointer only) for weird-token fixture shape, and
+  theredguild/damn-vulnerable-defi (MIT) for access-control
+  fixture shape. Only class names, invariant ideas, and check
+  shapes were adapted; wording and code here are original.
 - CVE intelligence patterns, compared 2026-12-29 and adapted as
   original code in `machine/cve_intel.py`, no code or text copied:
   kijultzy/exploitpulse (MIT) for urgency scoring shape, EPSS
