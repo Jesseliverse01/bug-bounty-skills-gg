@@ -1,4 +1,6 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -100,24 +102,186 @@ class BrokenLink(unittest.TestCase):
         self.assertTrue(all(c["domain"] != "example.net"
                             for c in out["candidates"]))
 
-    def test_proof_plan_blocks_purchase(self):
+    def test_proof_plan_arms_auto_register(self):
         out = bl.proof_plan({
             "pages": [PAGE], "claimed_severity": "High",
             "domain_records": {
                 "example.net": {"state": "available_candidate",
                                 "evidence": "registrar record"}}})
         plan = out["plans"][0]
-        self.assertIn("auto-register the domain", plan["blocked"])
+        self.assertNotIn("auto-register the domain",
+                         plan["blocked"])
+        self.assertIn("owner-armed", plan["auto_register"])
         self.assertEqual(plan["status"], "NOT RUN")
         self.assertEqual(plan["claimed_severity"], "High")
+
+    def _register_bundle(self, **config):
+        base = {"armed": True, "max_price": 20,
+                "currency": "USD",
+                "allowlist": ["example.net"]}
+        base.update(config)
+        return {"pages": [PAGE], "claimed_severity": "High",
+                "domain_records": {
+                    "example.net": {
+                        "state": "available_candidate",
+                        "evidence": "registrar record"}},
+                "auto_register": base}
+
+    def _transport(self, price="11.08", avail="yes",
+                   premium="no", create_status="SUCCESS"):
+        calls = []
+
+        def call(method, url, headers, body):
+            calls.append((method, url, headers, body))
+            if "checkDomain" in url:
+                return 200, {"status": "SUCCESS", "response": {
+                    "avail": avail, "price": price,
+                    "premium": premium}}
+            return 200, {"status": create_status,
+                         "orderId": "ord-1",
+                         "requestId": "req-1"}
+
+        return call, calls
+
+    def test_register_armed_within_cap_executes(self):
+        call, calls = self._transport()
+        out = bl.register(
+            self._register_bundle(), transport=call,
+            environ={"PORKBUN_API_KEY": "pk-test",
+                     "PORKBUN_SECRET_API_KEY": "sk-test"})
+        self.assertEqual(out["status"], "registered")
+        self.assertEqual(out["quoted_price"], "11.08")
+        self.assertEqual(out["order_id"], "ord-1")
+        self.assertEqual(out["claimed_severity"], "High")
+        self.assertEqual(out["ledger"]["status"], "registered")
+        self.assertNotIn("sk-test", str(out))
+        self.assertEqual(len(calls), 2)
+        self.assertIn("checkDomain/example.net", calls[0][1])
+        self.assertIn("domain/create/example.net", calls[1][1])
+        self.assertEqual(calls[1][3]["cost"], 1108)
+        self.assertEqual(calls[1][3]["agreeToTerms"], "yes")
+        self.assertFalse(calls[1][3]["dryRun"])
+
+    def test_register_above_cap_and_premium_abort(self):
+        env = {"PORKBUN_API_KEY": "pk",
+               "PORKBUN_SECRET_API_KEY": "sk"}
+        call, calls = self._transport(price="25.00")
+        out = bl.register(self._register_bundle(),
+                          transport=call, environ=env)
+        self.assertEqual(out["status"], "above_cap")
+        self.assertEqual(len(calls), 1)
+        call, calls = self._transport(premium="yes")
+        out = bl.register(self._register_bundle(),
+                          transport=call, environ=env)
+        self.assertEqual(out["status"], "premium")
+        self.assertEqual(len(calls), 1)
+        call, _ = self._transport(avail="no")
+        out = bl.register(self._register_bundle(),
+                          transport=call, environ=env)
+        self.assertEqual(out["status"], "not_available")
+
+    def test_register_unarmed_unknown_and_missing_env(self):
+        bundle = self._register_bundle(armed=False)
+        out = bl.register(bundle)
+        self.assertEqual(out["status"], "not_armed")
+        self.assertIn("armed=true", out["reason"])
+        bundle = self._register_bundle()
+        bundle["domain_records"] = {}
+        bundle["domain"] = "example.net"
+        out = bl.register(bundle, environ={})
+        self.assertEqual(out["status"], "NOT RUN")
+        self.assertIn("unknown stays unknown", out["reason"])
+        out = bl.register(self._register_bundle(), environ={})
+        self.assertEqual(out["status"], "NOT RUN")
+        self.assertIn("PORKBUN_API_KEY", out["reason"])
+
+    def test_register_idempotent_and_dry_run(self):
+        bundle = self._register_bundle()
+        bundle["owned_domains"] = ["example.net"]
+        call, calls = self._transport()
+        out = bl.register(bundle, transport=call, environ={})
+        self.assertEqual(out["status"], "already_registered")
+        self.assertTrue(out["idempotent"])
+        self.assertEqual(calls, [])
+        call, calls = self._transport()
+        out = bl.register(
+            self._register_bundle(dry_run=True), transport=call,
+            environ={"PORKBUN_API_KEY": "pk",
+                     "PORKBUN_SECRET_API_KEY": "sk"})
+        self.assertEqual(out["status"], "dry_run")
+        self.assertTrue(calls[1][3]["dryRun"])
+
+    def test_register_allowlist_and_candidate_id(self):
+        env = {"PORKBUN_API_KEY": "pk",
+               "PORKBUN_SECRET_API_KEY": "sk"}
+        out = bl.register(
+            self._register_bundle(allowlist=["other.example"]),
+            environ=env)
+        self.assertEqual(out["status"], "not_allowlisted")
+        assessed = bl.assess(self._register_bundle())
+        cand = assessed["candidates"][0]
+        self.assertTrue(cand["candidate_id"])
+        self.assertEqual(cand["evidence"], "registrar record")
+        bundle = self._register_bundle(
+            allowlist=[], candidate_ids=[cand["candidate_id"]])
+        bundle["candidate_id"] = cand["candidate_id"]
+        call, _ = self._transport()
+        out = bl.register(bundle, transport=call, environ=env)
+        self.assertEqual(out["status"], "registered")
+        self.assertEqual(out["candidate_id"],
+                         cand["candidate_id"])
+
+    def test_register_errors_ledger_and_bad_config(self):
+        env = {"PORKBUN_API_KEY": "pk",
+               "PORKBUN_SECRET_API_KEY": "sk"}
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp) / "nested" / "ledger.jsonl"
+            call, _ = self._transport(create_status="ERROR")
+            out = bl.register(
+                self._register_bundle(ledger_path=str(ledger)),
+                transport=call, environ=env)
+            self.assertEqual(out["status"], "registrar_error")
+            saved = json.loads(ledger.read_text().strip())
+            self.assertEqual(saved["status"], "registrar_error")
+            self.assertEqual(saved["credential_env"],
+                             ["PORKBUN_API_KEY",
+                              "PORKBUN_SECRET_API_KEY"])
+            self.assertNotIn("sk", ledger.read_text()
+                             .replace("PORKBUN_SECRET_API_KEY", ""))
+
+        def boom(method, url, headers, body):
+            raise OSError("offline")
+
+        out = bl.register(self._register_bundle(),
+                          transport=boom, environ=env)
+        self.assertEqual(out["status"], "registrar_error")
+        self.assertIn("OSError", out["reason"])
+        for config, status in [
+                ({"registrar": "other"}, "unsupported"),
+                ({"currency": "IDR"}, "unsupported"),
+                ({"max_price": "nope"}, "not_armed"),
+                ({"api_key_env": "not a name"}, "not_armed")]:
+            out = bl.register(self._register_bundle(**config),
+                              environ=env)
+            self.assertEqual(out["status"], status)
+        bundle = self._register_bundle()
+        bundle["candidate"] = {
+            "domain": "example.net",
+            "state": "available_candidate",
+            "evidence": "registrar record",
+            "guards": ["reserved name"]}
+        out = bl.register(bundle, environ=env)
+        self.assertEqual(out["status"], "reserved")
+        self.assertEqual(bl.register("nope")["status"], "rejected")
 
     def test_auto_and_mcp_wiring(self):
         out = bl.auto_pipeline({"pages": [PAGE]})
         self.assertEqual(out["findings"], 0)
-        self.assertEqual(len(mcp_server.TOOLS), 267)
+        self.assertEqual(out["register"]["status"], "not_armed")
+        self.assertEqual(len(mcp_server.TOOLS), 268)
         for name in ("broken_link_extract", "broken_link_assess",
-                     "broken_link_proof", "broken_link_fixture",
-                     "broken_link_auto"):
+                     "broken_link_proof", "broken_link_register",
+                     "broken_link_fixture", "broken_link_auto"):
             self.assertIn(name, mcp_server.TOOLS)
 
 

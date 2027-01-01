@@ -222,13 +222,13 @@ untouched.
 - dupe check: `dupe_predict.py`
 - platform trust: `program_trust.py`
 - recon ingest: `hunt_value.py`
-- MCP server: `mcp_server.py` (267 tools)
+- MCP server: `mcp_server.py` (268 tools)
 - gated tool execution: `tool_execution.py`
 - proof harness: `proof_harness.py` dual-run control, fresh replay, authz two-account pass
 - autonomous workflow: `autonomous_graph.py` dual graph, intent frontier, worker lease claims, coverage map
 - orchestration: `orchestrator.py` scheduler ticks, worker assignment by lane and capacity, budget and stop conditions, proof queue
 - Web3 drain: `drain_web3.py` drain taxonomy, invariant plan, reentrancy/bridge/weird-token checklists, fork canary grading
-- broken link: `broken_link.py` expired external domain references ranked by execution trust, proof planned without buying the domain
+- broken link: `broken_link.py` expired external domain references ranked by execution trust, owner-armed auto-register within a price cap
 - ARTEX bridge: `artex_bridge.py`
 - quality loop: `quality_learn.py`, `humanize_learn.py`
 - agent guard: `agent_guard.py`

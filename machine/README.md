@@ -1085,12 +1085,19 @@ and form actions, which outrank images, stylesheets, and plain
 links, and login or checkout pages raise the score. Unknown
 domain state stays unknown with the live check NOT RUN, dangling
 CNAME records route to the subdomain takeover lane, and parked,
-reserved, or shared CDN domains are suppressed. Proof planning
-stops at availability and target load evidence. Registering the
-domain is an owner spending decision and is never automated.
+reserved, or shared CDN domains are suppressed. Auto-register is
+owner-armed: set `auto_register.armed`, a USD `max_price` cap, and
+Porkbun credential env var names (`PORKBUN_API_KEY`,
+`PORKBUN_SECRET_API_KEY` by default), optionally with a domain
+allowlist or candidate IDs. Once armed, the lane quotes the domain
+and registers it without another prompt when it is available,
+non-premium, and within cap; every attempt lands in a ledger record
+with credentials redacted. Unknown state stays NOT RUN, dry run is
+optional, and an already-owned domain returns idempotently.
 MCP: `broken_link_extract`, `broken_link_assess`,
-`broken_link_proof`, `broken_link_fixture`, `broken_link_auto`.
-MCP grows to 267 tools, still no submit tool.
+`broken_link_proof`, `broken_link_register`,
+`broken_link_fixture`, `broken_link_auto`.
+MCP grows to 268 tools, still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
