@@ -17,6 +17,15 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- ARTEX 0.7.3 pattern deltas, `machine/artex073.py`: proof-carrying
+  PoC bundle with JSON manifest, optional deterministic ZIP, secret
+  stripping, negative control, replay and fix-verification plans,
+  verified only with attack plus inert control plus output hash;
+  gap chains exactly one capability short; hypothesis tournament
+  with ties explicit and losers kept; deferred tool schema stubs
+  with measured byte savings. Own-written, offline, leads only with
+  proof NOT RUN, claimed severity verbatim. Lab `labs/artex073/`.
+  MCP grows 279 to 284 tools, still no submit tool.
 - Recon delta lane, `machine/recon_delta.py`: recon candidates
   ranked by value, trust boundary, novelty, and forgotten-asset
   signals with anti-pattern warnings and out-of-scope drops;

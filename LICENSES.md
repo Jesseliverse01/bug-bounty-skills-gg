@@ -489,3 +489,10 @@ code, prompt text, playbooks, or dataset rows were vendored.
   mapping, and funds-at-risk shapes read as ideas only. No text,
   checklist, payload, or code taken; `machine/recon_delta.py`
   is an original stdlib implementation over hunter records.
+
+- BaaRai/ARTEX 0.7.3 (AGPL-3.0): proof-carrying PoC bundle,
+  near-miss gap chain, hypothesis tournament, and deferred tool
+  schema shapes read as ideas only from the release notes. No code,
+  text, payload, or runtime taken; `machine/artex073.py` is an
+  original stdlib implementation over hunter-supplied records.
+  Source: https://github.com/BaaRai/ARTEX/releases

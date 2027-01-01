@@ -390,8 +390,14 @@ and funds-at-risk grading in `machine/recon_delta.py` follow the
 same rule: an unmeasured funds claim stays NOT RUN and never
 becomes a reportable number.
 
+The ARTEX 0.7.3 deltas in `machine/artex073.py` follow the same
+rule: a PoC bundle is verified only with an attack record, an
+inert control, and an output hash, gap chains and tournaments
+produce leads and rankings rather than findings, and deferred
+schemas measure savings without executing a tool.
+
 Submit stays the owner's decision. The MCP server exposes
-279 tools and no submit tool, on purpose, and no reply,
+284 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

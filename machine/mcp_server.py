@@ -15,6 +15,7 @@ import ad_protocol_audit  # noqa: E402
 import agent_guard  # noqa: E402
 import agent_quality  # noqa: E402
 import approval_replay  # noqa: E402
+import artex073  # noqa: E402
 import artex_bridge  # noqa: E402
 import artex_delta as delta  # noqa: E402
 import attack_path  # noqa: E402
@@ -726,6 +727,16 @@ TOOLS = {
         recon_delta.funds_risk(a.get("bundle")), []),
     "recon_delta_auto": (lambda a:
         recon_delta.auto_pipeline(a.get("bundle")), []),
+    "poc_bundle": (lambda a:
+        artex073.poc_bundle(a.get("bundle")), []),
+    "gap_chains": (lambda a:
+        artex073.gap_chains(a.get("bundle")), []),
+    "hypothesis_tournament": (lambda a:
+        artex073.hypothesis_tournament(a.get("bundle")), []),
+    "deferred_schema": (lambda a:
+        artex073.deferred_schema(a.get("bundle")), []),
+    "artex073_auto": (lambda a:
+        artex073.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

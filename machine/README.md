@@ -1125,6 +1125,24 @@ Claimed severity stays verbatim, output is a lead. Lab:
 `funds_risk`, `recon_delta_auto`. MCP grows to 279 tools, still
 no submit tool.
 
+## ARTEX 0.7.3 pattern deltas
+
+`artex073.py` packages a finding as a proof-carrying bundle: JSON
+manifest, report Markdown, PoC file and evidence hashes, negative
+control, replay instructions, and a fix-verification replay plan,
+with secrets stripped and an optional deterministic ZIP. Verified
+needs an attack record, an inert control, and an output hash;
+anything less stays a lead with proof NOT RUN. `gap_chains` surfaces
+attack chains exactly one capability short and names the missing
+precondition. `hypothesis_tournament` ranks hunt hypotheses
+round-robin by expected value, evidence, cost, and dupe risk, with
+ties explicit and losers kept. `deferred_schema` emits compact tool
+stubs first and full schemas only for named tools, measuring the
+byte saving without executing anything. Claimed severity stays
+verbatim. Lab: `labs/artex073/`. MCP: `poc_bundle`, `gap_chains`,
+`hypothesis_tournament`, `deferred_schema`, `artex073_auto`. MCP
+grows 279 to 284 tools, still no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

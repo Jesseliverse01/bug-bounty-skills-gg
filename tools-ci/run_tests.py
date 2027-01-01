@@ -33,6 +33,7 @@ SUITES = [
     ["labs/drain-web3/run_lab.py"],
     ["labs/workflow-web2/run_lab.py"],
     ["labs/recon-delta/run_lab.py"],
+    ["labs/artex073/run_lab.py"],
 ]
 
 
