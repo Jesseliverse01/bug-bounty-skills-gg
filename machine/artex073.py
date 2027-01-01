@@ -7,7 +7,9 @@ package a finding as a proof-carrying bundle, surface attack chains
 exactly one capability short, rank hunt hypotheses head to head, and
 emit compact tool stubs before full schemas.
 
-Nothing here dials a target, runs a PoC, executes a tool, or submits
+Nothing here dials a target or submits; running a bundle's PoC is
+the gated local runner in ``bundle_runner.py``, reached only when
+``run_bundle`` is set. Nothing here executes a tool or submits
 a report. Secrets are stripped from bundles, a finding without a run
 record stays a lead with proof NOT RUN, claimed severity is copied
 verbatim, and submit remains the owner's decision.
@@ -234,6 +236,11 @@ def auto_pipeline(bundle):
            "submit": "owner-decision-only"}
     if bundle.get("finding"):
         out["poc_bundle"] = poc_bundle(bundle)
+    if bundle.get("run_bundle"):
+        import bundle_runner  # local: avoids a cycle at import time
+        out["bundle_run"] = bundle_runner.bundle_run(bundle)
+        out["proof"] = out["bundle_run"]["proof"]
+        out["findings"] = out["bundle_run"]["findings"]
     if bundle.get("chains"):
         out["gap_chains"] = gap_chains(bundle)
     if bundle.get("hypotheses"):

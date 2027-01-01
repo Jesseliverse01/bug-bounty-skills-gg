@@ -115,7 +115,7 @@ class BrokenLink(unittest.TestCase):
     def test_auto_and_mcp_wiring(self):
         out = bl.auto_pipeline({"pages": [PAGE]})
         self.assertEqual(out["findings"], 0)
-        self.assertEqual(len(mcp_server.TOOLS), 293)
+        self.assertEqual(len(mcp_server.TOOLS), 295)
         for name in ("broken_link_extract", "broken_link_assess",
                      "broken_link_proof", "broken_link_fixture",
                      "broken_link_auto"):

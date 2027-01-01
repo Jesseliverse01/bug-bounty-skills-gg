@@ -507,6 +507,7 @@ code, prompt text, playbooks, or dataset rows were vendored.
 - BaaRai/ARTEX 0.7.3 (AGPL-3.0): proof-carrying PoC bundle,
   near-miss gap chain, hypothesis tournament, and deferred tool
   schema shapes read as ideas only from the release notes. No code,
-  text, payload, or runtime taken; `machine/artex073.py` is an
-  original stdlib implementation over hunter-supplied records.
+  text, payload, or runtime taken; `machine/artex073.py` and
+  the gated bundle runner in `machine/bundle_runner.py` are
+  original stdlib implementations over hunter-supplied records.
   Source: https://github.com/BaaRai/ARTEX/releases

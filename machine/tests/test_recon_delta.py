@@ -60,7 +60,7 @@ class ReconDeltaTests(unittest.TestCase):
         for name in ("recon_rank", "vuln_map", "funds_risk",
                      "recon_delta_auto"):
             self.assertIn(name, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 293)
+        self.assertEqual(len(mcp_server.TOOLS), 295)
 
 
 if __name__ == "__main__":

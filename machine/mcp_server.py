@@ -29,6 +29,7 @@ import broken_link  # noqa: E402
 import browser_agent  # noqa: E402
 import budget_governor  # noqa: E402
 import bug_map  # noqa: E402
+import bundle_runner  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cross_protocol  # noqa: E402
 import cve_intel  # noqa: E402
@@ -739,6 +740,10 @@ TOOLS = {
         artex073.deferred_schema(a.get("bundle")), []),
     "artex073_auto": (lambda a:
         artex073.auto_pipeline(a.get("bundle")), []),
+    "bundle_run": (lambda a:
+        bundle_runner.bundle_run(a.get("bundle")), []),
+    "bundle_verify_record": (lambda a:
+        bundle_runner.bundle_verify_record(a.get("bundle")), []),
     "web2_catalog": (lambda a:
         web2_checks.check_catalog(a.get("bundle")), []),
     "web2_har": (lambda a:

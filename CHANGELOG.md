@@ -17,6 +17,18 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Bundle runner, `machine/bundle_runner.py`: connects the
+  `artex073.py` PoC bundle to the proof harness with a gated
+  local runner. Attack PoC and nearest legitimate control run
+  twice each, argv-only with an allowlisted interpreter, no
+  shell, scrubbed environment, isolated temp workdir, timeout
+  and output cap; scope and engagement marker fail-closed,
+  loopback/lab by default, non-loopback only with recorded
+  owner approval else a NOT RUN plan. Verified needs the oracle
+  marker confirmed twice and the control inert twice; the run
+  record is rehashed into the bundle manifest, claimed severity
+  verbatim, no submit tool. Lab `labs/bundle-runner/`. MCP
+  grows 293 to 295 tools, still no submit tool.
 - Skill corpus governance, `machine/skill_governance.py`:
   audit over skill records for duplicate description, keyword
   and section overlap, stale, oversized, missing trigger, and

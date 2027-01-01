@@ -1159,6 +1159,25 @@ verbatim. Lab: `labs/artex073/`. MCP: `poc_bundle`, `gap_chains`,
 `hypothesis_tournament`, `deferred_schema`, `artex073_auto`. MCP
 grows 279 to 284 tools, still no submit tool.
 
+## Bundle runner
+
+`bundle_runner.py` connects the PoC bundle to the proof harness:
+a gated local runner executes the hunter's attack PoC and nearest
+legitimate control twice each, argv-only with an allowlisted
+interpreter (`python3`, or `forge test` shape), no shell, a
+scrubbed environment, an isolated temp workdir, a timeout, and an
+output cap. Scope and the engagement marker validate fail-closed.
+Loopback/lab posture runs by default; a non-loopback scope needs
+recorded owner approval naming the target, otherwise the result
+is a plan with proof NOT RUN and nothing executes. Verified needs
+the oracle marker confirmed in both attack rounds and the control
+inert in both rounds; the run record (exit codes, stdout hashes,
+durations) is written back into the bundle manifest and rehashed,
+so tampering breaks verification. Claimed severity stays
+verbatim. Lab: `labs/bundle-runner/`. MCP: `bundle_run`,
+`bundle_verify_record`. MCP grows 293 to 295 tools, still no
+submit tool.
+
 ## Web2 check catalog and HAR extraction
 
 `web2_checks.py` plans a gated catalog of 24 Web2 checks, each
