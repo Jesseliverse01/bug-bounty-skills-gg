@@ -27,6 +27,7 @@ SUITES = [
     ["labs/privy-wallet/run_lab.py"],
     ["labs/agent-guard/run_lab.py"],
     ["labs/tool-execution/run_lab.py"],
+    ["labs/proof-harness/run_lab.py"],
 ]
 
 

@@ -222,8 +222,9 @@ untouched.
 - dupe check: `dupe_predict.py`
 - platform trust: `program_trust.py`
 - recon ingest: `hunt_value.py`
-- MCP server: `mcp_server.py` (230 tools)
+- MCP server: `mcp_server.py` (238 tools)
 - gated tool execution: `tool_execution.py`
+- proof harness: `proof_harness.py` dual-run control, fresh replay, authz two-account pass
 - ARTEX bridge: `artex_bridge.py`
 - quality loop: `quality_learn.py`, `humanize_learn.py`
 - agent guard: `agent_guard.py`

@@ -52,7 +52,8 @@ import outcome_ledger  # noqa: E402
 import platform_dedup  # noqa: E402
 import priority_updates  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
-import privy_wallet  # noqa: E402
+import privy_wallet
+import proof_harness  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
 import quality_learn  # noqa: E402
@@ -649,6 +650,14 @@ TOOLS = {
         tool_execution.rank_tools(a.get("surface")), []),
     "exec_auto": (lambda a:
         tool_execution.auto_pipeline(a.get("bundle")), []),
+    "proof_dual": (lambda a: proof_harness.dual_run(a.get("record")), []),
+    "proof_replay": (lambda a: proof_harness.replay(a.get("record")), []),
+    "proof_review": (lambda a: proof_harness.review(a.get("bundle")), []),
+    "proof_authz": (lambda a: proof_harness.authz_pass(a.get("bundle")), []),
+    "proof_egress": (lambda a: proof_harness.egress_plan(a.get("bundle")), []),
+    "proof_consent": (lambda a: proof_harness.consent(a.get("bundle")), []),
+    "proof_checkpoint": (lambda a: proof_harness.checkpoint(a.get("bundle")), []),
+    "proof_auto": (lambda a: proof_harness.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

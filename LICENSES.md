@@ -183,6 +183,14 @@ code, prompt text, playbooks, or dataset rows were vendored.
   attack pattern lists were not taken or installed; no code or
   text was copied.
   Source: https://github.com/0x4m4/hexstrike-ai
+- openhackai/OpenHack (AGPL-3.0): compared 2027-01-01.
+  Only proof and consent shapes were adapted as original code
+  in `machine/proof_harness.py`: dual-run control, fresh
+  replay, review merge/drop, two-account authorization pass,
+  egress pacing/log, double consent marker, checkpoint limits.
+  No code, text, binary, dashboard, or Docker engine was copied
+  or installed.
+  Source: https://github.com/openhackai/OpenHack
 - CVE intelligence patterns, compared 2026-12-29 and adapted as
   original code in `machine/cve_intel.py`, no code or text copied:
   kijultzy/exploitpulse (MIT) for urgency scoring shape, EPSS

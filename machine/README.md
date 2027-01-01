@@ -125,6 +125,7 @@ complete list so nothing is undocumented.
 - `submission_tracker.py` — Submission tracker: deadlines and follow-ups, never auto-submit.
 - `swarm_scheduler.py` — Stigmergic swarm scheduler over the hunt blackboard.
 - `tool_execution.py` — Gated external tool execution: catalog, doctor, argv-only plans, cache, process records, evidence cards.
+- `proof_harness.py` — Dual-run control gate, fresh replay, review merge/drop, authz two-account pass, egress and consent plans, checkpoint limits.
 - `tool_governance.py` — Governed tool execution, output sanitization, installer care.
 - `traffic_native.py` — Traffic-native session graph, rules-as-data, remote nodes.
 - `validation_gate.py` — Validation gate: a finding does not enter REPORT.md on a hunch.
@@ -997,7 +998,7 @@ sources by bug home. Nothing here dials a target, starts a
 server, or runs a tool. Lab: `labs/tool-execution/`. MCP:
 `exec_catalog`, `exec_doctor`, `exec_plan`, `exec_cache`,
 `exec_record`, `exec_card`, `exec_rank`, `exec_auto`. MCP grows
-to 230 tools, still no submit tool.
+to 238 tools, still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 

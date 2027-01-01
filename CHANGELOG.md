@@ -17,6 +17,15 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Proof harness, `machine/proof_harness.py`: dual-run control,
+  fresh replay, review merge/drop, authorization two-account
+  pass, egress only-exit plan, double consent with engagement
+  marker, and checkpoint spend/time/coverage shapes from the
+  OpenHack comparison, own-written with no monolith, Docker, or
+  code copied. Missing proof is NOT RUN, claimed severity stays
+  verbatim, submit stays owner decision. Lab
+  `labs/proof-harness/`. MCP grows 230 to 238 tools, still no
+  submit tool.
 - Gated tool execution, `machine/tool_execution.py`: the
   catalog, process lifecycle, result cache, tool doctor, and
   evidence card shapes from the HexStrike AI comparison, taken
