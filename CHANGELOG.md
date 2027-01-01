@@ -17,6 +17,17 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Web2 check catalog and HAR extraction, `machine/web2_checks.py`:
+  24 gated checks mapped to bug homes, each with an inert
+  negative control, mutating checks blocked without recorded
+  owner approval, out-of-scope endpoints dropped; HAR files from
+  the hunter's own test accounts reduced to endpoint shapes and
+  parameter names with values dropped and sensitive names masked;
+  attack-versus-control grading where an unrecorded pair stays
+  NOT RUN. Own-written, offline, leads only, claimed severity
+  verbatim, no challenge solving or filter evasion. Lab
+  `labs/web2-checks/`. MCP grows 284 to 288 tools, still no
+  submit tool.
 - ARTEX 0.7.3 pattern deltas, `machine/artex073.py`: proof-carrying
   PoC bundle with JSON manifest, optional deterministic ZIP, secret
   stripping, negative control, replay and fix-verification plans,

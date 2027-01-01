@@ -490,6 +490,14 @@ code, prompt text, playbooks, or dataset rows were vendored.
   checklist, payload, or code taken; `machine/recon_delta.py`
   is an original stdlib implementation over hunter records.
 
+- Hunter-supplied toolkit index (no license file; mixed
+  third-party markers inside): the gated-check-catalog and
+  HAR-extraction shapes read as ideas only. No code, text,
+  checklist, payload, or scanner taken, and its challenge and
+  filter evasion material was not taken at all;
+  `machine/web2_checks.py` is an original stdlib implementation
+  over hunter-supplied records.
+
 - BaaRai/ARTEX 0.7.3 (AGPL-3.0): proof-carrying PoC bundle,
   near-miss gap chain, hypothesis tournament, and deferred tool
   schema shapes read as ideas only from the release notes. No code,

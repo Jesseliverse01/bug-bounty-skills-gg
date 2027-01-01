@@ -5,7 +5,7 @@ Thin entry point. Depth lives in skills and machine; this file says where to sta
 ## Start here
 
 - Skills: 632, never all at once. Start at `skills/curated/bug-bounty-preset-gacor/SKILL.md`, route by phase.
-- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py` (284 tools, no submit tool, on purpose).
+- Hunts: `machine/hunt.py`. MCP: `machine/mcp_server.py` (288 tools, no submit tool, on purpose).
 - Fingerprinted versions: `machine/cve_intel.py audit` first (known-CVE, EOL, urgency; unfetched = NOT RUN).
 - Post-quantum surface (ML-DSA, ML-KEM, SLH-DSA, hybrid): run `machine/quantum_system.py run <address|owner/repo|path>` before deep reading;
   `quantum_proof.py` upgrades potential to proven only on differential over-acceptance with balance-delta impact and both controls passing.

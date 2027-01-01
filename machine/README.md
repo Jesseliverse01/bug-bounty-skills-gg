@@ -1143,6 +1143,22 @@ verbatim. Lab: `labs/artex073/`. MCP: `poc_bundle`, `gap_chains`,
 `hypothesis_tournament`, `deferred_schema`, `artex073_auto`. MCP
 grows 279 to 284 tools, still no submit tool.
 
+## Web2 check catalog and HAR extraction
+
+`web2_checks.py` plans a gated catalog of 24 Web2 checks, each
+mapped to a bug home with an inert negative control; mutating
+checks stay blocked without recorded owner approval and
+out-of-scope endpoints are dropped. `har_extract` turns a HAR
+the hunter captured from their own test accounts into endpoint
+shapes and parameter names only: values are dropped, sensitive
+parameter names masked, out-of-scope entries counted not listed.
+`control_grade` confirms a lead only when a recorded attack hits
+and the recorded inert control does not. No challenge solving,
+no filter evasion, nothing dials a target. Lab:
+`labs/web2-checks/`. MCP: `web2_catalog`, `web2_har`,
+`web2_grade`, `web2_checks_auto`. MCP grows 284 to 288 tools,
+still no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

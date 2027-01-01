@@ -222,7 +222,7 @@ untouched.
 - dupe check: `dupe_predict.py`
 - platform trust: `program_trust.py`
 - recon ingest: `hunt_value.py`
-- MCP server: `mcp_server.py` (284 tools)
+- MCP server: `mcp_server.py` (288 tools)
 - ARTEX 0.7.3 deltas: `artex073.py` proof-carrying PoC bundle, gap chains one capability short, hypothesis tournament, deferred tool schema stubs
 - gated tool execution: `tool_execution.py`
 - proof harness: `proof_harness.py` dual-run control, fresh replay, authz two-account pass

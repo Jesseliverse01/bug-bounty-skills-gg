@@ -80,6 +80,7 @@ import swarm_scheduler  # noqa: E402
 import tool_execution  # noqa: E402
 import tool_governance  # noqa: E402
 import traffic_native  # noqa: E402
+import web2_checks  # noqa: E402
 import web_critical  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
 import workflow_web2  # noqa: E402
@@ -737,6 +738,14 @@ TOOLS = {
         artex073.deferred_schema(a.get("bundle")), []),
     "artex073_auto": (lambda a:
         artex073.auto_pipeline(a.get("bundle")), []),
+    "web2_catalog": (lambda a:
+        web2_checks.check_catalog(a.get("bundle")), []),
+    "web2_har": (lambda a:
+        web2_checks.har_extract(a.get("bundle")), []),
+    "web2_grade": (lambda a:
+        web2_checks.control_grade(a.get("bundle")), []),
+    "web2_checks_auto": (lambda a:
+        web2_checks.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

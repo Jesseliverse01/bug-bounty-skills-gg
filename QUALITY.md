@@ -396,8 +396,14 @@ inert control, and an output hash, gap chains and tournaments
 produce leads and rankings rather than findings, and deferred
 schemas measure savings without executing a tool.
 
+The Web2 check catalog in `machine/web2_checks.py` follows the
+same rule: every check carries an inert negative control,
+mutating checks need recorded owner approval, HAR extraction
+drops values and masks sensitive parameter names, and an
+unrecorded attack-versus-control pair stays NOT RUN.
+
 Submit stays the owner's decision. The MCP server exposes
-284 tools and no submit tool, on purpose, and no reply,
+288 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.
