@@ -53,9 +53,9 @@ import platform_dedup  # noqa: E402
 import priority_updates  # noqa: E402
 import privacy_gateway as privacy  # noqa: E402
 import privy_wallet
-import proof_harness  # noqa: E402
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
+import proof_harness  # noqa: E402
 import quality_learn  # noqa: E402
 import quantum_audit  # noqa: E402
 import quantum_proof  # noqa: E402
