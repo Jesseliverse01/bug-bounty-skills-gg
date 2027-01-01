@@ -37,6 +37,7 @@ complete list so nothing is undocumented.
 - `archive_fork_probe.py` — Probe free public Ethereum RPC endpoints for archive access.
 - `artex_bridge.py` — ARTEX bridge: talk to a self-hosted ARTEX instance over its REST API.
 - `artex_delta.py` — ARTEX-class deltas, own-written.
+- `artex_lane.py` — ARTEX-class methodology lanes (fact provenance, goal proof, capability ledger, coverage frontier, budget stop), own-written Python, no panel needed.
 - `attack-graph.py` — Attack graph store: Goal -> Intent -> Fact/Finding -> Asset, in one JSON file.
 - `attack_path.py` — Attack path labels: Possible vs Evidence-Backed.
 - `auditor_trio.py` — Auditor trio: graph hypotheses, phase PoC gate, dual converge.
@@ -968,7 +969,7 @@ shell command strings are refused. Nothing here dials a network,
 executes an artifact, installs a tool, or starts a server.
 Lab: `labs/agent-guard/`. MCP: `guard_decoy`, `guard_decoy_tree`,
 `guard_fingerprint`, `guard_intercept`, `guard_presets`,
-`guard_preset_validate`, `guard_auto`. MCP grows to 222 tools,
+`guard_preset_validate`, `guard_auto`. MCP grows to 229 tools,
 still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
@@ -1065,6 +1066,29 @@ vulnexgg delta triage findings.json
 
 MCP clients get `ingest_scan`, `repeater`, `auth_matrix`,
 `finding_triage`, and `coverage_frontier` tools.
+
+`artex_lane.py` ports ARTEX's enforcement discipline into plain
+Python, file-backed, with no panel, no database, and no dependency:
+fact provenance (`record_fact` refuses `source=inference` with
+`confidence=observed`, and only `tool_output`/`http_response`/`file`/
+`recon` facts marked observed may prove a goal), goal proof
+(`prove_goal` keeps a goal open without a verified fact), capability
+ledger (`check_intent` shadow-flags a bare intent, strict mode blocks
+it, `ARTEX_CAPABILITY_STRICT`-style), coverage frontier (untested
+asset/method pairs ranked), and a budget stop that ends a lane instead
+of letting it spend. Nothing here grades a finding; it gates whether
+the agent may claim progress. MCP tools: `artex_lane_fact`,
+`artex_lane_goal`, `artex_lane_status`, `artex_lane_capability`,
+`artex_lane_check_intent`, `artex_lane_frontier`, `artex_lane_budget`
+(7 tools, total 229).
+
+```bash
+python3 machine/artex_lane.py self-test
+python3 machine/artex_lane.py fact --state lane.json \
+  --statement "GET /admin -> 200" --source tool_output \
+  --confidence observed --goal g1 --verified
+python3 machine/artex_lane.py goal --state lane.json --goal g1
+```
 
 `artex_bridge.py` is a thin REST client for a self-hosted ARTEX
 instance (BaaRai/ARTEX). It does not vendor ARTEX and adds no

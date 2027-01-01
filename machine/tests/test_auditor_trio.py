@@ -130,7 +130,7 @@ class AuditorTrioTests(unittest.TestCase):
                      "dual_audit", "reliability_gate",
                      "anti_hardcode", "auditor_trio_auto"):
             self.assertIn(tool, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 222)
+        self.assertEqual(len(mcp_server.TOOLS), 229)
         self.assertNotIn("submit", mcp_server.TOOLS)
 
 

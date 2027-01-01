@@ -17,6 +17,7 @@ import agent_quality  # noqa: E402
 import approval_replay  # noqa: E402
 import artex_bridge  # noqa: E402
 import artex_delta as delta  # noqa: E402
+import artex_lane  # noqa: E402
 import attack_path  # noqa: E402
 import auditor_trio  # noqa: E402
 import auth_hardening  # noqa: E402
@@ -121,6 +122,29 @@ TOOLS = {
                     ["tool", "text"]),
     "artex_status": (lambda a: artex_bridge.health(), []),
     "artex_companies": (lambda a: artex_bridge.companies(), []),
+    "artex_lane_fact": (lambda a: artex_lane.record_fact(
+        artex_lane.load(a.get("state", "")), a["statement"], a["source"],
+        a["confidence"], a.get("evidence", ""), a.get("goal"),
+        a.get("verified", False)),
+        ["statement", "source", "confidence"]),
+    "artex_lane_goal": (lambda a: artex_lane.prove_goal(
+        artex_lane.load(a.get("state", "")), a["goal"], a.get("fact")),
+        ["goal"]),
+    "artex_lane_status": (lambda a: artex_lane.goal_status(
+        artex_lane.load(a.get("state", ""))), []),
+    "artex_lane_capability": (lambda a: artex_lane.declare_capability(
+        artex_lane.load(a.get("state", "")), a["intent"], a["capability"],
+        a.get("evidence", ""), a.get("confidence", "observed"),
+        a.get("verified", False)),
+        ["intent", "capability"]),
+    "artex_lane_check_intent": (lambda a: artex_lane.check_intent(
+        artex_lane.load(a.get("state", "")), a["intent"],
+        a.get("strict", False)), ["intent"]),
+    "artex_lane_frontier": (lambda a: artex_lane.frontier(
+        a.get("assets", []), a.get("tested", [])), []),
+    "artex_lane_budget": (lambda a: artex_lane.budget_check(
+        {}, a.get("lane", ""), a.get("tokens", 0), a.get("max_tokens", 0),
+        a.get("turns"), a.get("max_turns")), []),
     "artex_tasks": (lambda a: artex_bridge.tasks(), []),
     "artex_task": (lambda a: artex_bridge.task(a["task_id"]), ["task_id"]),
     "artex_create_task": (lambda a: artex_bridge.create_task(

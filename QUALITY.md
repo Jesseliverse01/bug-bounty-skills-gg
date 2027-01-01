@@ -350,7 +350,7 @@ post-exploit framework here, including for sandbox use. The
 sandbox lane is detection and hardening on local fixtures.
 
 Submit stays the owner's decision. The MCP server exposes
-222 tools and no submit tool, on purpose, and no reply,
+229 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.
