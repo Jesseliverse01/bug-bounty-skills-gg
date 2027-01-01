@@ -113,7 +113,7 @@ class WiringTest(unittest.TestCase):
         for name in ("l1_audit", "l1_scan", "l1_diff",
                      "l1_auto"):
             self.assertIn(name, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 267)
+        self.assertEqual(len(mcp_server.TOOLS), 275)
         self.assertFalse(any("submit" in name
                              for name in mcp_server.TOOLS))
 

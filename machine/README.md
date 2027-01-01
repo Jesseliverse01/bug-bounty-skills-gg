@@ -1094,6 +1094,24 @@ MCP: `broken_link_extract`, `broken_link_assess`,
 `broken_link_proof`, `broken_link_fixture`, `broken_link_auto`.
 MCP grows to 267 tools, still no submit tool.
 
+`workflow_web2.py` closes the workflow, orchestration, autonomous
+and Web2 gap in one gated seam: executor round planning with
+worker assignment by lane and load, lease and heartbeat, spend,
+time, round and no-progress stops, mutating work blocked without
+recorded owner approval, and out-of-scope intents dropped. The
+Web2 half builds a two-account BOLA and BFLA authorization matrix
+with NOT RUN in the denominator, orders stateful API operations by
+produces and consumes with cycle refusal, traces offline taint
+from request sources to dangerous sinks with guard awareness,
+plans sibling-ID and out-of-band canary checks with the token kept
+only as a hash, and grades attack versus inert negative control.
+Scope fails closed, credentials are env var names only, output is
+a lead, claimed severity stays verbatim. Lab:
+`labs/workflow-web2/`. MCP: `workflow_plan`, `web2_authz`,
+`web2_chain`, `web2_taint`, `web2_sibling`, `web2_oob`,
+`web2_control`, `web2_auto`. MCP grows to 275 tools, still no
+submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

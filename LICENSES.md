@@ -475,3 +475,11 @@ code, prompt text, playbooks, or dataset rows were vendored.
   taken; `machine/broken_link.py` is an original stdlib
   implementation over offline snapshots and hunter records.
   Source: https://github.com/aw-junaid/bug-bounty
+
+- Workflow and Web2 gap patterns (ARTEX AGPL-3.0, CyberStrike
+  AGPL-3.0, BlitzStrike MIT, Schemathesis MIT, OWASP API Security
+  guidance): autonomous dispatch, authorization matrix, stateful
+  API chaining, taint source-to-sink, sibling-ID, and OOB canary
+  shapes read as ideas only. No code, text, payload, or runtime
+  taken; `machine/workflow_web2.py` is an original stdlib
+  implementation over hunter-supplied records.

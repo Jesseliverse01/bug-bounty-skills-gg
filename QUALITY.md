@@ -381,8 +381,14 @@ enter this repo. There is no C2, implant, webshell, or
 post-exploit framework here, including for sandbox use. The
 sandbox lane is detection and hardening on local fixtures.
 
+Workflow and Web2 work follows the same rule: the gated executor
+round, BOLA and BFLA matrix, stateful chain, taint trace,
+sibling-ID and OOB plans in `machine/workflow_web2.py` keep
+NOT RUN in the denominator and grade attack records only against
+an inert negative control.
+
 Submit stays the owner's decision. The MCP server exposes
-262 tools and no submit tool, on purpose, and no reply,
+275 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

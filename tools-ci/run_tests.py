@@ -31,6 +31,7 @@ SUITES = [
     ["labs/autonomous-graph/run_lab.py"],
     ["labs/orchestrator/run_lab.py"],
     ["labs/drain-web3/run_lab.py"],
+    ["labs/workflow-web2/run_lab.py"],
 ]
 
 

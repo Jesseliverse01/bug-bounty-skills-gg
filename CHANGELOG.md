@@ -17,6 +17,17 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Workflow and Web2 gap lane, `machine/workflow_web2.py`: gated
+  executor round over the autonomous graph and orchestrator with
+  worker assignment, lease and heartbeat, budget and no-progress
+  stops, and mutating work blocked without recorded owner
+  approval; two-account BOLA and BFLA authorization matrix;
+  stateful API chaining by produces and consumes; offline taint
+  source-to-sink with guard awareness; sibling-ID and OOB canary
+  plans; attack versus inert-control grading. Own-written, scope
+  fail-closed, env var names only, leads only with proof NOT RUN,
+  claimed severity verbatim. Lab `labs/workflow-web2/`. MCP grows
+  267 to 275 tools, still no submit tool.
 - Web3 drain lane, `machine/drain_web3.py`: twelve drain classes
   (reentrancy, oracle/flash, share inflation, access/upgrade,
   signature replay, bridge message, accounting invariant,

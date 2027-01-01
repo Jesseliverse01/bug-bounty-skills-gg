@@ -222,7 +222,7 @@ untouched.
 - dupe check: `dupe_predict.py`
 - platform trust: `program_trust.py`
 - recon ingest: `hunt_value.py`
-- MCP server: `mcp_server.py` (267 tools)
+- MCP server: `mcp_server.py` (275 tools)
 - gated tool execution: `tool_execution.py`
 - proof harness: `proof_harness.py` dual-run control, fresh replay, authz two-account pass
 - autonomous workflow: `autonomous_graph.py` dual graph, intent frontier, worker lease claims, coverage map

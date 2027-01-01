@@ -79,6 +79,7 @@ import tool_execution  # noqa: E402
 import tool_governance  # noqa: E402
 import traffic_native  # noqa: E402
 import web_critical  # noqa: E402
+import workflow_web2  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
 
 TOOLS = {
@@ -700,6 +701,22 @@ TOOLS = {
         broken_link.fixture(a.get("bundle")), []),
     "broken_link_auto": (lambda a:
         broken_link.auto_pipeline(a.get("bundle")), []),
+    "workflow_plan": (lambda a:
+        workflow_web2.workflow_plan(a.get("bundle")), []),
+    "web2_authz": (lambda a:
+        workflow_web2.authz_matrix(a.get("bundle")), []),
+    "web2_chain": (lambda a:
+        workflow_web2.stateful_chain(a.get("bundle")), []),
+    "web2_taint": (lambda a:
+        workflow_web2.taint_scan(a.get("bundle")), []),
+    "web2_sibling": (lambda a:
+        workflow_web2.sibling_plan(a.get("bundle")), []),
+    "web2_oob": (lambda a:
+        workflow_web2.oob_plan(a.get("bundle")), []),
+    "web2_control": (lambda a:
+        workflow_web2.control_grade(a.get("bundle")), []),
+    "web2_auto": (lambda a:
+        workflow_web2.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
