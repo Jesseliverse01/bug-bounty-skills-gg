@@ -498,6 +498,12 @@ code, prompt text, playbooks, or dataset rows were vendored.
   `machine/web2_checks.py` is an original stdlib implementation
   over hunter-supplied records.
 
+- Hunter-supplied skill-management notes (no license stated):
+  corpus audit, anti-duplicate, strengthen, and skill-writing
+  test shapes read as ideas only. No text, checklist, or code
+  taken; `machine/skill_governance.py` is an original stdlib
+  implementation over hunter-supplied records.
+
 - BaaRai/ARTEX 0.7.3 (AGPL-3.0): proof-carrying PoC bundle,
   near-miss gap chain, hypothesis tournament, and deferred tool
   schema shapes read as ideas only from the release notes. No code,

@@ -402,8 +402,14 @@ mutating checks need recorded owner approval, HAR extraction
 drops values and masks sensitive parameter names, and an
 unrecorded attack-versus-control pair stays NOT RUN.
 
+Skill governance in `machine/skill_governance.py` follows the
+same rule: corpus audit keeps the denominator, duplicate pairs
+and pitfalls become owner-merge proposals rather than edits,
+and a new skill is deploy-ready only after its pressure
+scenarios run and pass, with unrun scenarios NOT RUN.
+
 Submit stays the owner's decision. The MCP server exposes
-288 tools and no submit tool, on purpose, and no reply,
+293 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

@@ -336,7 +336,7 @@ class WiringTest(unittest.TestCase):
             self.assertIn(name, mcp_server.TOOLS)
         self.assertFalse(any("submit" in n
                              for n in mcp_server.TOOLS))
-        self.assertEqual(len(mcp_server.TOOLS), 288)
+        self.assertEqual(len(mcp_server.TOOLS), 293)
 
     def test_mcp_lookup_offline(self):
         reply = mcp_server.handle({

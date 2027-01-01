@@ -1059,6 +1059,22 @@ deterministically. Nothing dials, executes, or submits. Lab:
 `orch_checkpoint`, `orch_auto`. MCP grows to 254 tools, still
 no submit tool.
 
+`skill_governance.py` keeps the 632-skill corpus from piling up
+duplicates: audit over skill records flags duplicate
+description, keyword and section overlap, stale, oversized,
+missing trigger, and linked-file gaps with the corpus size as
+denominator and an empty corpus incomplete, never clean.
+Duplicate pairs become owner-merge proposals naming which skill
+to keep, pitfalls from real sessions become strengthen
+proposals with verification and trigger additions, and a new
+skill passes the TDD gate only with a clear trigger, no
+duplicate description, and every pressure scenario run and
+passed; unrun scenarios stay NOT RUN. Nothing auto-edits,
+merges, archives, or deletes a skill. Lab:
+`labs/skill-governance/`. MCP: `skill_audit`, `skill_merge`,
+`skill_strengthen`, `skill_tdd`, `skill_gov_auto`. MCP grows
+288 to 293 tools, still no submit tool.
+
 `drain_web3.py` turns the Web3 drain classes into machine checks:
 twelve classes from reentrancy and oracle/flash manipulation to
 share inflation, bridge messages, weird tokens, and decimal

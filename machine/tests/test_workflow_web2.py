@@ -101,7 +101,7 @@ class WorkflowWeb2Tests(unittest.TestCase):
     def test_auto_and_mcp(self):
         out = ww.auto_pipeline(copy.deepcopy(BUNDLE))
         self.assertEqual(out["findings"], 0)
-        self.assertEqual(len(mcp_server.TOOLS), 288)
+        self.assertEqual(len(mcp_server.TOOLS), 293)
         for name in ("workflow_plan", "web2_authz", "web2_chain",
                      "web2_taint", "web2_sibling", "web2_oob",
                      "web2_control", "web2_auto"):

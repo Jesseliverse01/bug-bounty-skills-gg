@@ -17,6 +17,17 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Skill corpus governance, `machine/skill_governance.py`:
+  audit over skill records for duplicate description, keyword
+  and section overlap, stale, oversized, missing trigger, and
+  linked-file gaps; duplicate pairs become owner-merge
+  proposals, session pitfalls become strengthen proposals, and
+  a new skill passes the TDD gate only with a clear trigger, no
+  duplicate description, and every pressure scenario run and
+  passed, unrun staying NOT RUN. Own-written, offline, nothing
+  auto-edits, merges, archives, or deletes a skill. Lab
+  `labs/skill-governance/`. MCP grows 288 to 293 tools, still
+  no submit tool.
 - Web2 check catalog and HAR extraction, `machine/web2_checks.py`:
   24 gated checks mapped to bug homes, each with an inert
   negative control, mutating checks blocked without recorded

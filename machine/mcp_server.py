@@ -74,6 +74,7 @@ import sc_ci  # noqa: E402
 import sc_decision_tree  # noqa: E402
 import sc_profiler  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
+import skill_governance  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
 import swarm_scheduler  # noqa: E402
@@ -746,6 +747,16 @@ TOOLS = {
         web2_checks.control_grade(a.get("bundle")), []),
     "web2_checks_auto": (lambda a:
         web2_checks.auto_pipeline(a.get("bundle")), []),
+    "skill_audit": (lambda a:
+        skill_governance.audit_corpus(a.get("bundle")), []),
+    "skill_merge": (lambda a:
+        skill_governance.merge_proposals(a.get("bundle")), []),
+    "skill_strengthen": (lambda a:
+        skill_governance.strengthen_proposals(a.get("bundle")), []),
+    "skill_tdd": (lambda a:
+        skill_governance.tdd_gate(a.get("bundle")), []),
+    "skill_gov_auto": (lambda a:
+        skill_governance.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
