@@ -124,6 +124,7 @@ complete list so nothing is undocumented.
 - `stitch.py` — Stitching layer: the seams between components, enforced in code.
 - `submission_tracker.py` — Submission tracker: deadlines and follow-ups, never auto-submit.
 - `swarm_scheduler.py` — Stigmergic swarm scheduler over the hunt blackboard.
+- `tool_execution.py` — Gated external tool execution: catalog, doctor, argv-only plans, cache, process records, evidence cards.
 - `tool_governance.py` — Governed tool execution, output sanitization, installer care.
 - `traffic_native.py` — Traffic-native session graph, rules-as-data, remote nodes.
 - `validation_gate.py` — Validation gate: a finding does not enter REPORT.md on a hunch.
@@ -970,6 +971,33 @@ Lab: `labs/agent-guard/`. MCP: `guard_decoy`, `guard_decoy_tree`,
 `guard_fingerprint`, `guard_intercept`, `guard_presets`,
 `guard_preset_validate`, `guard_auto`. MCP grows to 222 tools,
 still no submit tool.
+
+## Gated tool execution: catalog, doctor, plan, record
+
+`tool_execution.py` holds the execution shapes taken own-written
+from the HexStrike AI comparison, with the server left out. The
+catalog registers Wave 1 tools from `hunt_value.py` plus Wave 2
+recon and code scanners with official repo, license, binary,
+argv template, bug homes, and risk class; credential harvesting,
+password cracking, payload generation, and exploit generation
+have no catalog entry. The doctor reports missing binaries as
+NOT RUN. An execution plan fails closed: named scope is
+required and an empty scope refuses, the target host must sit
+inside the scope, argv is a list starting with the catalog
+binary, shell strings, shell metacharacters, and secret values
+in argv are refused, a validated sandbox plan is required, and
+intrusive tools need the recorded owner approval. Cache keys
+bind scope, tool, tool version, and argv hash. Process records
+carry status, exit code, duration, capped output with a full
+sha256, and normalized leads only; findings stay 0 and proof
+stays NOT RUN until the evidence verifier or a fork proof
+record decides, with claimed severity verbatim. Evidence cards
+render one lead for the surface graph, and ranking orders lead
+sources by bug home. Nothing here dials a target, starts a
+server, or runs a tool. Lab: `labs/tool-execution/`. MCP:
+`exec_catalog`, `exec_doctor`, `exec_plan`, `exec_cache`,
+`exec_record`, `exec_card`, `exec_rank`, `exec_auto`. MCP grows
+to 230 tools, still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 

@@ -70,6 +70,7 @@ import self_fingerprint as fingerprint  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
 import swarm_scheduler  # noqa: E402
+import tool_execution  # noqa: E402
 import tool_governance  # noqa: E402
 import traffic_native  # noqa: E402
 import web_critical  # noqa: E402
@@ -632,6 +633,22 @@ TOOLS = {
         agent_guard.preset_validate(a.get("preset")), []),
     "guard_auto": (lambda a:
         agent_guard.auto_pipeline(a.get("bundle")), []),
+    "exec_catalog": (lambda a:
+        tool_execution.catalog(a.get("lane")), []),
+    "exec_doctor": (lambda a:
+        tool_execution.doctor(a.get("bundle")), []),
+    "exec_plan": (lambda a:
+        tool_execution.execution_plan(a.get("request")), []),
+    "exec_cache": (lambda a:
+        tool_execution.cache_lookup(a.get("bundle")), []),
+    "exec_record": (lambda a:
+        tool_execution.process_record(a.get("bundle")), []),
+    "exec_card": (lambda a:
+        tool_execution.evidence_card(a.get("lead")), []),
+    "exec_rank": (lambda a:
+        tool_execution.rank_tools(a.get("surface")), []),
+    "exec_auto": (lambda a:
+        tool_execution.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

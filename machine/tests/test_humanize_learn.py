@@ -85,7 +85,7 @@ class HumanizeLearnTest(unittest.TestCase):
             "context": "report web2"})
         self.assertIn("recall", out)
         self.assertIn("promote", out)
-        self.assertEqual(len(mcp_server.TOOLS), 222)
+        self.assertEqual(len(mcp_server.TOOLS), 230)
         for name in ("humanize_record_edit",
                      "humanize_record_outcome",
                      "humanize_recall", "humanize_auto"):

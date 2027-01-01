@@ -174,8 +174,14 @@ code, prompt text, playbooks, or dataset rows were vendored.
   technology fingerprint routing to test classes, chain planning
   with dependency order, compound probability, and critical-path
   time, and offline CVSS 3.1 scoring with structured CVE
-  enrichment. The MCP framework, server, tool list, and attack
-  pattern lists were not taken or installed.
+  enrichment. A second comparison adapted the catalog, process
+  lifecycle, result cache, tool doctor, and evidence card shapes
+  as original code in `machine/tool_execution.py`, gated by
+  named scope, argv-only plans, a validated sandbox plan, and
+  recorded owner approval for intrusive tools. The MCP
+  framework, server, arbitrary command endpoint, tool list, and
+  attack pattern lists were not taken or installed; no code or
+  text was copied.
   Source: https://github.com/0x4m4/hexstrike-ai
 - CVE intelligence patterns, compared 2026-12-29 and adapted as
   original code in `machine/cve_intel.py`, no code or text copied:

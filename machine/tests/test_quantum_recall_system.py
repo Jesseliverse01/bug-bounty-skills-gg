@@ -162,7 +162,7 @@ class WiringTest(unittest.TestCase):
                      "quantum_system_status"):
             self.assertIn(name, mcp_server.TOOLS)
         self.assertNotIn("submit", mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 222)
+        self.assertEqual(len(mcp_server.TOOLS), 230)
 
 
 if __name__ == "__main__":

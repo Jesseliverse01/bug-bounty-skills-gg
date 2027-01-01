@@ -17,6 +17,22 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Gated tool execution, `machine/tool_execution.py`: the
+  catalog, process lifecycle, result cache, tool doctor, and
+  evidence card shapes from the HexStrike AI comparison, taken
+  own-written with the server left out. Wave 1 tools plus Wave 2
+  recon and code scanners registered with repo, license, argv
+  template, bug homes, and risk class. Plans fail closed: named
+  scope required, empty scope refuses, argv only with the
+  catalog binary first, shell strings and secret values refused,
+  validated sandbox plan required, intrusive tools need recorded
+  owner approval. Missing binaries and unrun stages are NOT RUN
+  in the denominator, cache keys bind scope, tool version, and
+  argv, process records cap output with a full sha256, and
+  normalized output stays leads with claimed severity verbatim
+  until the evidence verifier or a fork proof record decides.
+  Lab `labs/tool-execution/`. MCP grows 222 to 230 tools, still
+  no submit tool.
 - One-command install, `bootstrap.sh` at the repo root: six idempotent
   stages (preflight, repo venv + dev deps + CLI, `machine/install.sh`
   recon tools, bbot/solc/clang extras, verify, smoke). Flags
