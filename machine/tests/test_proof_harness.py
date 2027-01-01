@@ -1,7 +1,9 @@
-import sys, unittest
+import sys
+import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import proof_harness as ph, mcp_server
+import mcp_server
+import proof_harness as ph
 H="b"*64
 DUAL={"severity":"Critical","script_hash":"s","attack":{"script_hash":"s","runner":"harness","marker":"POC-CONFIRMED","exit_code":0,"output_hash":H},"control":{"script_hash":"s","runner":"harness","marker":"X","exit_code":2,"output_hash":H,"legitimate_request":True}}
 class ProofTests(unittest.TestCase):

@@ -2,8 +2,10 @@
 """Lab: proof harness fixtures, no target dialed."""
 import sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2]; sys.path.insert(0,str(ROOT/"machine"))
-import proof_harness as ph
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "machine"))
+import proof_harness as ph  # noqa: E402
 H="a"*64
 def main():
     dual=ph.dual_run({"severity":"High","script_hash":"s1","attack":{"script_hash":"s1","runner":"harness","marker":"POC-CONFIRMED","exit_code":0,"output_hash":H},"control":{"script_hash":"s1","runner":"harness","marker":"CONTROL","exit_code":1,"output_hash":H,"legitimate_request":True}})

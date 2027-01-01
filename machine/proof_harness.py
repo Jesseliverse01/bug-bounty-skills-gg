@@ -12,9 +12,12 @@ submits. Operator/harness records are graded; missing is NOT RUN.
 Claimed severity stays verbatim.
 """
 from __future__ import annotations
-import argparse, hashlib, json, re, sys
+import argparse
+import hashlib
+import json
+import re
+import sys
 from pathlib import Path
-from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 SECRET = re.compile(r"(?i)(bearer\s+\S{8,}|cookie\s*[:=]\s*\S+|sk-[A-Za-z0-9]{8,}|ghp_[A-Za-z0-9]{8,})")
 HOST = re.compile(r"^(\*\.)?[a-z0-9-]+(\.[a-z0-9-]+)+$")
