@@ -17,6 +17,15 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Recon delta lane, `machine/recon_delta.py`: recon candidates
+  ranked by value, trust boundary, novelty, and forgotten-asset
+  signals with anti-pattern warnings and out-of-scope drops;
+  observed signals mapped to bug home, fix shape, and proof
+  needed; funds-at-risk grading where unmeasured stays NOT RUN
+  and claimed far above measured flags overclaim. Own-written,
+  scope fail-closed, leads only, claimed severity verbatim.
+  Lab `labs/recon-delta/`. MCP grows 275 to 279 tools, still no
+  submit tool.
 - Workflow and Web2 gap lane, `machine/workflow_web2.py`: gated
   executor round over the autonomous graph and orchestrator with
   worker assignment, lease and heartbeat, budget and no-progress

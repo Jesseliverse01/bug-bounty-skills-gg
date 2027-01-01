@@ -385,10 +385,13 @@ Workflow and Web2 work follows the same rule: the gated executor
 round, BOLA and BFLA matrix, stateful chain, taint trace,
 sibling-ID and OOB plans in `machine/workflow_web2.py` keep
 NOT RUN in the denominator and grade attack records only against
-an inert negative control.
+an inert negative control. Recon ranking, signal-to-fix mapping,
+and funds-at-risk grading in `machine/recon_delta.py` follow the
+same rule: an unmeasured funds claim stays NOT RUN and never
+becomes a reportable number.
 
 Submit stays the owner's decision. The MCP server exposes
-275 tools and no submit tool, on purpose, and no reply,
+279 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

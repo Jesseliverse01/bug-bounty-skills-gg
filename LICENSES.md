@@ -483,3 +483,9 @@ code, prompt text, playbooks, or dataset rows were vendored.
   shapes read as ideas only. No code, text, payload, or runtime
   taken; `machine/workflow_web2.py` is an original stdlib
   implementation over hunter-supplied records.
+
+- Hunter-supplied reference notes (recon, vulnerability classes,
+  Web3; no license stated): prioritization, detection-to-fix
+  mapping, and funds-at-risk shapes read as ideas only. No text,
+  checklist, payload, or code taken; `machine/recon_delta.py`
+  is an original stdlib implementation over hunter records.

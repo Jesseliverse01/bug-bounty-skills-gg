@@ -270,7 +270,7 @@ class InstallerTests(unittest.TestCase):
                      "output_sanitize", "installer_doctor",
                      "installer_dry_run", "governance_auto"):
             self.assertIn(name, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 275)
+        self.assertEqual(len(mcp_server.TOOLS), 279)
         self.assertNotIn("submit", mcp_server.TOOLS)
 
 

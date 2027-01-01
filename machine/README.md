@@ -1112,6 +1112,19 @@ a lead, claimed severity stays verbatim. Lab:
 `web2_control`, `web2_auto`. MCP grows to 275 tools, still no
 submit tool.
 
+`recon_delta.py` adds three small recall deltas over hunter
+records: recon candidates ranked by value, trust boundary,
+novelty, and forgotten-asset signals with anti-pattern warnings
+(collect without analysis, tool sprawl, wildcard scope, active
+before passive) and out-of-scope drops; observed signals mapped
+to bug home, fix shape, and proof needed; and funds-at-risk
+grading where an unmeasured claim stays NOT RUN, missing checks
+stay named, and claimed far above measured flags overclaim.
+Claimed severity stays verbatim, output is a lead. Lab:
+`labs/recon-delta/`. MCP: `recon_rank`, `vuln_map`,
+`funds_risk`, `recon_delta_auto`. MCP grows to 279 tools, still
+no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

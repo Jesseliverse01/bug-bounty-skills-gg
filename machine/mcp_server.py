@@ -80,6 +80,7 @@ import tool_governance  # noqa: E402
 import traffic_native  # noqa: E402
 import web_critical  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
+import recon_delta  # noqa: E402
 import workflow_web2  # noqa: E402
 
 TOOLS = {
@@ -717,6 +718,14 @@ TOOLS = {
         workflow_web2.control_grade(a.get("bundle")), []),
     "web2_auto": (lambda a:
         workflow_web2.auto_pipeline(a.get("bundle")), []),
+    "recon_rank": (lambda a:
+        recon_delta.recon_rank(a.get("bundle")), []),
+    "vuln_map": (lambda a:
+        recon_delta.vuln_map(a.get("bundle")), []),
+    "funds_risk": (lambda a:
+        recon_delta.funds_risk(a.get("bundle")), []),
+    "recon_delta_auto": (lambda a:
+        recon_delta.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
