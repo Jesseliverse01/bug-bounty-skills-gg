@@ -1078,6 +1078,20 @@ a class match alone is a lead. Lab: `labs/drain-web3/`. MCP:
 `drain_checklist`, `drain_fixture`, `drain_canary`, `drain_rank`,
 `drain_auto`. MCP grows to 262 tools, still no submit tool.
 
+`broken_link.py` ranks external references whose registrable
+domain may be expired, from offline HTML snapshots plus hunter
+supplied DNS or RDAP records. Script references outrank iframes
+and form actions, which outrank images, stylesheets, and plain
+links, and login or checkout pages raise the score. Unknown
+domain state stays unknown with the live check NOT RUN, dangling
+CNAME records route to the subdomain takeover lane, and parked,
+reserved, or shared CDN domains are suppressed. Proof planning
+stops at availability and target load evidence. Registering the
+domain is an owner spending decision and is never automated.
+MCP: `broken_link_extract`, `broken_link_assess`,
+`broken_link_proof`, `broken_link_fixture`, `broken_link_auto`.
+MCP grows to 267 tools, still no submit tool.
+
 ## Auto machine: MCP, daemon, dispatch, auto validation
 
 `auto_machine.py` is the one orchestration layer. `mcp_server.py`

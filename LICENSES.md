@@ -469,3 +469,9 @@ code, prompt text, playbooks, or dataset rows were vendored.
   an original stdlib implementation. ARTEX itself is
   AGPL-3.0 and nothing of it is vendored here.
   Source: https://github.com/JoasASantos/artex-arsenal-kit
+
+- aw-junaid/bug-bounty (MIT): broken-link hijacking methodology
+  class read as an idea only. No text, payload, or checklist
+  taken; `machine/broken_link.py` is an original stdlib
+  implementation over offline snapshots and hunter records.
+  Source: https://github.com/aw-junaid/bug-bounty

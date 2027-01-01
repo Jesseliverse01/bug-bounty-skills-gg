@@ -24,6 +24,7 @@ import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
 import autonomous_graph  # noqa: E402
 import benchmark_lab  # noqa: E402
+import broken_link  # noqa: E402
 import browser_agent  # noqa: E402
 import budget_governor  # noqa: E402
 import bug_map  # noqa: E402
@@ -689,6 +690,16 @@ TOOLS = {
     "drain_rank": (lambda a: drain_web3.rank(a.get("bundle")), []),
     "drain_auto": (lambda a:
         drain_web3.auto_pipeline(a.get("bundle")), []),
+    "broken_link_extract": (lambda a:
+        broken_link.extract(a.get("bundle")), []),
+    "broken_link_assess": (lambda a:
+        broken_link.assess(a.get("bundle")), []),
+    "broken_link_proof": (lambda a:
+        broken_link.proof_plan(a.get("bundle")), []),
+    "broken_link_fixture": (lambda a:
+        broken_link.fixture(a.get("bundle")), []),
+    "broken_link_auto": (lambda a:
+        broken_link.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),
