@@ -279,7 +279,7 @@ class QualityLearnTest(unittest.TestCase):
                      "quality_learn_promote",
                      "quality_learn_auto"):
             self.assertIn(name, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 268)
+        self.assertEqual(len(mcp_server.TOOLS), 267)
         self.assertIn("quality_learn",
                       stitch.lanes_for_phase("peer-review"))
         self.assertEqual(

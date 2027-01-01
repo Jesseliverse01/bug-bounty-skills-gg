@@ -5,27 +5,22 @@ Own-written pattern informed by the broken-link methodology class
 in aw-junaid/bug-bounty (MIT; see LICENSES.md). No text or payload
 is copied. The lane reads hunter-supplied HTML snapshots and domain
 records, ranks external references whose registrable domain may be
-expired, and can register an available candidate when the owner has
-armed auto-register with registrar credentials and a price cap.
-It does not fetch pages, resolve DNS, serve content, or submit.
-Unknown domain state stays unknown, a missing record means the live
-check is NOT RUN, candidates are leads with findings at zero, and
-claimed severity passes through verbatim. Stdlib only.
+expired, and plans proof that never requires buying the domain.
+It does not fetch pages, resolve DNS, register domains, serve
+content, or submit. Unknown domain state stays unknown, a missing
+record means the live check is NOT RUN, candidates are leads with
+findings at zero, and claimed severity passes through verbatim.
+Stdlib only.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import os
 import re
-import urllib.error
-import urllib.request
-from datetime import datetime, timezone
-from decimal import Decimal, InvalidOperation
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import quote, urljoin, urlparse
+from urllib.parse import urljoin, urlparse
 
 TRUST = {"executable": 50, "active": 35, "passive": 15,
          "navigation": 5}
@@ -51,8 +46,6 @@ SECRET = re.compile(
     r"(?i)(api[_-]?key|access[_-]?token|private[_-]?key|password)"
     r"\s*[:=]\s*\S+|-----BEGIN [A-Z ]*PRIVATE KEY-----"
     r"|gh[pousr]_[A-Za-z0-9]{20,}")
-ENV_NAME = re.compile(r"^[A-Z][A-Z0-9_]*$")
-PORKBUN_BASE = "https://api.porkbun.com/api/json/v3"
 
 
 def _clean(value):
@@ -283,13 +276,7 @@ def assess(bundle=None):
                  f"{auth_word} page loads from {state} domain "
                  f"{ref['domain']}; whoever controls that domain "
                  f"controls the resource at {ref['path']}")
-        candidate_id = hashlib.sha256(
-            f"{ref['domain']}|{ref['url']}|{ref['snippet_hash']}"
-            .encode()).hexdigest()[:16]
-        item = {**ref, "candidate_id": candidate_id,
-                "state": state, "score": score,
-                "evidence": record.get("evidence") or
-                record.get("availability_evidence"),
+        item = {**ref, "state": state, "score": score,
                 "severity_basis": basis, "guards": guards,
                 "evidence_needed": [
                     "page snapshot showing the reference",
@@ -311,311 +298,33 @@ def assess(bundle=None):
         "denominator": got["denominator"],
         "claimed_severity": bundle.get("claimed_severity"),
         "note": "leads only until the evidence verifier decides; "
-                "auto-register executes when the owner arms it "
-                "with a registrar account and price cap"})
+                "purchase and deployment are out of scope for the hunter"})
 
 
 def proof_plan(bundle=None):
-    """Proof steps, including owner-armed auto-registration."""
+    """Proof steps that stop before purchase or serving content."""
     bundle = bundle or {}
     got = assess(bundle)
     plans = []
     for cand in got.get("candidates", []):
         plans.append({
-            "candidate_id": cand.get("candidate_id"),
             "domain": cand["domain"], "url": cand["url"],
             "steps": [
                 "archive the page snapshot and snippet hash",
                 "record RDAP state and expiry from the registry",
                 "record registrar availability and price evidence",
                 "show the target page requesting the exact path",
-                "arm auto-register with registrar env var names "
-                "and a price cap; registration then executes "
-                "without another approval prompt"],
-            "auto_register": "owner-armed executor; quote first, "
-                             "register when available and within "
-                             "the owner's price cap",
-            "blocked": ["serve replacement content",
-                        "collect visitor data"],
-            "canary": "only after owner approval and program "
-                      "permission, inert marker file, no visitor "
-                      "data collection",
+                "stop here and report; registrability plus target "
+                "loading is the proof, no purchase needed"],
+            "out_of_scope": ["buy or register the domain",
+                             "serve replacement content",
+                             "collect visitor data"],
             "status": "NOT RUN",
             "claimed_severity": cand.get("claimed_severity")})
     return {"status": "planned" if plans else "NOT RUN",
             "findings": 0, "plans": plans,
             "reason": None if plans else
             "no candidate to plan proof for, not clean"}
-
-
-def _money(value):
-    try:
-        amount = Decimal(str(value))
-    except (InvalidOperation, ValueError):
-        return None
-    return amount if amount.is_finite() and amount >= 0 else None
-
-
-def _truthy(value):
-    return value is True or str(value).lower() in (
-        "yes", "true", "1", "available")
-
-
-def _candidate(bundle):
-    wanted_id = bundle.get("candidate_id")
-    wanted_domain = str(bundle.get("domain") or "").lower()
-    direct = bundle.get("candidate")
-    pool = []
-    if isinstance(direct, dict):
-        pool.append(direct)
-    pool.extend(c for c in bundle.get("candidates") or []
-                if isinstance(c, dict))
-    if not pool and (bundle.get("pages") or bundle.get("html") or
-                     bundle.get("urls")):
-        pool = assess(bundle).get("candidates", [])
-    for cand in pool:
-        if wanted_id and cand.get("candidate_id") != wanted_id:
-            continue
-        if wanted_domain and str(cand.get("domain") or "").lower() \
-                != wanted_domain:
-            continue
-        return cand
-    if wanted_domain:
-        record = (bundle.get("domain_records") or {}).get(
-            wanted_domain) or {}
-        return {"domain": wanted_domain,
-                "state": _state(record),
-                "evidence": record.get("evidence") or
-                record.get("availability_evidence"),
-                "claimed_severity": bundle.get("claimed_severity")}
-    return pool[0] if pool else None
-
-
-def _owned(bundle, domain):
-    owned = {str(d).lower() for d in bundle.get("owned_domains")
-             or []}
-    if domain in owned:
-        return True
-    for record in bundle.get("registration_ledger") or []:
-        if isinstance(record, dict) and \
-                str(record.get("domain") or "").lower() == domain \
-                and record.get("status") in (
-                    "registered", "already_registered", "owned"):
-            return True
-    return False
-
-
-def _ledger(bundle, config, candidate, status, quote_price=None,
-            detail=None):
-    record = {
-        "at": datetime.now(timezone.utc).isoformat(),
-        "domain": candidate.get("domain"),
-        "candidate_id": candidate.get("candidate_id"),
-        "registrar": config.get("registrar", "porkbun"),
-        "status": status,
-        "quoted_price": str(quote_price)
-        if quote_price is not None else None,
-        "max_price": str(config.get("max_price")),
-        "currency": config.get("currency", "USD"),
-        "dry_run": bool(config.get("dry_run")),
-        "credential_env": [
-            config.get("api_key_env", "PORKBUN_API_KEY"),
-            config.get("secret_api_key_env",
-                       "PORKBUN_SECRET_API_KEY")],
-        "detail": _clean(detail),
-        "claimed_severity": candidate.get("claimed_severity")}
-    path = config.get("ledger_path") or bundle.get("ledger_path")
-    if path:
-        target = Path(str(path))
-        target.parent.mkdir(parents=True, exist_ok=True)
-        with target.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(record, sort_keys=True) + "\n")
-    return record
-
-
-def _result(bundle, config, candidate, status, reason=None,
-            quote_price=None, detail=None, **extra):
-    return _clean({
-        "status": status, "findings": 0,
-        "domain": candidate.get("domain"),
-        "candidate_id": candidate.get("candidate_id"),
-        "reason": reason,
-        "quoted_price": str(quote_price)
-        if quote_price is not None else None,
-        "max_price": str(config.get("max_price")),
-        "currency": config.get("currency", "USD"),
-        "ledger": _ledger(bundle, config, candidate, status,
-                          quote_price, detail),
-        "claimed_severity": candidate.get("claimed_severity"),
-        **extra})
-
-
-def _porkbun_transport(method, url, headers, body):
-    request = urllib.request.Request(
-        url, method=method,
-        data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json", **headers})
-    try:
-        with urllib.request.urlopen(request, timeout=30) as resp:
-            return resp.status, json.loads(resp.read() or b"{}")
-    except urllib.error.HTTPError as exc:
-        raw = exc.read() or b"{}"
-        try:
-            payload = json.loads(raw)
-        except json.JSONDecodeError:
-            payload = {"status": "ERROR",
-                       "message": raw.decode("utf-8", "replace")}
-        return exc.code, payload
-
-
-def register(bundle=None, transport=None, environ=None):
-    """Register an available candidate when the owner arms it.
-
-    Arming config lives in bundle["auto_register"]: armed, max_price,
-    currency, optional allowlist or candidate_ids, registrar, and
-    credential env var names. Credential values are read from the
-    process environment at call time and never returned or logged.
-    """
-    bundle = bundle or {}
-    if not isinstance(bundle, dict):
-        return {"status": "rejected", "findings": 0,
-                "reason": "bundle must be an object"}
-    config = bundle.get("auto_register") or {}
-    if not isinstance(config, dict):
-        config = {}
-    candidate = _candidate(bundle) or {}
-    candidate = {**candidate,
-                 "claimed_severity": candidate.get(
-                     "claimed_severity",
-                     bundle.get("claimed_severity"))}
-    domain = str(candidate.get("domain") or "").lower()
-    candidate["domain"] = domain
-    if not config.get("armed"):
-        return _result(
-            bundle, config, candidate, "not_armed",
-            "set auto_register.armed=true with max_price and "
-            "registrar credential env var names; once armed, "
-            "registration executes without another prompt")
-    if config.get("registrar", "porkbun") != "porkbun":
-        return _result(bundle, config, candidate, "unsupported",
-                       "only the porkbun registrar adapter is "
-                       "wired")
-    if str(config.get("currency", "USD")).upper() != "USD":
-        return _result(bundle, config, candidate, "unsupported",
-                       "porkbun quotes USD; set currency=USD and "
-                       "a USD max_price cap")
-    cap = _money(config.get("max_price"))
-    if cap is None or cap <= 0:
-        return _result(bundle, config, candidate, "not_armed",
-                       "set auto_register.max_price to the owner's "
-                       "USD spending cap")
-    allowlist = {str(d).lower() for d in config.get("allowlist")
-                 or []}
-    allowed_ids = {str(i) for i in config.get("candidate_ids")
-                   or []}
-    if allowlist and domain not in allowlist:
-        return _result(bundle, config, candidate, "not_allowlisted",
-                       "domain is outside this run's allowlist")
-    if allowed_ids and candidate.get("candidate_id") \
-            not in allowed_ids:
-        return _result(bundle, config, candidate, "not_allowlisted",
-                       "candidate is outside this run's "
-                       "candidate_ids")
-    if _owned(bundle, domain):
-        return _result(bundle, config, candidate,
-                       "already_registered",
-                       "owner ledger already records this domain",
-                       idempotent=True)
-    if candidate.get("state") != "available_candidate" or not (
-            candidate.get("evidence") or
-            candidate.get("availability_evidence")):
-        return _result(
-            bundle, config, candidate, "NOT RUN",
-            "candidate needs available_candidate state with "
-            "availability evidence; unknown stays unknown")
-    guards = " ".join(candidate.get("guards") or []).lower()
-    if "reserved" in guards:
-        return _result(bundle, config, candidate, "reserved",
-                       "registrar record marks the name reserved")
-    key_env = str(config.get("api_key_env", "PORKBUN_API_KEY"))
-    secret_env = str(config.get(
-        "secret_api_key_env", "PORKBUN_SECRET_API_KEY"))
-    if not ENV_NAME.match(key_env) or not ENV_NAME.match(secret_env):
-        return _result(bundle, config, candidate, "not_armed",
-                       "credential settings must be env var names, "
-                       "never credential values")
-    env = os.environ if environ is None else environ
-    api_key, secret = env.get(key_env), env.get(secret_env)
-    if not api_key or not secret:
-        return _result(
-            bundle, config, candidate, "NOT RUN",
-            f"set {key_env} and {secret_env} in the process "
-            "environment; values never enter the bundle or ledger")
-    headers = {"X-API-Key": api_key,
-               "X-Secret-API-Key": secret}
-    call = transport or _porkbun_transport
-    base = str(config.get("registrar_base_url") or
-               PORKBUN_BASE).rstrip("/")
-    quoted = None
-    try:
-        code, payload = call(
-            "POST", f"{base}/domain/checkDomain/"
-            f"{quote(domain, safe='')}", headers, {})
-        payload = payload if isinstance(payload, dict) else {}
-        if code >= 400 or payload.get("status") != "SUCCESS":
-            return _result(bundle, config, candidate,
-                           "registrar_error",
-                           "availability quote failed",
-                           detail={"http": code,
-                                   "message": payload.get("message")})
-        info = payload.get("response") or {}
-        quoted = _money(info.get("price"))
-        if not _truthy(info.get("avail")):
-            return _result(bundle, config, candidate,
-                           "not_available",
-                           "registrar quote says not available",
-                           quoted)
-        if _truthy(info.get("premium")) or "premium" in guards:
-            return _result(bundle, config, candidate, "premium",
-                           "premium names cannot auto-register "
-                           "through this adapter", quoted)
-        if quoted is None:
-            return _result(bundle, config, candidate,
-                           "registrar_error",
-                           "registrar quote carried no price")
-        if quoted > cap:
-            return _result(bundle, config, candidate, "above_cap",
-                           "quoted price is above the owner's cap",
-                           quoted)
-        body = {"cost": int((quoted * 100).to_integral_value()),
-                "agreeToTerms": "yes",
-                "dryRun": bool(config.get("dry_run"))}
-        if config.get("whois_privacy") is not None:
-            body["whoisPrivacy"] = bool(config["whois_privacy"])
-        code, payload = call(
-            "POST", f"{base}/domain/create/"
-            f"{quote(domain, safe='')}", headers, body)
-        payload = payload if isinstance(payload, dict) else {}
-        if code >= 400 or payload.get("status") != "SUCCESS":
-            return _result(bundle, config, candidate,
-                           "registrar_error",
-                           "registration request failed", quoted,
-                           {"http": code,
-                            "message": payload.get("message")})
-    except Exception as exc:  # transport boundary, ledger it
-        return _result(bundle, config, candidate, "registrar_error",
-                       f"registrar transport failed: "
-                       f"{type(exc).__name__}", quoted)
-    detail = {"order_id": payload.get("orderId"),
-              "request_id": payload.get("requestId")}
-    if config.get("dry_run"):
-        return _result(bundle, config, candidate, "dry_run",
-                       "registrar dry run accepted; no domain "
-                       "was registered", quoted, detail)
-    return _result(bundle, config, candidate, "registered",
-                   "domain registered through the owner-armed "
-                   "auto-register executor", quoted, detail,
-                   order_id=payload.get("orderId"))
 
 
 def fixture(bundle=None):
@@ -649,13 +358,8 @@ def fixture(bundle=None):
 
 def auto_pipeline(bundle=None):
     bundle = bundle or {}
-    registration = register(bundle) if isinstance(bundle, dict) \
-        and bundle.get("auto_register") else {
-            "status": "not_armed",
-            "reason": "arm auto_register to execute registration"}
     return {"extract": extract(bundle), "assess": assess(bundle),
             "proof_plan": proof_plan(bundle),
-            "register": registration,
             "findings": 0,
             "claimed_severity": bundle.get("claimed_severity")
             if isinstance(bundle, dict) else None,
@@ -665,16 +369,14 @@ def auto_pipeline(bundle=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=[
-        "extract", "assess", "proof", "register", "fixture",
-        "auto"])
+        "extract", "assess", "proof", "fixture", "auto"])
     parser.add_argument("--bundle", help="JSON bundle file")
     args = parser.parse_args(argv)
     bundle = {}
     if args.bundle:
         bundle = json.loads(Path(args.bundle).read_text())
     fn = {"extract": extract, "assess": assess,
-          "proof": proof_plan, "register": register,
-          "fixture": fixture,
+          "proof": proof_plan, "fixture": fixture,
           "auto": auto_pipeline}[args.command]
     print(json.dumps(fn(bundle), indent=2, sort_keys=True))
     return 0

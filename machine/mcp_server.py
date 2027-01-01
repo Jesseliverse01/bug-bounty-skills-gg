@@ -696,8 +696,6 @@ TOOLS = {
         broken_link.assess(a.get("bundle")), []),
     "broken_link_proof": (lambda a:
         broken_link.proof_plan(a.get("bundle")), []),
-    "broken_link_register": (lambda a:
-        broken_link.register(a.get("bundle")), []),
     "broken_link_fixture": (lambda a:
         broken_link.fixture(a.get("bundle")), []),
     "broken_link_auto": (lambda a:
