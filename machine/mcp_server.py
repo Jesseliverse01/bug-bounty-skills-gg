@@ -30,10 +30,10 @@ import bug_map  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cross_protocol  # noqa: E402
 import cve_intel  # noqa: E402
-import drain_web3  # noqa: E402
 import decompiler_lane  # noqa: E402
 import defender_shield  # noqa: E402
 import dns_health  # noqa: E402
+import drain_web3  # noqa: E402
 import egress_guard  # noqa: E402
 import episodic_memory  # noqa: E402
 import evidence_verifier  # noqa: E402
