@@ -25,6 +25,6 @@ class ProofTests(unittest.TestCase):
         self.assertEqual(ph.checkpoint({"stages":[{"status":"done"},{}],"spend_limit_usd":5,"time_limit_s":60})["coverage"],"1/2")
     def test_auto_and_mcp_count(self):
         self.assertEqual(ph.auto_pipeline({})["proof"],"NOT RUN")
-        self.assertEqual(len(mcp_server.TOOLS),238)
+        self.assertEqual(len(mcp_server.TOOLS),246)
         self.assertNotIn("submit",mcp_server.TOOLS)
 if __name__=="__main__": unittest.main()

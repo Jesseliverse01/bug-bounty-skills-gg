@@ -126,6 +126,7 @@ complete list so nothing is undocumented.
 - `swarm_scheduler.py` — Stigmergic swarm scheduler over the hunt blackboard.
 - `tool_execution.py` — Gated external tool execution: catalog, doctor, argv-only plans, cache, process records, evidence cards.
 - `proof_harness.py` — Dual-run control gate, fresh replay, review merge/drop, authz two-account pass, egress and consent plans, checkpoint limits.
+- `autonomous_graph.py` — Dual asset/exploration graph, intent frontier, worker lease claims, fact expansion, coverage map, hash-chained checkpoint.
 - `tool_governance.py` — Governed tool execution, output sanitization, installer care.
 - `traffic_native.py` — Traffic-native session graph, rules-as-data, remote nodes.
 - `validation_gate.py` — Validation gate: a finding does not enter REPORT.md on a hunch.
@@ -998,7 +999,46 @@ sources by bug home. Nothing here dials a target, starts a
 server, or runs a tool. Lab: `labs/tool-execution/`. MCP:
 `exec_catalog`, `exec_doctor`, `exec_plan`, `exec_cache`,
 `exec_record`, `exec_card`, `exec_rank`, `exec_auto`. MCP grows
-to 238 tools, still no submit tool.
+to 230 tools, still no submit tool.
+
+## Proof harness: dual-run, replay, consent
+
+`proof_harness.py` grades proof records own-written from the
+OpenHack comparison: dual-run attack confirmed and legitimate
+control failed, fresh replay from written steps, review
+merge/drop, authorization two own accounts in different
+tenants, egress only-exit pacing and log, double consent with
+engagement marker fail-closed, checkpoint spend, time, and
+coverage. Missing proof is NOT RUN, claimed severity stays
+verbatim, and nothing dials a target or executes a PoC. Lab:
+`labs/proof-harness/`. MCP: `proof_dual`, `proof_replay`,
+`proof_review`, `proof_authz`, `proof_egress`, `proof_consent`,
+`proof_checkpoint`, `proof_auto`. MCP grows to 238 tools,
+still no submit tool.
+
+## Autonomous workflow: dual graph, frontier, claims
+
+`autonomous_graph.py` holds the workflow shapes own-written
+from the ARTEX comparison. The asset graph records in-scope
+assets and containment; the exploration graph records intents,
+dependencies, claims, outcomes, and expanding facts. Frontier
+scoring weighs value at risk, coverage gap, confidence,
+novelty, and chain potential against cost, risk, and attempts.
+Workers claim intents under a lease with heartbeat, expired
+leases reclaim to the frontier, and same-asset claims conflict
+unless parallel asset work is allowed. Completion records a
+lead only with proof NOT RUN and claimed severity verbatim;
+new facts expand only inside named scope and live semantic
+twins are refused. Coverage maps asset and bug-home cells with
+NOT RUN in the denominator, and every transition is
+hash-chained for checkpoint resume. Scope fails closed,
+mutating and intrusive intents need recorded owner approval,
+budget exhaustion blocks visibly, and submit stays owner
+decision. Nothing dials a target, runs a tool, or starts a
+server. Lab: `labs/autonomous-graph/`. MCP: `auto_graph`,
+`auto_frontier`, `auto_claim`, `auto_heartbeat`,
+`auto_complete`, `auto_coverage`, `auto_checkpoint`,
+`auto_workflow`. MCP grows to 246 tools, still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 

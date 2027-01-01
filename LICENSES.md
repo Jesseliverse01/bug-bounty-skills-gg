@@ -191,6 +191,15 @@ code, prompt text, playbooks, or dataset rows were vendored.
   No code, text, binary, dashboard, or Docker engine was copied
   or installed.
   Source: https://github.com/openhackai/OpenHack
+- BaaRai/ARTEX (AGPL-3.0): workflow compared 2027-01-01.
+  Only dual-graph, intent-frontier, worker-claim, and coverage
+  shapes were adapted as original code in
+  `machine/autonomous_graph.py`, with vulnexgg scope, approval,
+  lead-only proof, severity-verbatim, and submit-boundary gates.
+  No Go runtime, dashboard, database, code, or text was copied
+  or installed for this module. Vendored ARTEX skills keep the
+  separate attribution above.
+  Source: https://github.com/BaaRai/ARTEX
 - CVE intelligence patterns, compared 2026-12-29 and adapted as
   original code in `machine/cve_intel.py`, no code or text copied:
   kijultzy/exploitpulse (MIT) for urgency scoring shape, EPSS

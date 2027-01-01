@@ -22,6 +22,7 @@ import auditor_trio  # noqa: E402
 import auth_hardening  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
+import autonomous_graph  # noqa: E402
 import benchmark_lab  # noqa: E402
 import browser_agent  # noqa: E402
 import budget_governor  # noqa: E402
@@ -658,6 +659,14 @@ TOOLS = {
     "proof_consent": (lambda a: proof_harness.consent(a.get("bundle")), []),
     "proof_checkpoint": (lambda a: proof_harness.checkpoint(a.get("bundle")), []),
     "proof_auto": (lambda a: proof_harness.auto_pipeline(a.get("bundle")), []),
+    "auto_graph": (lambda a: autonomous_graph.build_graph(a.get("bundle")), []),
+    "auto_frontier": (lambda a: autonomous_graph.frontier(a.get("bundle")), []),
+    "auto_claim": (lambda a: autonomous_graph.claim(a.get("bundle")), []),
+    "auto_heartbeat": (lambda a: autonomous_graph.heartbeat(a.get("bundle")), []),
+    "auto_complete": (lambda a: autonomous_graph.complete(a.get("bundle")), []),
+    "auto_coverage": (lambda a: autonomous_graph.coverage(a.get("bundle")), []),
+    "auto_checkpoint": (lambda a: autonomous_graph.checkpoint(a.get("bundle")), []),
+    "auto_workflow": (lambda a: autonomous_graph.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

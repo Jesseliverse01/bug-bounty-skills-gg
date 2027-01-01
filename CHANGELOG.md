@@ -17,6 +17,19 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Autonomous workflow, `machine/autonomous_graph.py`: dual asset
+  and exploration graphs, intent frontier scored by value,
+  coverage gap, confidence, novelty, chain potential, cost, and
+  risk, worker lease claims with heartbeat and expiry reclaim,
+  fact expansion inside named scope with live semantic twins
+  refused, coverage map with NOT RUN denominator, and
+  hash-chained checkpoint resume, own-written from the ARTEX
+  workflow comparison with no runtime, dashboard, database, or
+  code copied. Scope fails closed, mutating and intrusive
+  intents need recorded owner approval, output stays leads with
+  proof NOT RUN and claimed severity verbatim, submit stays
+  owner decision. Lab `labs/autonomous-graph/`. MCP grows 238
+  to 246 tools, still no submit tool.
 - Proof harness, `machine/proof_harness.py`: dual-run control,
   fresh replay, review merge/drop, authorization two-account
   pass, egress only-exit plan, double consent with engagement

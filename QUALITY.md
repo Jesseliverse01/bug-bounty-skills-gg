@@ -330,6 +330,27 @@ default-unmeasured until then. The budget governor remains a
 cap with a degrade signal, and the model harness still owns
 the window itself.
 
+## Autonomous workflow
+
+`machine/autonomous_graph.py` keeps two graphs at once. The asset
+graph records in-scope assets and containment. The exploration
+graph records intents, dependencies, claims, outcomes, and facts
+that expand the frontier. Frontier scoring weighs value at risk,
+coverage gap, confidence, novelty, and chain potential against
+cost, risk, and attempts already spent. Workers claim intents
+under a lease with heartbeat; an expired lease returns work to
+the frontier instead of stranding it, and two workers do not
+claim the same asset at once unless the owner allows parallel
+asset work. Completion records a lead only, proof NOT RUN,
+claimed severity verbatim, and new facts expand the graph only
+inside named scope with live semantic twins refused. Coverage is
+a map over asset and bug-home cells with NOT RUN in the
+denominator. Every transition is hash-chained, so a checkpoint
+resume can prove the state it resumes from. Mutating and
+intrusive intents stay blocked without recorded owner approval,
+and budget exhaustion blocks the frontier visibly instead of
+letting workers spend past the limit.
+
 ## Action and access limits
 
 Scope is enforced by code where code can enforce it. Exact
@@ -350,7 +371,7 @@ post-exploit framework here, including for sandbox use. The
 sandbox lane is detection and hardening on local fixtures.
 
 Submit stays the owner's decision. The MCP server exposes
-238 tools and no submit tool, on purpose, and no reply,
+246 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.
