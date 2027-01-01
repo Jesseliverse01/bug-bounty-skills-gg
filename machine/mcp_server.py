@@ -66,6 +66,7 @@ import quantum_proof  # noqa: E402
 import quantum_recall  # noqa: E402
 import quantum_system  # noqa: E402
 import race as race_mod  # noqa: E402
+import recon_delta  # noqa: E402
 import repro_gate  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
 import sc_ci  # noqa: E402
@@ -80,7 +81,6 @@ import tool_governance  # noqa: E402
 import traffic_native  # noqa: E402
 import web_critical  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
-import recon_delta  # noqa: E402
 import workflow_web2  # noqa: E402
 
 TOOLS = {
