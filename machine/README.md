@@ -38,6 +38,8 @@ complete list so nothing is undocumented.
 - `artex_bridge.py` — ARTEX bridge: talk to a self-hosted ARTEX instance over its REST API.
 - `artex_delta.py` — ARTEX-class deltas, own-written.
 - `artex_lane.py` — ARTEX-class methodology lanes (fact provenance, goal proof, capability ledger, coverage frontier, budget stop), own-written Python, no panel needed.
+- `artex_exec.py` — ARTEX exec-wrap port: safe command execution with process-group isolation + timeout (SIGTERM→SIGKILL), no shell interpolation, no panel needed.
+- `artex_apk.py` — ARTEX android-surface port: offline static APK surface (package, permissions, components) from the AXML string pool, no execution, no network, no panel needed.
 - `attack-graph.py` — Attack graph store: Goal -> Intent -> Fact/Finding -> Asset, in one JSON file.
 - `attack_path.py` — Attack path labels: Possible vs Evidence-Backed.
 - `auditor_trio.py` — Auditor trio: graph hypotheses, phase PoC gate, dual converge.
@@ -969,7 +971,7 @@ shell command strings are refused. Nothing here dials a network,
 executes an artifact, installs a tool, or starts a server.
 Lab: `labs/agent-guard/`. MCP: `guard_decoy`, `guard_decoy_tree`,
 `guard_fingerprint`, `guard_intercept`, `guard_presets`,
-`guard_preset_validate`, `guard_auto`. MCP grows to 229 tools,
+`guard_preset_validate`, `guard_auto`. MCP grows to 232 tools,
 still no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
@@ -1080,7 +1082,15 @@ of letting it spend. Nothing here grades a finding; it gates whether
 the agent may claim progress. MCP tools: `artex_lane_fact`,
 `artex_lane_goal`, `artex_lane_status`, `artex_lane_capability`,
 `artex_lane_check_intent`, `artex_lane_frontier`, `artex_lane_budget`
-(7 tools, total 229).
+(7 tools).
+
+Two more ARTEX tools are ported the same way, both panel-free:
+`artex_exec.py` (exec-wrap: run a command in its own process group with a
+timeout, SIGTERM→SIGKILL, exit 124 on timeout, no shell interpolation) and
+`artex_apk.py` (android-surface: offline static APK surface — package,
+permissions, components — from the AXML string pool, never executes the
+package, no network). MCP tools: `artex_exec_run`, `artex_apk_surface`,
+`artex_evidence_zip` (3 tools, total 232).
 
 ```bash
 python3 machine/artex_lane.py self-test

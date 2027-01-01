@@ -15,8 +15,10 @@ import ad_protocol_audit  # noqa: E402
 import agent_guard  # noqa: E402
 import agent_quality  # noqa: E402
 import approval_replay  # noqa: E402
+import artex_apk  # noqa: E402
 import artex_bridge  # noqa: E402
 import artex_delta as delta  # noqa: E402
+import artex_exec  # noqa: E402
 import artex_lane  # noqa: E402
 import attack_path  # noqa: E402
 import auditor_trio  # noqa: E402
@@ -145,6 +147,12 @@ TOOLS = {
     "artex_lane_budget": (lambda a: artex_lane.budget_check(
         {}, a.get("lane", ""), a.get("tokens", 0), a.get("max_tokens", 0),
         a.get("turns"), a.get("max_turns")), []),
+    "artex_exec_run": (lambda a: artex_exec.run(
+        a["argv"], a.get("timeout"), a.get("grace", 5), a.get("cwd"),
+        a.get("env")), ["argv"]),
+    "artex_apk_surface": (lambda a: artex_apk.surface(a["apk"]), ["apk"]),
+    "artex_evidence_zip": (lambda a: artex_lane.verify_evidence_zip(
+        a["path"], a.get("expected_sha256")), ["path"]),
     "artex_tasks": (lambda a: artex_bridge.tasks(), []),
     "artex_task": (lambda a: artex_bridge.task(a["task_id"]), ["task_id"]),
     "artex_create_task": (lambda a: artex_bridge.create_task(

@@ -208,6 +208,45 @@ def frontier(assets, tested):
             "note": "uncovered cells; pick from here, not from taste"}
 
 
+# --------------------------------------------------------------- 6. evidence
+def verify_evidence_zip(path, expected_sha256=None):
+    """Port of ARTEX artex-evidence-verify integrity core, stdlib only.
+
+    Reads the ZIP in place (never extracts), confirms it is a readable ZIP,
+    computes its SHA-256, and compares against an expected SHA-256 when one
+    was supplied through a trusted channel. Mirrors the ARTEX exit contract:
+    a mismatch or an unreadable archive is a failure, never a clean run.
+
+    Ed25519 detached-signature verification is NOT ported here: Python's
+    stdlib has no Ed25519, and bundling a crypto library would break the
+    stdlib-only rule. If a signature check is required, verify it with an
+    external verifier and treat the missing check as "not run", not "passed".
+    """
+    import hashlib
+    import zipfile
+    p = Path(path)
+    if not p.exists():
+        return {"ok": False, "reason": f"no such file: {path}"}
+    raw = p.read_bytes()
+    sha = hashlib.sha256(raw).hexdigest()
+    if not zipfile.is_zipfile(p):
+        return {"ok": False, "reason": "not a ZIP archive", "sha256": sha}
+    try:
+        with zipfile.ZipFile(p) as zf:
+            names = zf.namelist()
+            bad = zf.testzip()
+    except zipfile.BadZipFile as e:
+        return {"ok": False, "reason": f"corrupt ZIP: {e}", "sha256": sha}
+    out = {"ok": True, "sha256": sha, "entries": len(names),
+           "corrupt_entry": bad, "names": names[:200]}
+    if expected_sha256:
+        out["sha256_matches"] = (sha == str(expected_sha256).strip().lower())
+        out["ok"] = out["sha256_matches"]
+        if not out["ok"]:
+            out["reason"] = "SHA-256 does not match the expected value"
+    return out
+
+
 # --------------------------------------------------------------- 5. budget
 def budget_check(state, lane, tokens_used, max_tokens, turns_used=None,
                  max_turns=None):

@@ -211,7 +211,7 @@ untouched.
 
 ## Machine map
 
-`machine/` holds 105 Python modules. Start here:
+`machine/` holds 107 Python modules. Start here:
 
 - hunt state — `hunt.py`
 - scope gate — `scopeguard.py`
@@ -222,7 +222,7 @@ untouched.
 - dupe check — `dupe_predict.py`
 - platform trust — `program_trust.py`
 - recon ingest — `hunt_value.py`
-- MCP server — `mcp_server.py` (229 tools)
+- MCP server — `mcp_server.py` (232 tools)
 - ARTEX bridge — `artex_bridge.py`
 - quality loop — `quality_learn.py`, `humanize_learn.py`
 - agent guard — `agent_guard.py`

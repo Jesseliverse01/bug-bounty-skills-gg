@@ -134,8 +134,84 @@ class McpWiringTest(unittest.TestCase):
         tools = [t["name"] for t in json.loads(out)["result"]["tools"]]
         for name in ("artex_lane_fact", "artex_lane_goal", "artex_lane_status",
                      "artex_lane_capability", "artex_lane_check_intent",
-                     "artex_lane_frontier", "artex_lane_budget"):
+                     "artex_lane_frontier", "artex_lane_budget",
+                     "artex_exec_run", "artex_apk_surface",
+                     "artex_evidence_zip"):
             self.assertIn(name, tools)
+
+
+class ExecTest(unittest.TestCase):
+    def test_run_returns_status(self):
+        import artex_exec
+        r = artex_exec.run([sys.executable, "-c", "import sys; sys.exit(3)"])
+        self.assertEqual(r["returncode"], 3)
+        self.assertFalse(r["timed_out"])
+
+    def test_timeout_is_not_clean(self):
+        import artex_exec
+        r = artex_exec.run([sys.executable, "-c", "import time; time.sleep(30)"],
+                           timeout=1, grace=1)
+        self.assertTrue(r["timed_out"])
+        self.assertEqual(r["returncode"], artex_exec.TIMEOUT_EXIT)
+
+    def test_missing_command_fails(self):
+        import artex_exec
+        r = artex_exec.run(["/nonexistent/cmd_xyz"])
+        self.assertFalse(r["ok"])
+        self.assertIn("not found", r["reason"])
+
+
+class ApkSurfaceTest(unittest.TestCase):
+    def test_string_pool_roundtrip(self):
+        import artex_apk
+        known = ["com.example.app", "android.permission.INTERNET"]
+        blob = artex_apk._build_axml_fixture(known)
+        self.assertEqual(artex_apk._read_string_pool(blob), known)
+
+    def test_surface_refuses_non_apk(self):
+        import artex_apk
+        import tempfile
+        import os
+        fd, p = tempfile.mkstemp(suffix=".apk")
+        os.write(fd, b"not a zip"); os.close(fd)
+        try:
+            r = artex_apk.surface(p)
+            self.assertFalse(r["ok"])
+        finally:
+            os.unlink(p)
+
+
+class EvidenceZipTest(unittest.TestCase):
+    def test_valid_zip_ok(self):
+        import artex_lane
+        import tempfile
+        import os
+        import zipfile
+        fd, p = tempfile.mkstemp(suffix=".zip")
+        os.close(fd)
+        with zipfile.ZipFile(p, "w") as zf:
+            zf.writestr("a.txt", "hello")
+        try:
+            r = artex_lane.verify_evidence_zip(p)
+            self.assertTrue(r["ok"])
+            self.assertEqual(r["entries"], 1)
+        finally:
+            os.unlink(p)
+
+    def test_sha_mismatch_fails(self):
+        import artex_lane
+        import tempfile
+        import os
+        import zipfile
+        fd, p = tempfile.mkstemp(suffix=".zip")
+        os.close(fd)
+        with zipfile.ZipFile(p, "w") as zf:
+            zf.writestr("a.txt", "hello")
+        try:
+            r = artex_lane.verify_evidence_zip(p, expected_sha256="0" * 64)
+            self.assertFalse(r["ok"])
+        finally:
+            os.unlink(p)
 
 
 if __name__ == "__main__":
