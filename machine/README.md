@@ -1071,9 +1071,13 @@ instance (BaaRai/ARTEX). It does not vendor ARTEX and adds no
 dependency: it reads findings, coverage, frontier and the report from
 a running panel, and can start a finding retest, so a hunt can reuse an
 ARTEX deployment the operator already has. Configuration is by env var
-name only (`ARTEX_URL`, `ARTEX_TOKEN`); with either missing every call
+name only (`ARTEX_URL`, `ARTEX_TOKEN`; `ARTEX_USER` and `ARTEX_PASSWORD`
+for token refresh); with either missing every call
 answers `{"ok": false, "reason": "artex not configured"}` instead of
-guessing. `import` converts ARTEX findings into the vulnexgg finding
+guessing. On a 401 it signs in once through `/api/auth/login`, caches the
+token in `~/.hermes/cache/artex_token.json` (0600) and retries the call,
+so an expired panel JWT refreshes itself without a manual step. `import`
+converts ARTEX findings into the vulnexgg finding
 list shape, but they enter as leads only: `validation_gate` and
 `peer_review` still decide. MCP tools: `artex_status`, `artex_companies`, `artex_tasks`, `artex_task`,
 `artex_create_task`, `artex_findings`, `artex_finding`, `artex_poc_bundle`,

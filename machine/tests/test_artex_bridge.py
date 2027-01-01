@@ -2,7 +2,9 @@
 """Tests for the ARTEX bridge (stdlib only, no network)."""
 import json
 import os
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -14,11 +16,21 @@ import artex_bridge  # noqa: E402
 
 class ArtexBridgeTest(unittest.TestCase):
     def setUp(self):
-        self._env = {k: os.environ.get(k) for k in ("ARTEX_URL", "ARTEX_TOKEN")}
+        self._env = {k: os.environ.get(k) for k in
+                     ("ARTEX_URL", "ARTEX_TOKEN", "ARTEX_USER", "ARTEX_PASSWORD")}
         os.environ.pop("ARTEX_URL", None)
         os.environ.pop("ARTEX_TOKEN", None)
+        os.environ.pop("ARTEX_USER", None)
+        os.environ.pop("ARTEX_PASSWORD", None)
+        # A real token cache on the host must not leak into these tests:
+        # point it at a path that cannot exist, so "no token" means no token.
+        self._cache = artex_bridge.TOKEN_CACHE
+        self._cache_dir = Path(tempfile.mkdtemp(prefix="artex-test-"))
+        artex_bridge.TOKEN_CACHE = self._cache_dir / "artex_token.json"
 
     def tearDown(self):
+        artex_bridge.TOKEN_CACHE = self._cache
+        shutil.rmtree(self._cache_dir, ignore_errors=True)
         for k, v in self._env.items():
             if v is None:
                 os.environ.pop(k, None)
