@@ -79,8 +79,8 @@ import tool_execution  # noqa: E402
 import tool_governance  # noqa: E402
 import traffic_native  # noqa: E402
 import web_critical  # noqa: E402
-import workflow_web2  # noqa: E402
 import whitebox_run as whitebox  # noqa: E402
+import workflow_web2  # noqa: E402
 
 TOOLS = {
     "scope_check": (lambda a: am.scope_check(a["target"], a["scope_file"]),
