@@ -351,6 +351,8 @@ intrusive intents stay blocked without recorded owner approval,
 and budget exhaustion blocks the frontier visibly instead of
 letting workers spend past the limit.
 
+`machine/orchestrator.py` is the dispatcher over that graph. Each tick reclaims expired leases, checks hard stop conditions (spend, time, rounds, no progress, coverage target, blocked-only frontier), and assigns frontier intents to workers by lane, home, capacity, and current load. Worker outcomes ingest back into the graph, and every lead enters a proof queue graded gate by gate: review, fresh replay, dual-run. A lead is proven only when replay and dual-run both confirm; refuted leads stay refuted, missing gates stay NOT RUN in the denominator, and claimed severity stays verbatim. Status maps the run onto the recorded pipeline stages, draft stays NOT RUN until a draft exists, and there is no submit stage. The scheduler records and assigns; it does not dial, execute, or submit.
+
 ## Action and access limits
 
 Scope is enforced by code where code can enforce it. Exact
@@ -371,7 +373,7 @@ post-exploit framework here, including for sandbox use. The
 sandbox lane is detection and hardening on local fixtures.
 
 Submit stays the owner's decision. The MCP server exposes
-246 tools and no submit tool, on purpose, and no reply,
+254 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

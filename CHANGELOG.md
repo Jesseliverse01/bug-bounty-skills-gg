@@ -17,6 +17,17 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Orchestration, `machine/orchestrator.py`: scheduler ticks over
+  the autonomous graph that reclaim expired leases, check hard
+  stop conditions (spend, time, rounds, no progress, coverage
+  target, blocked-only frontier), assign frontier intents to
+  workers by lane, home, capacity, and load, ingest worker
+  outcomes, and queue leads into proof grading by review, fresh
+  replay, and dual-run. Proven needs replay plus dual-run
+  confirmed; missing gates stay NOT RUN, claimed severity stays
+  verbatim, recorded pipeline status keeps draft NOT RUN, and
+  there is no submit stage. Lab `labs/orchestrator/`. MCP grows
+  246 to 254 tools, still no submit tool.
 - Autonomous workflow, `machine/autonomous_graph.py`: dual asset
   and exploration graphs, intent frontier scored by value,
   coverage gap, confidence, novelty, chain potential, cost, and

@@ -49,6 +49,7 @@ import l1_node_audit  # noqa: E402
 import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
 import oracle_sim  # noqa: E402
+import orchestrator  # noqa: E402
 import outcome_ledger  # noqa: E402
 import platform_dedup  # noqa: E402
 import priority_updates  # noqa: E402
@@ -667,6 +668,14 @@ TOOLS = {
     "auto_coverage": (lambda a: autonomous_graph.coverage(a.get("bundle")), []),
     "auto_checkpoint": (lambda a: autonomous_graph.checkpoint(a.get("bundle")), []),
     "auto_workflow": (lambda a: autonomous_graph.auto_pipeline(a.get("bundle")), []),
+    "orch_plan": (lambda a: orchestrator.plan(a.get("bundle")), []),
+    "orch_tick": (lambda a: orchestrator.tick(a.get("bundle")), []),
+    "orch_ingest": (lambda a: orchestrator.ingest(a.get("bundle")), []),
+    "orch_proof": (lambda a: orchestrator.proof_ingest(a.get("bundle")), []),
+    "orch_status": (lambda a: orchestrator.status(a.get("bundle")), []),
+    "orch_run": (lambda a: orchestrator.run(a.get("bundle")), []),
+    "orch_checkpoint": (lambda a: orchestrator.checkpoint(a.get("bundle")), []),
+    "orch_auto": (lambda a: orchestrator.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

@@ -29,6 +29,7 @@ SUITES = [
     ["labs/tool-execution/run_lab.py"],
     ["labs/proof-harness/run_lab.py"],
     ["labs/autonomous-graph/run_lab.py"],
+    ["labs/orchestrator/run_lab.py"],
 ]
 
 

@@ -127,6 +127,7 @@ complete list so nothing is undocumented.
 - `tool_execution.py` — Gated external tool execution: catalog, doctor, argv-only plans, cache, process records, evidence cards.
 - `proof_harness.py` — Dual-run control gate, fresh replay, review merge/drop, authz two-account pass, egress and consent plans, checkpoint limits.
 - `autonomous_graph.py` — Dual asset/exploration graph, intent frontier, worker lease claims, fact expansion, coverage map, hash-chained checkpoint.
+- `orchestrator.py` — Scheduler ticks, worker assignment by lane/capacity/load, budget and stop conditions, proof queue grading.
 - `tool_governance.py` — Governed tool execution, output sanitization, installer care.
 - `traffic_native.py` — Traffic-native session graph, rules-as-data, remote nodes.
 - `validation_gate.py` — Validation gate: a finding does not enter REPORT.md on a hunch.
@@ -1038,7 +1039,24 @@ decision. Nothing dials a target, runs a tool, or starts a
 server. Lab: `labs/autonomous-graph/`. MCP: `auto_graph`,
 `auto_frontier`, `auto_claim`, `auto_heartbeat`,
 `auto_complete`, `auto_coverage`, `auto_checkpoint`,
-`auto_workflow`. MCP grows to 246 tools, still no submit tool.
+`auto_workflow`.
+
+`orchestrator.py` is the dispatcher over that graph. Plan builds
+the graph with a worker roster and policy; each tick reclaims
+expired leases, checks hard stop conditions (spend, time,
+rounds, no progress, coverage target, blocked-only frontier),
+and assigns frontier intents by lane, home, capacity, and load
+with heartbeat due times. Ingest records worker outcomes and
+queues leads into proof grading: review, fresh replay, dual-run,
+proven only when replay and dual-run both confirm, missing gates
+NOT RUN in the denominator, claimed severity verbatim. Status
+maps the run onto recorded pipeline stages with draft NOT RUN
+and no submit stage; run replays scripted outcome records
+deterministically. Nothing dials, executes, or submits. Lab:
+`labs/orchestrator/`. MCP: `orch_plan`, `orch_tick`,
+`orch_ingest`, `orch_proof`, `orch_status`, `orch_run`,
+`orch_checkpoint`, `orch_auto`. MCP grows to 254 tools, still
+no submit tool.
 
 ## Auto machine: MCP, daemon, dispatch, auto validation
 

@@ -222,10 +222,11 @@ untouched.
 - dupe check: `dupe_predict.py`
 - platform trust: `program_trust.py`
 - recon ingest: `hunt_value.py`
-- MCP server: `mcp_server.py` (246 tools)
+- MCP server: `mcp_server.py` (254 tools)
 - gated tool execution: `tool_execution.py`
 - proof harness: `proof_harness.py` dual-run control, fresh replay, authz two-account pass
 - autonomous workflow: `autonomous_graph.py` dual graph, intent frontier, worker lease claims, coverage map
+- orchestration: `orchestrator.py` scheduler ticks, worker assignment by lane and capacity, budget and stop conditions, proof queue
 - ARTEX bridge: `artex_bridge.py`
 - quality loop: `quality_learn.py`, `humanize_learn.py`
 - agent guard: `agent_guard.py`
