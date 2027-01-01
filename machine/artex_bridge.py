@@ -69,9 +69,60 @@ TIMEOUT = 20
 TRIAGE_STATUSES = ("valid", "false_positive", "duplicate", "ignored",
                    "fixed", "risk_accepted")
 
+# Where a refreshed token is cached (never the repo, never printed).
+TOKEN_CACHE = Path(os.environ.get("ARTEX_TOKEN_CACHE",
+                                  str(Path.home() / ".hermes" / "cache" / "artex_token.json")))
+
 
 def _cfg():
-    return os.environ.get("ARTEX_URL", "").rstrip("/"), os.environ.get("ARTEX_TOKEN", "")
+    url = os.environ.get("ARTEX_URL", "").rstrip("/")
+    tok = os.environ.get("ARTEX_TOKEN", "")
+    if not tok and TOKEN_CACHE.exists():
+        try:
+            tok = json.loads(TOKEN_CACHE.read_text()).get("token", "")
+        except Exception:
+            tok = ""
+    return url, tok
+
+
+def _save_token(tok):
+    try:
+        TOKEN_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        TOKEN_CACHE.write_text(json.dumps({"token": tok}))
+        os.chmod(TOKEN_CACHE, 0o600)
+    except Exception:
+        pass
+
+
+def login():
+    """POST /api/auth/login with ARTEX_USER + ARTEX_PASSWORD.
+
+    The panel JWT lives about a week. When ARTEX_TOKEN is empty, expired,
+    or rejected, _call retries once through here instead of failing the
+    whole hunt. Credentials come from env var names only.
+    """
+    url = os.environ.get("ARTEX_URL", "").rstrip("/")
+    user = os.environ.get("ARTEX_USER", "")
+    pwd = os.environ.get("ARTEX_PASSWORD", "")
+    if not url or not user or not pwd:
+        return {"ok": False, "reason": "login needs ARTEX_URL, ARTEX_USER, ARTEX_PASSWORD"}
+    body = json.dumps({"username": user, "password": pwd}).encode()
+    req = urllib.request.Request(url + "/api/auth/login", data=body, method="POST")
+    req.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            data = json.loads(resp.read(4096) or b"{}")
+        tok = data.get("token", "")
+        if not tok:
+            return {"ok": False, "reason": "login returned no token"}
+        os.environ["ARTEX_TOKEN"] = tok
+        _save_token(tok)
+        return {"ok": True, "token": tok}
+    except urllib.error.HTTPError as exc:
+        return {"ok": False, "status": exc.code,
+                "reason": exc.read(1024).decode("utf-8", "replace")[:200]}
+    except Exception as exc:
+        return {"ok": False, "reason": f"transport: {exc}"}
 
 
 def configured():
@@ -79,7 +130,7 @@ def configured():
     return bool(url and tok)
 
 
-def _call(method, path, body=None, timeout=TIMEOUT):
+def _call(method, path, body=None, timeout=TIMEOUT, retried=False):
     url, tok = _cfg()
     if not url or not tok:
         return {"ok": False, "reason": "artex not configured (set ARTEX_URL and ARTEX_TOKEN)"}
@@ -100,6 +151,11 @@ def _call(method, path, body=None, timeout=TIMEOUT):
                 payload = {"raw": raw.decode("utf-8", "replace")}
             return {"ok": True, "status": resp.status, "data": payload}
     except urllib.error.HTTPError as exc:
+        if exc.code == 401 and not retried:
+            # Expired or missing token: sign in once, then retry the call.
+            res = login()
+            if res.get("ok"):
+                return _call(method, path, body=body, timeout=timeout, retried=True)
         text = exc.read(4096).decode("utf-8", "replace")
         return {"ok": False, "status": exc.code, "reason": text[:400]}
     except Exception as exc:  # transport failure
