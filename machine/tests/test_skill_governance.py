@@ -78,7 +78,7 @@ class SkillGovernanceTests(unittest.TestCase):
                      "skill_strengthen", "skill_tdd",
                      "skill_gov_auto"):
             self.assertIn(name, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 295)
+        self.assertEqual(len(mcp_server.TOOLS), 300)
 
 
 if __name__ == "__main__":

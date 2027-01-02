@@ -25,7 +25,8 @@ import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
 import autonomous_graph  # noqa: E402
 import benchmark_lab  # noqa: E402
-import broken_link  # noqa: E402
+import broken_link
+import chain_aggregation  # noqa: E402
 import browser_agent  # noqa: E402
 import budget_governor  # noqa: E402
 import bug_map  # noqa: E402
@@ -762,6 +763,16 @@ TOOLS = {
         skill_governance.tdd_gate(a.get("bundle")), []),
     "skill_gov_auto": (lambda a:
         skill_governance.auto_pipeline(a.get("bundle")), []),
+    "chain_hold": (lambda a:
+        chain_aggregation.hold_leads(a.get("bundle")), []),
+    "chain_pair": (lambda a:
+        chain_aggregation.pair_candidates(a.get("bundle")), []),
+    "chain_search": (lambda a:
+        chain_aggregation.chain_search(a.get("bundle")), []),
+    "chain_aggregate": (lambda a:
+        chain_aggregation.aggregate_impact(a.get("bundle")), []),
+    "chain_auto": (lambda a:
+        chain_aggregation.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

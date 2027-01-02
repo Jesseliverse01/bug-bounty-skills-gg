@@ -222,7 +222,7 @@ untouched.
 - dupe check: `dupe_predict.py`
 - platform trust: `program_trust.py`
 - recon ingest: `hunt_value.py`
-- MCP server: `mcp_server.py` (295 tools)
+- MCP server: `mcp_server.py` (300 tools)
 - ARTEX 0.7.3 deltas: `artex073.py` proof-carrying PoC bundle, gap chains one capability short, hypothesis tournament, deferred tool schema stubs
 - bundle runner: `bundle_runner.py` gated local dual-run of a bundle's attack PoC and inert control, record rehashed into the manifest
 - gated tool execution: `tool_execution.py`
@@ -230,6 +230,7 @@ untouched.
 - autonomous workflow: `autonomous_graph.py` dual graph, intent frontier, worker lease claims, coverage map
 - orchestration: `orchestrator.py` scheduler ticks, worker assignment by lane and capacity, budget and stop conditions, proof queue
 - Web3 drain: `drain_web3.py` drain taxonomy, invariant plan, reentrancy/bridge/weird-token checklists, fork canary grading
+- chain aggregation: `chain_aggregation.py` hold the draft, pairing-gap search inside a budget, aggregate impact severity, draft gate
 - skill governance: `skill_governance.py` corpus audit duplicate/stale/oversized/linked-gap, merge and strengthen proposals, skill TDD gate
 - recon delta: `recon_delta.py` recon prioritization with anti-pattern warnings, signal to bug-home and fix mapping, funds-at-risk grading with unmeasured NOT RUN
 - broken link: `broken_link.py` expired external domain references ranked by execution trust, proof stops at registrability plus target load evidence, no purchase or serving

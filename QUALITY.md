@@ -414,8 +414,14 @@ and pitfalls become owner-merge proposals rather than edits,
 and a new skill is deploy-ready only after its pressure
 scenarios run and pass, with unrun scenarios NOT RUN.
 
+Chain aggregation in `machine/chain_aggregation.py` follows
+the same rule: a lead is held while pairing gaps are hunted
+inside a recorded budget, aggregate severity comes from chain
+impact with claimed severities verbatim, and the draft gate
+stays shut until search resolves or the owner calls it.
+
 Submit stays the owner's decision. The MCP server exposes
-295 tools and no submit tool, on purpose, and no reply,
+300 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

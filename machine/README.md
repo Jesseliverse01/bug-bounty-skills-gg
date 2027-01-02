@@ -1075,6 +1075,19 @@ merges, archives, or deletes a skill. Lab:
 `skill_strengthen`, `skill_tdd`, `skill_gov_auto`. MCP grows
 288 to 293 tools, still no submit tool.
 
+`chain_aggregation.py` is the hold-the-draft rule as machine
+checks: a found lead is parked HELD instead of drafted, pairing
+candidates rank by shared trust boundary and provides/requires
+capability links, chain search records rounds and probes inside
+a budget with an explicit stop reason, and aggregate severity
+is assessed from the impact the assembled chain reaches, never
+by adding lead severities, with claimed severities verbatim.
+The draft gate opens only for an assembled chain or a lead the
+recorded search exhausted; a budget stop leaves extend-or-draft
+to the owner. Lab: `labs/chain-aggregation/`. MCP: `chain_hold`,
+`chain_pair`, `chain_search`, `chain_aggregate`, `chain_auto`.
+MCP grows 295 to 300 tools, still no submit tool.
+
 `drain_web3.py` turns the Web3 drain classes into machine checks:
 twelve classes from reentrancy and oracle/flash manipulation to
 share inflation, bridge messages, weird tokens, and decimal

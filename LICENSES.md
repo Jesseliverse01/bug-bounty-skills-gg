@@ -504,6 +504,11 @@ code, prompt text, playbooks, or dataset rows were vendored.
   taken; `machine/skill_governance.py` is an original stdlib
   implementation over hunter-supplied records.
 
+- Owner chain-aggregation rule (no external source): hold a
+  found lead, hunt the pairing gap, aggregate impact.
+  `machine/chain_aggregation.py` is an original stdlib
+  implementation over hunter-supplied records.
+
 - BaaRai/ARTEX 0.7.3 (AGPL-3.0): proof-carrying PoC bundle,
   near-miss gap chain, hypothesis tournament, and deferred tool
   schema shapes read as ideas only from the release notes. No code,

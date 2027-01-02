@@ -17,6 +17,16 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Chain aggregation, `machine/chain_aggregation.py`: a found
+  lead is held instead of drafted while pairing gaps are
+  hunted, ranked by shared trust boundary and
+  provides/requires links, inside a recorded round/probe
+  budget with explicit stop. Aggregate severity is assessed
+  from chain impact reached, claimed severities verbatim, and
+  the draft gate opens only for an assembled chain or an
+  exhausted lead. Own-written, offline, leads only. Lab
+  `labs/chain-aggregation/`. MCP grows 295 to 300 tools,
+  still no submit tool.
 - Bundle runner, `machine/bundle_runner.py`: connects the
   `artex073.py` PoC bundle to the proof harness with a gated
   local runner. Attack PoC and nearest legitimate control run

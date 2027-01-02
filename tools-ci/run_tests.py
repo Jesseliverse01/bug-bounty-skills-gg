@@ -37,6 +37,7 @@ SUITES = [
     ["labs/bundle-runner/run_lab.py"],
     ["labs/web2-checks/run_lab.py"],
     ["labs/skill-governance/run_lab.py"],
+    ["labs/chain-aggregation/run_lab.py"],
 ]
 
 
