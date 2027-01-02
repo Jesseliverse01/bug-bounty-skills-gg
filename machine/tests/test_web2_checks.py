@@ -80,7 +80,7 @@ class Web2ChecksTests(unittest.TestCase):
         for name in ("web2_catalog", "web2_har", "web2_grade",
                      "web2_checks_auto"):
             self.assertIn(name, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 307)
+        self.assertEqual(len(mcp_server.TOOLS), 311)
 
 
 if __name__ == "__main__":

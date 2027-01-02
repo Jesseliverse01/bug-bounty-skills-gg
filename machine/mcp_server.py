@@ -49,6 +49,7 @@ import honesty_gate  # noqa: E402
 import humanize_learn  # noqa: E402
 import hunt as hunt_mod  # noqa: E402
 import hunt_value  # noqa: E402
+import hybrid_worker  # noqa: E402
 import idor as idor_mod  # noqa: E402
 import l1_node_audit  # noqa: E402
 import loop_readiness  # noqa: E402
@@ -788,6 +789,14 @@ TOOLS = {
         loop_readiness.gate_sync(a.get("bundle")), []),
     "loop_auto": (lambda a:
         loop_readiness.auto_pipeline(a.get("bundle")), []),
+    "hybrid_plan": (lambda a:
+        hybrid_worker.plan(a.get("bundle")), []),
+    "hybrid_run": (lambda a:
+        hybrid_worker.run(a.get("bundle")), []),
+    "hybrid_status": (lambda a:
+        hybrid_worker.status(a.get("bundle")), []),
+    "hybrid_auto": (lambda a:
+        hybrid_worker.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

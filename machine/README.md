@@ -1104,6 +1104,31 @@ auto-rewritten. Lab: `labs/loop-readiness/`. MCP:
 `loop_budget`, `loop_sync`, `loop_auto`. MCP grows 300 to
 307 tools, still no submit tool.
 
+`hybrid_worker.py` is the autonomous loop the machine was
+missing, with the gates inside it instead of beside it. It
+drives the recorded nine-stage pipeline stage by stage and
+writes every step, decision, tier, and usage estimate into a
+hash-chained run record it can stop and resume from; a broken
+chain refuses resume. The granted level comes from
+`loop_readiness.py`, so L1 stays report-only, L2 runs assisted
+and stops for the owner before draft, and L3 runs unattended
+through draft. Empty scope refuses before anything runs. The
+dupe check runs before hunt work and again before draft, a
+likely duplicate stops the loop to pivot, and an empty corpus
+stays incomplete. Evidence needs attack confirmed and control
+inert in both proof rounds before draft can open. The severity
+gate flags missing evidence beside the claim and never touches
+claimed severity. CAPTCHA, phone, KYC, and payment stop for
+the owner. Step, wall-time, token, and cost caps stop the loop
+and report, and the worker cannot raise its own cap. Model
+tiering is env var names only, cheap slot for recon and swarm
+volume, strong slot for verification and proof judgement.
+Stage outcomes come from recorded results or an injected
+executor; with neither, the stage is NOT RUN and the loop
+stops there. MCP: `hybrid_plan`, `hybrid_run`,
+`hybrid_status`, `hybrid_auto`. MCP grows 307 to 311 tools,
+still no submit tool.
+
 `drain_web3.py` turns the Web3 drain classes into machine checks:
 twelve classes from reentrancy and oracle/flash manipulation to
 share inflation, bridge messages, weird tokens, and decimal

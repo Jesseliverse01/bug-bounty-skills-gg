@@ -17,6 +17,21 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Hybrid worker, `machine/hybrid_worker.py`: the autonomous
+  loop over the recorded nine-stage pipeline, governed by the
+  earned L1/L2/L3 level from loop readiness. L1 stays
+  report-only, L2 stops for the owner before draft, L3 runs
+  unattended through draft. Every step lands in a hash-chained
+  run record with stop and resume. Gates are hard stops inside
+  the loop: empty scope refuses, dupe check before hunt and
+  before draft, proof attack confirmed and control inert in
+  both rounds before draft opens, severity gate flags beside
+  the claim and never overwrites it, CAPTCHA, phone, KYC, and
+  payment stop for the owner. Step, wall-time, token, and cost
+  caps stop the loop and report. Model tiering by env var name
+  only, cheap slot for recon and swarm, strong slot for
+  verification and proof. MCP grows 307 to 311 tools, still no
+  submit tool.
 - Loop readiness governance, `machine/loop_readiness.py`: a
   hunting lane earns L1 report-only, L2 assisted, L3
   unattended from recorded verifier accuracy weighted toward
