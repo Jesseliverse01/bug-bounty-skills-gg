@@ -1,6 +1,6 @@
 # Skill index
 
-643 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
+645 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
 
 ## agentic-bug-hunter (23)
 - `agentic-bug-hunter/agentic-app-audit`
@@ -321,7 +321,7 @@
 - `claude-bughunter/cbh-web3-audit`
 - `claude-bughunter/overview`
 
-## curated (98)
+## curated (100)
 - `curated/account-abstraction-intents`
 - `curated/account-takeover-chains`
 - `curated/ad-windows-protocol-audit`
@@ -350,6 +350,7 @@
 - `curated/critical-target-hunter`
 - `curated/decoy-honeytoken-awareness`
 - `curated/deployment-config-audit`
+- `curated/device-control-hunting`
 - `curated/detection-behavior`
 - `curated/discourse-hunting`
 - `curated/dupe-check`
@@ -363,6 +364,7 @@
 - `curated/greybox-source-review`
 - `curated/hash-based-signature-audit`
 - `curated/homoglyph-identity-attacks`
+- `curated/human-in-the-loop-gates`
 - `curated/humanizer`
 - `curated/hunt-coverage-ledger`
 - `curated/hunt-machine-tools`

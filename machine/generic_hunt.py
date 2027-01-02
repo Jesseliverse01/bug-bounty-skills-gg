@@ -38,8 +38,11 @@ SURFACES = {
         "proof": "two-account authz proof, attack/control",
         "own_accounts": True},
     "mobile": {
-        "lanes": ["mobile-static", "parser-fuzz"],
-        "skills": ["mobile-rce-hunting"],
+        "lanes": ["mobile-static", "device-control",
+                  "parser-fuzz"],
+        "skills": ["mobile-rce-hunting",
+                   "device-control-hunting",
+                   "human-in-the-loop-gates"],
         "proof": "own-device dynamic proof or parser crash "
                  "graded two rounds",
         "own_accounts": True},
@@ -78,6 +81,9 @@ GLOBAL_GATES = (
     "never overwrite it",
     "CAPTCHA, phone, KYC, and payment stop for the owner",
     "budget caps reserve before dispatch; unknown cost stops",
+    "device actions: own-device attestation, approval "
+    "classes pay/delete/send/install wait for the owner, "
+    "agent never self-approves",
     "pipeline stops at draft; submit is the owner's decision",
 )
 
@@ -159,6 +165,14 @@ def plan(bundle):
                 "gates": list(GLOBAL_GATES),
                 "receipts": "per-attempt receipts v2",
                 "status": "planned"})
+            if surface == "mobile":
+                fragments[-1]["device_stage"] = (
+                    "planned: dynamic device stage after "
+                    "mobile-static, own device and own "
+                    "accounts, approval classes enforced"
+                    if bundle.get("own_device") else
+                    "blocked: dynamic device stage needs an "
+                    "own-device attestation record")
     out.update(verdict="planned", proof="NOT RUN", findings=0,
                scope=scope, surfaces=surfaces, budget=budget,
                fragments=fragments,

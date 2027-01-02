@@ -39,6 +39,8 @@ import crypto_proof  # noqa: E402
 import cve_intel  # noqa: E402
 import decompiler_lane  # noqa: E402
 import defender_shield  # noqa: E402
+import device_control  # noqa: E402
+import device_health  # noqa: E402
 import dns_health  # noqa: E402
 import drain_web3  # noqa: E402
 import egress_guard  # noqa: E402
@@ -871,6 +873,10 @@ TOOLS = {
         fuzz_lane.triage_parser(a.get("bundle")), []),
     "generic_hunt_plan": (lambda a:
         generic_hunt.auto_pipeline(a.get("bundle")), []),
+    "device_control": (lambda a:
+        device_control.auto_pipeline(a.get("bundle")), []),
+    "device_health": (lambda a:
+        device_health.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

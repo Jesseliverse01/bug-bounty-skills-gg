@@ -94,7 +94,7 @@ class ChainAggregationTests(unittest.TestCase):
         self.assertTrue(out["draft_gates"]["idor-admin"]
                         ["draft_allowed"])
         self.assertEqual(out["findings"], 0)
-        self.assertEqual(len(mcp_server.TOOLS), 339)
+        self.assertEqual(len(mcp_server.TOOLS), 341)
         for name in ("chain_hold", "chain_pair", "chain_search",
                      "chain_aggregate", "chain_auto"):
             self.assertIn(name, mcp_server.TOOLS)

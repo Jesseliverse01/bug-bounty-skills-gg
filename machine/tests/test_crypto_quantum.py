@@ -328,7 +328,7 @@ class EthereumHuntTest(unittest.TestCase):
 
 class McpWiringTest(unittest.TestCase):
     def test_tool_count_and_new_tools(self):
-        self.assertEqual(len(mcp_server.TOOLS), 339)
+        self.assertEqual(len(mcp_server.TOOLS), 341)
         for name in ("crypto_proof", "test_vectors",
                      "github_dupe_ingest", "github_dupe_check",
                      "fuzz_campaign_plan", "fuzz_lane_triage",

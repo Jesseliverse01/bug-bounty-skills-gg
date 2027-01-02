@@ -118,7 +118,7 @@ class AdProtocolTest(unittest.TestCase):
     def test_mcp_and_stitch_wiring(self):
         for name in ("ad_audit", "ad_scan", "ad_auto"):
             self.assertIn(name, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 339)
+        self.assertEqual(len(mcp_server.TOOLS), 341)
         self.assertIn("ad_protocol_audit",
                       stitch.LANE_REGISTRY)
 

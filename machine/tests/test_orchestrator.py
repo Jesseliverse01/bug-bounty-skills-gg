@@ -168,7 +168,7 @@ class OrchestratorTests(unittest.TestCase):
         cp = orch.checkpoint({"orch": out["orch"]}, now=110)
         self.assertEqual(cp["verdict"], "resume")
         self.assertEqual(len(cp["checkpoint_hash"]), 64)
-        self.assertEqual(len(mcp_server.TOOLS), 339)
+        self.assertEqual(len(mcp_server.TOOLS), 341)
         self.assertNotIn("orch_submit", mcp_server.TOOLS)
 
 

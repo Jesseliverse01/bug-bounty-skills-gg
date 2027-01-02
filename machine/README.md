@@ -1228,6 +1228,31 @@ open-source-surface-audit. MCP: `mobile_static`,
 `parser_fuzz_triage`, `generic_hunt_plan`. MCP grows 333 to
 339 tools, still no submit tool.
 
+Device-control wave: `device_control.py` is the dynamic
+hand after `mobile_static.py` maps the surface. An
+own-device session runs over an injected backend, fixture
+in tests, any real transport supplied per hunt: look at the
+settled screen, tap elements by text, type and read the
+text back, batch up to twenty steps stopping at the first
+gate, named instances per device, crash reports and logs
+collected into receipts as parser leads for triage and
+proof grading. Approval classes pay, delete, send, and
+install block without an owner approval record,
+self-approval is rejected, only the owner resumes a paused
+session, and the session refuses to open without an
+own-device attestation. `device_health.py` is the layered
+doctor: transport, pairing, agent service, app under test,
+evidence store, each with a fix suggestion and missing
+layers labelled NOT RUN, plus bounded recovery for
+disconnect, replug, reboot, and handoff that escalates to
+the owner, and a redacted diagnostics bundle. Mobile
+fragments in `generic_hunt.py` carry the dynamic device
+stage after mobile-static, blocked without own-device
+attestation. Skills: device-control-hunting,
+human-in-the-loop-gates. MCP: `device_control`,
+`device_health`. MCP grows 339 to 341 tools, still no
+submit tool.
+
 `drain_web3.py` turns the Web3 drain classes into machine checks:
 twelve classes from reentrancy and oracle/flash manipulation to
 share inflation, bridge messages, weird tokens, and decimal

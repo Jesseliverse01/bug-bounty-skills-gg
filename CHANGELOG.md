@@ -17,6 +17,30 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Device-control wave, own-written patterns for dynamic
+  mobile testing on any backend, Android or iOS: two skills
+  (device-control-hunting, human-in-the-loop-gates; skills
+  643 to 645) and two machine modules.
+  `machine/device_control.py` runs an own-device session
+  over an injected backend, fixture in tests: element-tree
+  look, tap by text, type with read-back verification,
+  settled screen per action, batch capped at twenty steps
+  stopping at the first gate, named multi-device instances,
+  crash and log collection into receipts as parser leads.
+  Approval classes pay, delete, send, and install block
+  without an owner approval record, self-approval is
+  rejected, and only the owner resumes a paused session.
+  `machine/device_health.py` checks transport, pairing,
+  agent service, app under test, and evidence store by name
+  with fix suggestions, missing layers stay NOT RUN,
+  recovery for disconnect, replug, reboot, and handoff is
+  bounded and escalates to the owner, and diagnostics
+  export is redacted. `machine/generic_hunt.py` mobile
+  fragments carry a dynamic device stage after
+  mobile-static, blocked without own-device attestation.
+  MCP grows 339 to 341 tools, still no submit tool. No
+  auto-unlock, no credential handling, no remote exposure
+  tooling was taken.
 - Generic capability wave, target-agnostic by design: no
   program profile, scope and surfaces supplied per hunt, so
   the lanes reuse on any project. Five skills

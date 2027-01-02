@@ -260,7 +260,7 @@ class ProviderRouterTest(unittest.TestCase):
 
 class McpSurfaceTest(unittest.TestCase):
     def test_tool_count_and_no_submit(self):
-        self.assertEqual(len(mcp_server.TOOLS), 339)
+        self.assertEqual(len(mcp_server.TOOLS), 341)
         self.assertNotIn("submit", mcp_server.TOOLS)
         for name in ("spore_run", "batch_goals",
                      "audit_export", "replay_child",
