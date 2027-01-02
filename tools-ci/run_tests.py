@@ -40,6 +40,7 @@ SUITES = [
     ["labs/chain-aggregation/run_lab.py"],
     ["labs/loop-readiness/run_lab.py"],
     ["labs/forge-runner/run_lab.py"],
+    ["labs/recorded-seams/run_lab.py"],
 ]
 
 

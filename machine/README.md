@@ -1124,6 +1124,33 @@ RUN when it is not. MCP: `forge_doctor`, `forge_plan`,
 `forge_run`, `forge_grade`, `forge_auto`. MCP grows 346 to
 351 tools, still no submit tool.
 
+`recorded_seams.py` closes the four lanes that used to stop
+at a plan. A HAR captured from the owner's own test account
+is ingested with named scope, credential headers and
+sensitive query values redacted before storage, out-of-scope
+and malformed entries counted in the denominator, endpoint
+shapes inventoried, and a session hash recorded; no HAR or
+no in-scope entry is NOT RUN. The tool lane executes a
+catalog binary only after the `tool_execution.py` plan gate
+validates scope, argv, and sandbox plan, with recorded owner
+approval additionally required before executing against a
+host; runs are argv-only with scrubbed env, timeout and
+output caps, and a record carrying exit code, duration, and
+output hash, output kept as leads with findings 0. The dupe
+corpus auto-fetch plans GitHub issue and PR endpoints per
+repo with the token as an env var name only, executes only
+on recorded owner approval, lands records in the
+`github_dupe_corpus` shape with a fetched-at stamp and
+corpus hash, and grades an empty or stale corpus incomplete
+and draft-blocking. The coverage margin grades a recorded
+report against its floor in points, names files under
+threshold, and reads a margin under two points as thin.
+Lab: `labs/recorded-seams/` exercises all four with fixtures
+and a stub binary, no live call. MCP: `seam_har`,
+`seam_tool_plan`, `seam_tool_run`, `seam_dupe_fetch`,
+`seam_dupe_status`, `seam_coverage`, `seam_auto`. MCP grows
+351 to 358 tools, still no submit tool.
+
 `hybrid_worker.py` is the autonomous loop the machine was
 missing, with the gates inside it instead of beside it. It
 drives the recorded nine-stage pipeline stage by stage and

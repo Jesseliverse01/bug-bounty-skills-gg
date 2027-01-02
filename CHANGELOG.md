@@ -17,6 +17,27 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Recorded seams wave, closing the four plan-only gaps:
+  `machine/recorded_seams.py` ingests a HAR from the owner's
+  own test account with credential values redacted,
+  out-of-scope and malformed entries counted, endpoint
+  shapes and a session hash recorded, no in-scope entry
+  reading NOT RUN. The external tool lane now executes a
+  catalog binary behind the existing plan gate (scope, argv,
+  sandbox, recorded owner approval for host targets),
+  argv-only with scrubbed env, timeout and output caps, and
+  a record carrying exit code, duration, and output hash;
+  output stays leads. The dupe corpus auto-fetch plans
+  GitHub issue and PR endpoints with the token as an env var
+  name only, executes on recorded owner approval into the
+  `github_dupe_corpus` shape with fetched-at and corpus
+  hash, and an empty or stale corpus stays incomplete and
+  draft-blocking. Coverage margin grades a recorded report
+  against its floor in points and names files under
+  threshold, a margin under two points reading thin. Lab
+  `labs/recorded-seams/` exercises all four seams with
+  fixtures and a stub binary; no live call in the lab. MCP
+  grows 351 to 358 tools, still no submit tool.
 - Forge runner wave, at the owner's call after asking why
   forge never ran: it was installed by foundryup in
   `~/.foundry/bin`, off PATH, and no machine module executed

@@ -432,8 +432,15 @@ named, a recorded run carries exit code, counts, and an
 output hash, and fork proof needs attack and inert control
 at one pinned block before it counts as proven.
 
+Recorded seams in `machine/recorded_seams.py` follow the
+same rule: HAR evidence is redacted and denominator-counted,
+tool execution happens only behind the plan gate and stays
+leads, the dupe corpus fetch is planned until approved and
+stale blocks the draft, and coverage margin is reported in
+points so a thin pass cannot read as comfortable.
+
 Submit stays the owner's decision. The MCP server exposes
-351 tools and no submit tool, on purpose, and no reply,
+358 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

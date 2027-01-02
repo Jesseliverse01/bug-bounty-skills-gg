@@ -90,6 +90,7 @@ import quantum_system  # noqa: E402
 import race as race_mod  # noqa: E402
 import receipts  # noqa: E402
 import recon_delta  # noqa: E402
+import recorded_seams  # noqa: E402
 import repro_gate  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
 import sc_ci  # noqa: E402
@@ -821,6 +822,20 @@ TOOLS = {
         forge_runner.grade(a.get("bundle")), []),
     "forge_auto": (lambda a:
         forge_runner.auto_pipeline(a.get("bundle")), []),
+    "seam_har": (lambda a:
+        recorded_seams.har_record(a.get("bundle")), []),
+    "seam_tool_plan": (lambda a:
+        recorded_seams.tool_plan(a.get("bundle")), []),
+    "seam_tool_run": (lambda a:
+        recorded_seams.tool_run(a.get("bundle")), []),
+    "seam_dupe_fetch": (lambda a:
+        recorded_seams.dupe_fetch(a.get("bundle")), []),
+    "seam_dupe_status": (lambda a:
+        recorded_seams.dupe_status(a.get("bundle")), []),
+    "seam_coverage": (lambda a:
+        recorded_seams.coverage_margin(a.get("bundle")), []),
+    "seam_auto": (lambda a:
+        recorded_seams.auto_pipeline(a.get("bundle")), []),
     "hybrid_plan": (lambda a:
         hybrid_worker.plan(a.get("bundle")), []),
     "hybrid_run": (lambda a:

@@ -120,7 +120,7 @@ class ForgeRunnerTests(unittest.TestCase):
         self.assertEqual(out["verdict"], "rejected")
         auto = fr.auto_pipeline(BUNDLE)
         self.assertEqual(auto["verdict"], "pipelined")
-        self.assertEqual(len(mcp_server.TOOLS), 351)
+        self.assertEqual(len(mcp_server.TOOLS), 358)
 
 
 if __name__ == "__main__":

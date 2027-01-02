@@ -530,3 +530,10 @@ code, prompt text, playbooks, or dataset rows were vendored.
   the gated bundle runner in `machine/bundle_runner.py` are
   original stdlib implementations over hunter-supplied records.
   Source: https://github.com/BaaRai/ARTEX/releases
+
+- Recorded seams (no external source): HAR evidence ingest,
+  gated tool execution, dupe corpus fetch, and coverage
+  margin shapes are the owner's gap list. No code or text
+  taken; `machine/recorded_seams.py` is an original stdlib
+  implementation over hunter-supplied records, invoking
+  catalog binaries as external subprocesses only.
