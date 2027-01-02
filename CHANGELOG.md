@@ -17,6 +17,28 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Value wave, six focused modules own-written from top-repo
+  patterns: `machine/spore_swarm.py` (spore decomposition,
+  parallel harvest with bounded concurrency, recursive
+  branching for blocked fragments, completeness threshold
+  before recompose, batch goals sharing one budget),
+  `machine/receipts.py` (receipts v2 with attempt_id
+  idempotency, single-package audit export, replay-as-child
+  inheriting remaining budget, shared memory only from
+  eligible receipts), `machine/spend_ledger.py`
+  (reserve-before-dispatch, unknown cost stops dispatch,
+  settle and reconcile, per-provider totals),
+  `machine/metalearner.py` (thirty-observation floor, Wilson
+  lower bound ranking, evidence for loop readiness, never
+  auto-promotes), `machine/judge_rubric.py` (multi-axis
+  advisory score, never a truth gate, claimed severity
+  verbatim), and `machine/provider_router.py` (one routing
+  path, cheap/strong tier env names, per-provider cost
+  tracking, local loopback never falls back to remote,
+  dispatch only through an injected transport else NOT RUN).
+  The hybrid worker now records a receipt per loop entry and
+  a judge advisory at peer review. MCP grows 311 to 324
+  tools, still no submit tool.
 - Hybrid worker, `machine/hybrid_worker.py`: the autonomous
   loop over the recorded nine-stage pipeline, governed by the
   earned L1/L2/L3 level from loop readiness. L1 stays

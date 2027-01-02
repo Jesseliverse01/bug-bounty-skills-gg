@@ -51,8 +51,10 @@ import hunt as hunt_mod  # noqa: E402
 import hunt_value  # noqa: E402
 import hybrid_worker  # noqa: E402
 import idor as idor_mod  # noqa: E402
+import judge_rubric  # noqa: E402
 import l1_node_audit  # noqa: E402
 import loop_readiness  # noqa: E402
+import metalearner  # noqa: E402
 import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
 import oracle_sim  # noqa: E402
@@ -65,12 +67,14 @@ import privy_wallet
 import program_trust  # noqa: E402
 import proof_capsule as capsule  # noqa: E402
 import proof_harness  # noqa: E402
+import provider_router  # noqa: E402
 import quality_learn  # noqa: E402
 import quantum_audit  # noqa: E402
 import quantum_proof  # noqa: E402
 import quantum_recall  # noqa: E402
 import quantum_system  # noqa: E402
 import race as race_mod  # noqa: E402
+import receipts  # noqa: E402
 import recon_delta  # noqa: E402
 import repro_gate  # noqa: E402
 import sandbox_postexploit as sandbox_lane  # noqa: E402
@@ -79,6 +83,8 @@ import sc_decision_tree  # noqa: E402
 import sc_profiler  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
 import skill_governance  # noqa: E402
+import spend_ledger  # noqa: E402
+import spore_swarm  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
 import swarm_scheduler  # noqa: E402
@@ -797,6 +803,36 @@ TOOLS = {
         hybrid_worker.status(a.get("bundle")), []),
     "hybrid_auto": (lambda a:
         hybrid_worker.auto_pipeline(a.get("bundle")), []),
+    "spore_decompose": (lambda a:
+        spore_swarm.decompose(a.get("bundle")), []),
+    "spore_run": (lambda a:
+        spore_swarm.run_swarm(a.get("bundle")), []),
+    "batch_goals": (lambda a:
+        spore_swarm.batch_goals(a.get("bundle")), []),
+    "receipt_make": (lambda a: receipts.make_receipt(
+        a.get("run_id"), a.get("attempt_id"), a.get("stage"),
+        a.get("decision"), a.get("detail") or "",
+        a.get("usage"), a.get("gate")), ["attempt_id"]),
+    "audit_export": (lambda a: receipts.audit_export(
+        a.get("state"), a.get("receipts"),
+        a.get("path") or "audit-export.zip"), []),
+    "replay_child": (lambda a:
+        receipts.replay_child(a.get("state") or a.get("bundle")),
+        []),
+    "shared_memory": (lambda a: receipts.shared_memory_add(
+        a.get("store"), a.get("receipt"), a.get("lesson")), []),
+    "spend_ledger": (lambda a:
+        spend_ledger.ledger_action(a.get("bundle")), []),
+    "metalearner_learn": (lambda a:
+        metalearner.learn(a.get("bundle")), []),
+    "metalearner_evidence": (lambda a:
+        metalearner.level_evidence(a.get("bundle")), []),
+    "judge_score": (lambda a:
+        judge_rubric.score(a.get("bundle")), []),
+    "provider_route": (lambda a:
+        provider_router.route(a.get("bundle")), []),
+    "provider_dispatch": (lambda a:
+        provider_router.dispatch(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

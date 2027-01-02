@@ -1129,6 +1129,39 @@ stops there. MCP: `hybrid_plan`, `hybrid_run`,
 `hybrid_status`, `hybrid_auto`. MCP grows 307 to 311 tools,
 still no submit tool.
 
+The value wave adds six focused modules on top of the hybrid
+worker. `spore_swarm.py` splits a hunt objective into
+independent fragments, harvests them in parallel with bounded
+concurrency, splits a blocked branch smaller and retries it
+inside the same gates, and only recomposes above a
+completeness threshold; below it the run stops incomplete.
+Batch goals share one budget with per-goal accounting, and
+goals past the budget stay NOT RUN. `receipts.py` records a
+structured receipt per attempt keyed by attempt_id, so replay
+never double-counts; one run exports as a single audit
+package, an interrupted run resumes as a linked child
+inheriting only the remaining budget, and lessons enter shared
+memory only from eligible receipts. `spend_ledger.py` reserves
+estimated cost and tokens before dispatch, an unknown estimate
+stops dispatch, and settlement reconciles against actuals with
+per-provider totals. `metalearner.py` waits for thirty
+observations per strategy and ranks by Wilson lower bound, so
+a lucky streak cannot outrank a proven record; it feeds
+evidence into loop readiness and never promotes a level
+itself. `judge_rubric.py` scores impact, repro, evidence,
+clarity, and dupe safety as advice recorded beside the claim;
+it is never the truth gate, and the deterministic proof
+harness still opens draft. `provider_router.py` routes model
+calls through one path with cheap and strong tier env names,
+per-provider cost tracking through the spend ledger, and a
+local loopback route that never falls back to remote; without
+an injected transport a dispatch is NOT RUN. MCP:
+`spore_decompose`, `spore_run`, `batch_goals`, `receipt_make`,
+`audit_export`, `replay_child`, `shared_memory`,
+`spend_ledger`, `metalearner_learn`, `metalearner_evidence`,
+`judge_score`, `provider_route`, `provider_dispatch`. MCP
+grows 311 to 324 tools, still no submit tool.
+
 `drain_web3.py` turns the Web3 drain classes into machine checks:
 twelve classes from reentrancy and oracle/flash manipulation to
 share inflation, bridge messages, weird tokens, and decimal

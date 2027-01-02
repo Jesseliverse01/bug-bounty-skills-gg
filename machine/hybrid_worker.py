@@ -44,8 +44,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import budget_governor  # noqa: E402
 import hunt_value  # noqa: E402
+import judge_rubric  # noqa: E402
 import loop_readiness  # noqa: E402
 import proof_harness  # noqa: E402
+import receipts as receipts_mod  # noqa: E402
 
 SECRET = re.compile(
     r"(?i)(api[_-]?key|access[_-]?token|private[_-]?key|password)"
@@ -181,6 +183,12 @@ def _entry(state, stage, decision, detail, usage=None):
            if state["entries"] else "genesis"}
     row["hash"] = _hash(row)[:16]
     state["entries"].append(row)
+    book = receipts_mod.ReceiptBook(state.get("receipts"))
+    book.add(receipts_mod.make_receipt(
+        state.get("run_id") or "hybrid-run",
+        f"{state.get('run_id') or 'hybrid-run'}:{row['seq']}",
+        stage, decision, detail, usage=row["usage"]))
+    state["receipts"] = book.to_dict()["receipts"]
     for key in ("tokens", "cost", "seconds"):
         state["usage"][key] += row["usage"][key]
     state["steps"] += 1
@@ -210,7 +218,11 @@ def _budget_stop(state, caps):
 
 
 def _fresh_state(bundle, planned):
-    return {"lane": bundle.get("lane"),
+    run_id = bundle.get("run_id") or "hybrid-" + _hash(
+        {"lane": bundle.get("lane"),
+         "scope": planned["scope_hosts"]})[:12]
+    return {"run_id": run_id, "receipts": [],
+            "lane": bundle.get("lane"),
             "scope_hosts": planned["scope_hosts"],
             "mode": planned["mode"],
             "granted_level": planned["granted_level"],
@@ -356,6 +368,8 @@ def _stage_gate(stage, bundle, state):
     if stage == "peer-review":
         gate = severity_gate(bundle.get("finding"))
         state["severity_gate"] = gate
+        state["judge_advisory"] = judge_rubric.score(
+            {"finding": bundle.get("finding") or {}})
         if gate["verdict"] == "flagged":
             return ("gate-stop",
                     "peer-review: severity gate flagged, "
@@ -388,6 +402,9 @@ def _report(state, planned):
             "draft_ready": state["draft_ready"],
             "pipeline": pipeline,
             "entries": state["entries"],
+            "receipts": state.get("receipts") or [],
+            "judge_advisory": state.get("judge_advisory"),
+            "lineage": state.get("lineage"),
             "state": state, "findings": 0,
             "submit": "owner-decision-only"}
 
@@ -407,6 +424,7 @@ def status(state):
             "steps": state.get("steps") or 0,
             "usage": state.get("usage"),
             "chain_ok": _chain_ok(entries),
+            "receipts": len(state.get("receipts") or []),
             "proof": state.get("proof") or "NOT RUN",
             "draft_ready": bool(state.get("draft_ready")),
             "stop_reason": state.get("stop_reason"),
