@@ -420,8 +420,14 @@ inside a recorded budget, aggregate severity comes from chain
 impact with claimed severities verbatim, and the draft gate
 stays shut until search resolves or the owner calls it.
 
+Loop readiness in `machine/loop_readiness.py` follows the
+same rule: autonomy levels are earned from recorded verifier
+accuracy over recent runs, state rot and attempt caps stop
+silent drift and infinite retry, and budget or kill-switch
+stops are mechanical, not negotiated by the agent.
+
 Submit stays the owner's decision. The MCP server exposes
-300 tools and no submit tool, on purpose, and no reply,
+307 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

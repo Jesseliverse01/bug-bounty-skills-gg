@@ -509,6 +509,13 @@ code, prompt text, playbooks, or dataset rows were vendored.
   `machine/chain_aggregation.py` is an original stdlib
   implementation over hunter-supplied records.
 
+- cobusgreyling/loop-engineering (MIT): loop level, readiness
+  audit, state-rot, attempt-cap, budget kill-switch, and
+  gate-sync shapes read as ideas only. No code or text taken;
+  `machine/loop_readiness.py` is an original stdlib
+  implementation over hunter-supplied records.
+  Source: https://github.com/cobusgreyling/loop-engineering
+
 - BaaRai/ARTEX 0.7.3 (AGPL-3.0): proof-carrying PoC bundle,
   near-miss gap chain, hypothesis tournament, and deferred tool
   schema shapes read as ideas only from the release notes. No code,

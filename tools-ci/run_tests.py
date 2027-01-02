@@ -38,6 +38,7 @@ SUITES = [
     ["labs/web2-checks/run_lab.py"],
     ["labs/skill-governance/run_lab.py"],
     ["labs/chain-aggregation/run_lab.py"],
+    ["labs/loop-readiness/run_lab.py"],
 ]
 
 

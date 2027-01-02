@@ -134,7 +134,7 @@ class DrainWeb3(unittest.TestCase):
             path = Path(tmp) / "in.json"
             path.write_text(json.dumps({"class": "reentrancy"}))
             self.assertEqual(d.main(["catalog", str(path)]), 0)
-        self.assertEqual(len(mcp_server.TOOLS), 300)
+        self.assertEqual(len(mcp_server.TOOLS), 307)
         for name in ("drain_catalog", "drain_taxonomy",
                      "drain_invariant", "drain_checklist",
                      "drain_fixture", "drain_canary", "drain_rank",

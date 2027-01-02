@@ -51,6 +51,7 @@ import hunt as hunt_mod  # noqa: E402
 import hunt_value  # noqa: E402
 import idor as idor_mod  # noqa: E402
 import l1_node_audit  # noqa: E402
+import loop_readiness  # noqa: E402
 import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
 import oracle_sim  # noqa: E402
@@ -773,6 +774,20 @@ TOOLS = {
         chain_aggregation.aggregate_impact(a.get("bundle")), []),
     "chain_auto": (lambda a:
         chain_aggregation.auto_pipeline(a.get("bundle")), []),
+    "loop_level": (lambda a:
+        loop_readiness.level_gate(a.get("bundle")), []),
+    "loop_audit": (lambda a:
+        loop_readiness.audit_score(a.get("bundle")), []),
+    "loop_state": (lambda a:
+        loop_readiness.state_rot(a.get("bundle")), []),
+    "loop_attempts": (lambda a:
+        loop_readiness.attempt_ledger(a.get("bundle")), []),
+    "loop_budget": (lambda a:
+        loop_readiness.budget_guard(a.get("bundle")), []),
+    "loop_sync": (lambda a:
+        loop_readiness.gate_sync(a.get("bundle")), []),
+    "loop_auto": (lambda a:
+        loop_readiness.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

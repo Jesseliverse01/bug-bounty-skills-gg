@@ -17,6 +17,16 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Loop readiness governance, `machine/loop_readiness.py`: a
+  hunting lane earns L1 report-only, L2 assisted, L3
+  unattended from recorded verifier accuracy weighted toward
+  recent runs, never from files on disk. Audit score, state-rot
+  prune, per-item attempt cap with owner escalation, daily
+  budget report-only at eighty percent plus kill switch and
+  no agent self-raise, prose-versus-policy gate sync reported
+  only. Own-written, offline, leads only. Lab
+  `labs/loop-readiness/`. MCP grows 300 to 307 tools, still
+  no submit tool.
 - Chain aggregation, `machine/chain_aggregation.py`: a found
   lead is held instead of drafted while pairing gaps are
   hunted, ranked by shared trust boundary and

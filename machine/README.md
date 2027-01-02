@@ -1088,6 +1088,22 @@ to the owner. Lab: `labs/chain-aggregation/`. MCP: `chain_hold`,
 `chain_pair`, `chain_search`, `chain_aggregate`, `chain_auto`.
 MCP grows 295 to 300 tools, still no submit tool.
 
+`loop_readiness.py` is earned autonomy as machine checks: a
+lane climbs L1 report-only, L2 assisted, L3 unattended only on
+recorded verifier accuracy weighted toward recent runs and
+spanning enough days, with a kill switch required for L3.
+The audit score weights recent runs far above files on disk,
+state older than thirty days is rot and caps the score,
+resolved state prunes and unknown ids surface, attempts cap
+per item in a ledger and escalate to the owner, the daily
+budget turns report-only at eighty percent and stops at the
+cap or kill switch with no agent self-raise, and prose rules
+versus machine policy divergence is reported, never
+auto-rewritten. Lab: `labs/loop-readiness/`. MCP:
+`loop_level`, `loop_audit`, `loop_state`, `loop_attempts`,
+`loop_budget`, `loop_sync`, `loop_auto`. MCP grows 300 to
+307 tools, still no submit tool.
+
 `drain_web3.py` turns the Web3 drain classes into machine checks:
 twelve classes from reentrancy and oracle/flash manipulation to
 share inflation, bridge messages, weird tokens, and decimal
