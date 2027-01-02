@@ -460,7 +460,7 @@ class CliAndBranches(unittest.TestCase):
 
 class McpWiring(unittest.TestCase):
     def test_tool_count_and_new_tools(self):
-        self.assertEqual(len(mcp_server.TOOLS), 346)
+        self.assertEqual(len(mcp_server.TOOLS), 351)
         for name in ("mobile_static", "authz_matrix",
                      "ai_escape_proof", "parser_fuzz_plan",
                      "parser_fuzz_triage", "generic_hunt_plan"):

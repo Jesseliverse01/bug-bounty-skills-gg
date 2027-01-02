@@ -426,8 +426,14 @@ accuracy over recent runs, state rot and attempt caps stop
 silent drift and infinite retry, and budget or kill-switch
 stops are mechanical, not negotiated by the agent.
 
+Forge runs in `machine/forge_runner.py` follow the same
+rule: a missing binary is NOT RUN with the install step
+named, a recorded run carries exit code, counts, and an
+output hash, and fork proof needs attack and inert control
+at one pinned block before it counts as proven.
+
 Submit stays the owner's decision. The MCP server exposes
-307 tools and no submit tool, on purpose, and no reply,
+351 tools and no submit tool, on purpose, and no reply,
 follow-up, or close decision goes out without the owner's
 go-ahead. A quality standard that quietly grew a submit path
 would fail its own first rule.

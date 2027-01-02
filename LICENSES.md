@@ -509,6 +509,13 @@ code, prompt text, playbooks, or dataset rows were vendored.
   `machine/chain_aggregation.py` is an original stdlib
   implementation over hunter-supplied records.
 
+- Foundry (foundry-rs/foundry, Apache-2.0 OR MIT): the
+  forge binary is an external tool the owner installs; it is
+  never vendored here and no Foundry code or text was taken.
+  `machine/forge_runner.py` is an original stdlib
+  implementation that invokes it argv-only.
+  Source: https://github.com/foundry-rs/foundry
+
 - cobusgreyling/loop-engineering (MIT): loop level, readiness
   audit, state-rot, attempt-cap, budget kill-switch, and
   gate-sync shapes read as ideas only. No code or text taken;

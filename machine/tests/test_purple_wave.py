@@ -233,7 +233,7 @@ class WorkflowWiring(unittest.TestCase):
         self.assertIn("partitioned swarm", gates)
 
     def test_mcp_count_and_no_submit(self):
-        self.assertEqual(len(mcp_server.TOOLS), 346)
+        self.assertEqual(len(mcp_server.TOOLS), 351)
         self.assertNotIn("submit", mcp_server.TOOLS)
         for name in ("coverage_matrix", "detection_linkage",
                      "artifact_ledger", "signed_commands",

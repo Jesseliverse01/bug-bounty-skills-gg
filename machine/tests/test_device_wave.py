@@ -301,7 +301,7 @@ class WorkflowWiring(unittest.TestCase):
     def test_mcp_tools_registered(self):
         self.assertIn("device_control", mcp_server.TOOLS)
         self.assertIn("device_health", mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 346)
+        self.assertEqual(len(mcp_server.TOOLS), 351)
 
 
 if __name__ == "__main__":

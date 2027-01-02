@@ -51,6 +51,7 @@ import episodic_memory  # noqa: E402
 import ethereum_hunt  # noqa: E402
 import evidence_verifier  # noqa: E402
 import evm_quantum  # noqa: E402
+import forge_runner  # noqa: E402
 import fp_taxonomy  # noqa: E402
 import fuzz_lane  # noqa: E402
 import fuzz_pipeline  # noqa: E402
@@ -810,6 +811,16 @@ TOOLS = {
         loop_readiness.gate_sync(a.get("bundle")), []),
     "loop_auto": (lambda a:
         loop_readiness.auto_pipeline(a.get("bundle")), []),
+    "forge_doctor": (lambda a:
+        forge_runner.doctor(a.get("bundle")), []),
+    "forge_plan": (lambda a:
+        forge_runner.plan(a.get("bundle")), []),
+    "forge_run": (lambda a:
+        forge_runner.run(a.get("bundle")), []),
+    "forge_grade": (lambda a:
+        forge_runner.grade(a.get("bundle")), []),
+    "forge_auto": (lambda a:
+        forge_runner.auto_pipeline(a.get("bundle")), []),
     "hybrid_plan": (lambda a:
         hybrid_worker.plan(a.get("bundle")), []),
     "hybrid_run": (lambda a:

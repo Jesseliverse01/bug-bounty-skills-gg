@@ -1104,6 +1104,26 @@ auto-rewritten. Lab: `labs/loop-readiness/`. MCP:
 `loop_budget`, `loop_sync`, `loop_auto`. MCP grows 300 to
 307 tools, still no submit tool.
 
+`forge_runner.py` makes the fork proof actually run instead
+of stopping at a plan. The doctor finds the Foundry binary
+on PATH or in `~/.foundry/bin`, where foundryup installs it
+off PATH by default, and reports NOT RUN with the install
+step when it is absent. Runs are argv-only `forge test`,
+scope fail-closed, timeout and output capped, recorded with
+exit code, pass and fail counts, duration, forge version,
+and an output hash. Fork mode needs the RPC endpoint as an
+env var name only, a pinned block, and a recorded owner
+approval; the endpoint value is resolved at exec time and
+never written into the record. Grading needs the attack
+test passing and the inert control failing at the same
+pinned block, both with output hashes, or the claim stays a
+lead with claimed severity verbatim. There is no broadcast
+path. Lab: `labs/forge-runner/` executes a local Vault
+fixture for real when forge is installed and asserts NOT
+RUN when it is not. MCP: `forge_doctor`, `forge_plan`,
+`forge_run`, `forge_grade`, `forge_auto`. MCP grows 346 to
+351 tools, still no submit tool.
+
 `hybrid_worker.py` is the autonomous loop the machine was
 missing, with the gates inside it instead of beside it. It
 drives the recorded nine-stage pipeline stage by stage and

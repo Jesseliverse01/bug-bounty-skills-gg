@@ -17,6 +17,23 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Forge runner wave, at the owner's call after asking why
+  forge never ran: it was installed by foundryup in
+  `~/.foundry/bin`, off PATH, and no machine module executed
+  it. `machine/forge_runner.py` doctors the binary (PATH or
+  foundryup home, NOT RUN plus install step when absent),
+  plans argv-only `forge test` with scope fail-closed, runs
+  it with timeout and output caps, and records exit code,
+  pass and fail counts, duration, forge version, and output
+  hash. Fork mode needs the RPC endpoint as an env var name
+  only, a pinned block, and recorded owner approval; the
+  endpoint value never enters the record and there is no
+  broadcast path. Grading needs attack passing plus inert
+  control failing at the same pinned block. Lab
+  `labs/forge-runner/` executes a local Vault fixture for
+  real when forge is present and asserts NOT RUN when it is
+  not, so CI stays honest either way. MCP grows 346 to 351
+  tools, still no submit tool.
 - Purple-team patterns wave, defensive side only, at the
   owner's call with engagement records and report
   generation explicitly excluded: two skills
