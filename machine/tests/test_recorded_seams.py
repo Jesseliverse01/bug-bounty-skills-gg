@@ -1,4 +1,6 @@
+import io
 import json
+import os
 import stat
 import sys
 import tempfile
@@ -245,6 +247,144 @@ class AutoTests(unittest.TestCase):
                      "seam_dupe_fetch", "seam_dupe_status",
                      "seam_coverage", "seam_auto"):
             self.assertIn(name, mcp_server.TOOLS)
+
+
+class CoverageBranchTests(unittest.TestCase):
+    def test_har_scope_string_and_screenshot(self):
+        bundle = {**HAR_BUNDLE, "scope_hosts": "example.com",
+                  "screenshot_sha256": "a" * 64}
+        out = rs.har_record(bundle)
+        self.assertEqual(out["verdict"], "recorded")
+        self.assertEqual(out["record"]["screenshot_sha256"],
+                         "a" * 64)
+
+    def test_tool_workdir_timeout_and_truncation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stub = stub_tool(tmp, body="sleep 2\n")
+            bundle = {"tool": "semgrep", "target": "labs/x",
+                      "scope_hosts": ["example.com"],
+                      "sandbox": SANDBOX, "tool_path": stub,
+                      "timeout_s": 1, "workdir": tmp}
+            out = rs.tool_run(bundle)
+            self.assertTrue(out["record"]["timed_out"])
+            bad = rs.tool_run({**bundle, "workdir": "/nope/x"})
+            self.assertEqual(bad["verdict"], "rejected")
+            loud = stub_tool(
+                tmp, body="python3 -c \"print('x'*5000)\"\n")
+            out = rs.tool_run({**bundle, "tool_path": loud,
+                               "timeout_s": 10,
+                               "output_cap_bytes": 1024})
+            self.assertTrue(out["record"]["output_truncated"])
+
+    def test_tool_missing_on_path(self):
+        bundle = {"tool": "semgrep", "target": "labs/x",
+                  "scope_hosts": ["example.com"],
+                  "sandbox": SANDBOX}
+        original = rs.shutil.which
+        rs.shutil.which = lambda name: None
+        try:
+            out = rs.tool_run(bundle)
+        finally:
+            rs.shutil.which = original
+        self.assertEqual(out["verdict"], "not-run")
+
+    def test_dupe_pagination_and_empty(self):
+        pages = []
+
+        def transport(url, token_env):
+            pages.append(url)
+            if url.endswith("page=1"):
+                return [{"number": i, "title": f"issue {i}"}
+                        for i in range(100)]
+            return [{"number": 100, "title": "last"}]
+
+        out = rs.dupe_fetch(
+            {"repos": "o/r", "execute_fetch": True,
+             "owner_approved": True, "max_pages": 3},
+            transport=transport)
+        self.assertEqual(out["count"], 101)
+        self.assertEqual(out["fetched_pages"], 2)
+        empty = rs.dupe_fetch(
+            {"repos": ["o/r"], "execute_fetch": True,
+             "owner_approved": True},
+            transport=lambda url, env: [])
+        self.assertEqual(empty["verdict"], "empty")
+        self.assertEqual(empty["proof"], "NOT RUN")
+        self.assertEqual(rs.dupe_fetch(
+            {"repos": ["o/r"], "max_pages": 99})["verdict"],
+            "rejected")
+
+    def test_live_transport_shape(self):
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        seen = {}
+
+        def fake_open(request, timeout=0):
+            seen["auth"] = request.headers.get("Authorization")
+            return Resp(b'[{"number": 1}]')
+
+        original = rs.urllib.request.urlopen
+        rs.urllib.request.urlopen = fake_open
+        os.environ["SEAM_TEST_TOKEN"] = "fixture-token"
+        try:
+            items = rs._live_transport(
+                "https://api.github.com/x", "SEAM_TEST_TOKEN")
+            self.assertEqual(items, [{"number": 1}])
+            self.assertTrue(seen["auth"].startswith("Bearer "))
+            rs.urllib.request.urlopen = (
+                lambda request, timeout=0: Resp(
+                    b"x" * (rs.FETCH_CAP + 1)))
+            with self.assertRaises(ValueError):
+                rs._live_transport("https://api.github.com/x",
+                                   None)
+        finally:
+            rs.urllib.request.urlopen = original
+            os.environ.pop("SEAM_TEST_TOKEN", None)
+
+    def test_dupe_status_bad_date_and_naive(self):
+        self.assertEqual(rs.dupe_status(
+            {"corpus": [{}], "fetched_at": "not-a-date"})
+            ["verdict"], "rejected")
+        out = rs.dupe_status(
+            {"corpus": [{"id": "o/r#1"}],
+             "fetched_at": "2027-01-02T00:00:00",
+             "now": "2027-01-02T06:00:00"})
+        self.assertEqual(out["verdict"], "complete")
+        self.assertEqual(out["age_h"], 6.0)
+
+    def test_coverage_list_shape_and_auto_empty(self):
+        out = rs.coverage_margin({
+            "total_percent": 91,
+            "files": [{"path": "machine/a.py", "percent": 50},
+                      {"path": "machine/b.py"},
+                      "junk"]})
+        self.assertEqual(out["files_checked"], 1)
+        self.assertEqual(out["below_count"], 1)
+        auto = rs.auto_pipeline({})
+        self.assertEqual(auto["denominator"], 3)
+        self.assertEqual(len(auto["not_run"]), 3)
+        full = rs.auto_pipeline({
+            "tool": "semgrep", "target": "labs/x",
+            "scope_hosts": ["example.com"], "sandbox": SANDBOX,
+            "corpus": [{"id": "o/r#1"}],
+            "fetched_at": "2027-01-02T00:00:00+00:00",
+            "now": "2027-01-02T01:00:00+00:00"})
+        self.assertIn("tool_plan", full)
+        self.assertIn("dupe_status", full)
+
+    def test_main_cli(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = Path(tmp) / "bundle.json"
+            bundle.write_text(json.dumps(
+                {"total_percent": 95, "floor": 90}))
+            self.assertEqual(
+                rs.main(["coverage", "--bundle", str(bundle)]), 0)
+            self.assertEqual(rs.main(["auto"]), 0)
 
 
 if __name__ == "__main__":
