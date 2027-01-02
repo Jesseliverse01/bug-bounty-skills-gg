@@ -26,11 +26,11 @@ import autonomous as auto  # noqa: E402
 import autonomous_graph  # noqa: E402
 import benchmark_lab  # noqa: E402
 import broken_link
-import chain_aggregation  # noqa: E402
 import browser_agent  # noqa: E402
 import budget_governor  # noqa: E402
 import bug_map  # noqa: E402
 import bundle_runner  # noqa: E402
+import chain_aggregation  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cross_protocol  # noqa: E402
 import cve_intel  # noqa: E402
