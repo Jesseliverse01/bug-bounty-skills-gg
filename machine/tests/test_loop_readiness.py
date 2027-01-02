@@ -96,7 +96,7 @@ class LoopReadinessTests(unittest.TestCase):
         out = lr.auto_pipeline(BUNDLE)
         self.assertEqual(out["verdict"], "pipelined")
         self.assertEqual(out["findings"], 0)
-        self.assertEqual(len(mcp_server.TOOLS), 333)
+        self.assertEqual(len(mcp_server.TOOLS), 339)
 
 
 if __name__ == "__main__":

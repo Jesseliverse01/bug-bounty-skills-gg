@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ad_protocol_audit  # noqa: E402
 import agent_guard  # noqa: E402
 import agent_quality  # noqa: E402
+import ai_escape_proof  # noqa: E402
 import approval_replay  # noqa: E402
 import artex073  # noqa: E402
 import artex_bridge  # noqa: E402
@@ -21,6 +22,7 @@ import artex_delta as delta  # noqa: E402
 import attack_path  # noqa: E402
 import auditor_trio  # noqa: E402
 import auth_hardening  # noqa: E402
+import authz_matrix  # noqa: E402
 import auto_machine as am  # noqa: E402
 import autonomous as auto  # noqa: E402
 import autonomous_graph  # noqa: E402
@@ -47,6 +49,7 @@ import evm_quantum  # noqa: E402
 import fp_taxonomy  # noqa: E402
 import fuzz_lane  # noqa: E402
 import fuzz_pipeline  # noqa: E402
+import generic_hunt  # noqa: E402
 import github_dupe_corpus  # noqa: E402
 import har_client  # noqa: E402
 import honesty_gate  # noqa: E402
@@ -59,6 +62,7 @@ import judge_rubric  # noqa: E402
 import l1_node_audit  # noqa: E402
 import loop_readiness  # noqa: E402
 import metalearner  # noqa: E402
+import mobile_static  # noqa: E402
 import multi_model_review  # noqa: E402
 import opplan  # noqa: E402
 import oracle_sim  # noqa: E402
@@ -855,6 +859,18 @@ TOOLS = {
         ethereum_hunt.rank_targets(a.get("bundle")), []),
     "ethereum_plan": (lambda a:
         ethereum_hunt.plan(a.get("bundle")), []),
+    "mobile_static": (lambda a:
+        mobile_static.analyze(a.get("bundle")), []),
+    "authz_matrix": (lambda a:
+        authz_matrix.auto_pipeline(a.get("bundle")), []),
+    "ai_escape_proof": (lambda a:
+        ai_escape_proof.auto_pipeline(a.get("bundle")), []),
+    "parser_fuzz_plan": (lambda a:
+        fuzz_lane.plan_parser_campaign(a.get("bundle")), []),
+    "parser_fuzz_triage": (lambda a:
+        fuzz_lane.triage_parser(a.get("bundle")), []),
+    "generic_hunt_plan": (lambda a:
+        generic_hunt.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

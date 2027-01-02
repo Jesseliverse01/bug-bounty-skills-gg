@@ -1,6 +1,6 @@
 # Skill index
 
-638 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
+643 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
 
 ## agentic-bug-hunter (23)
 - `agentic-bug-hunter/agentic-app-audit`
@@ -321,10 +321,12 @@
 - `claude-bughunter/cbh-web3-audit`
 - `claude-bughunter/overview`
 
-## curated (93)
+## curated (98)
 - `curated/account-abstraction-intents`
+- `curated/account-takeover-chains`
 - `curated/ad-windows-protocol-audit`
 - `curated/agent-scope-safety`
+- `curated/ai-agent-security-hunting`
 - `curated/ai-agent-security-testing`
 - `curated/api-route-discovery`
 - `curated/asset-relatedness-triage`
@@ -351,6 +353,7 @@
 - `curated/detection-behavior`
 - `curated/discourse-hunting`
 - `curated/dupe-check`
+- `curated/e2ee-protocol-audit`
 - `curated/electron-desktop-audit`
 - `curated/ethereum-protocol-hunting`
 - `curated/evm-quantum-vault-audit`
@@ -373,12 +376,14 @@
 - `curated/methodology-mapping-report`
 - `curated/mobile-deep-audit`
 - `curated/mobile-mastg-checklist`
+- `curated/mobile-rce-hunting`
 - `curated/moodle-hunting`
 - `curated/move-aptos-sui-deep`
 - `curated/move-language-audit`
 - `curated/multi-contract-formal-automation`
 - `curated/nas-appliance-hunting`
 - `curated/offchain-keeper-relayer`
+- `curated/open-source-surface-audit`
 - `curated/peer-review-gate`
 - `curated/post-exploit-sandbox-detection`
 - `curated/post-quantum-migration-audit`

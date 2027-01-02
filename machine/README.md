@@ -1059,7 +1059,7 @@ deterministically. Nothing dials, executes, or submits. Lab:
 `orch_checkpoint`, `orch_auto`. MCP grows to 254 tools, still
 no submit tool.
 
-`skill_governance.py` keeps the 638-skill corpus from piling up
+`skill_governance.py` keeps the 643-skill corpus from piling up
 duplicates: audit over skill records flags duplicate
 description, keyword and section overlap, stale, oversized,
 missing trigger, and linked-file gaps with the corpus size as
@@ -1198,6 +1198,35 @@ post-quantum-migration-audit. MCP: `crypto_proof`,
 `fuzz_campaign_plan`, `fuzz_lane_triage`, `ethereum_profile`,
 `ethereum_rank`, `ethereum_plan`. MCP grows 324 to 333 tools,
 still no submit tool.
+
+Generic capability wave, target-agnostic on purpose: no
+program profile, scope and surfaces supplied per hunt.
+`mobile_static.py` maps an extracted package fixture,
+exported components, deep links, dangerous permissions,
+native parser libraries, endpoints, and redacted
+secret-shaped leads; it downloads nothing and runs no package
+code. `authz_matrix.py` builds and grades the endpoint x
+role x account matrix from recorded own-account responses,
+two distinct own accounts enforced, broken deny cells become
+IDOR, privilege-escalation, and GraphQL field leads.
+`ai_escape_proof.py` grades agent boundary claims from local
+fixture events, injection to tool call, sandbox crossing,
+canary exfiltration, memory poisoning, attack confirmed and
+control inert in both rounds, no record means NOT RUN.
+`fuzz_lane.py` gains media and document parser campaign
+templates with seed hashing and crash, hang, divergence, and
+memory-blowup triage under the same spend-ledger caps.
+`generic_hunt.py` composes spore fragments, lanes, skills,
+and gates from supplied scope and surface types (web, api,
+mobile, ai-agent, protocol, open-source, smart-contract);
+empty scope refuses, account and mobile surfaces need own
+accounts recorded, out-of-scope targets refuse. Five skills
+route the lanes: mobile-rce-hunting, account-takeover-chains,
+ai-agent-security-hunting, e2ee-protocol-audit, and
+open-source-surface-audit. MCP: `mobile_static`,
+`authz_matrix`, `ai_escape_proof`, `parser_fuzz_plan`,
+`parser_fuzz_triage`, `generic_hunt_plan`. MCP grows 333 to
+339 tools, still no submit tool.
 
 `drain_web3.py` turns the Web3 drain classes into machine checks:
 twelve classes from reentrancy and oracle/flash manipulation to

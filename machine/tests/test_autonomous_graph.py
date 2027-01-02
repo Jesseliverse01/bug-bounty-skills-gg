@@ -140,7 +140,7 @@ class AutonomousGraphTests(unittest.TestCase):
         self.assertEqual(len(out["claimed"]), 2)
         self.assertEqual(out["coverage"]["denominator"], 3)
         self.assertEqual(out["proof"], "NOT RUN")
-        self.assertEqual(len(mcp_server.TOOLS), 333)
+        self.assertEqual(len(mcp_server.TOOLS), 339)
         self.assertNotIn("submit", mcp_server.TOOLS)
 
 

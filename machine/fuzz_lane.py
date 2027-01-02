@@ -29,7 +29,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import spend_ledger  # noqa: E402
 
 TARGET_KINDS = ("el-client", "cl-client", "compiler",
-                "crypto-impl", "spec")
+                "crypto-impl", "spec", "media-parser")
+PARSER_FORMATS = {
+    "image": {"seeds": "valid minimal images per codec plus "
+                       "truncated and oversized-dimension cases",
+              "oracle": "crash, hang, or decode divergence "
+                        "against the reference decoder"},
+    "video": {"seeds": "short valid clips per container plus "
+                       "corrupt headers and frame tables",
+              "oracle": "crash, hang, or frame-output "
+                        "divergence"},
+    "audio": {"seeds": "short valid samples per codec plus "
+                       "corrupt metadata blocks",
+              "oracle": "crash, hang, or sample-output "
+                        "divergence"},
+    "document": {"seeds": "minimal valid documents plus "
+                          "nested-object and decompression-"
+                          "bomb shapes",
+                 "oracle": "crash, hang, memory blowup, or "
+                           "render divergence"},
+    "sticker": {"seeds": "animated image packs plus malformed "
+                         "frame timing and palette cases",
+                "oracle": "crash or hang in the sticker "
+                          "decoder path"},
+    "archive": {"seeds": "valid archives plus path-traversal "
+                         "entries and ratio bombs",
+                "oracle": "crash, extraction outside the "
+                          "target directory, or memory blowup"},
+}
 DEFAULT_MINUTES_CAP = 30
 DEFAULT_EXECUTIONS_CAP = 100_000
 HEAVY_MINUTES = 120
@@ -157,6 +184,90 @@ def triage(bundle):
             "submit": "owner-decision-only"}
 
 
+def plan_parser_campaign(bundle):
+    """Plan a media/document parser fuzz campaign.
+
+    File parsers are the mobile and messaging RCE surface:
+    bytes from a stranger, decoded in native code, often
+    before the user taps anything. The template names the
+    format, the seed shape, and the oracle; caps and the
+    spend-ledger reservation come from plan_campaign, so a
+    parser campaign burns no more budget than any other.
+    """
+    bundle = dict(bundle or {})
+    fmt = str(bundle.get("format") or "").lower()
+    if fmt not in PARSER_FORMATS:
+        return {"verdict": "rejected", "proof": "NOT RUN",
+                "findings": 0,
+                "reason": "format must be one of "
+                          f"{', '.join(sorted(PARSER_FORMATS))}",
+                "submit": "owner-decision-only"}
+    bundle["target_kind"] = "media-parser"
+    result = plan_campaign(bundle)
+    template = PARSER_FORMATS[fmt]
+    result["parser_template"] = {
+        "format": fmt, "seed_shape": template["seeds"],
+        "oracle": template["oracle"],
+        "seed_hash": hashlib.sha256(
+            json.dumps(bundle.get("seeds") or [],
+                       sort_keys=True,
+                       default=str).encode()).hexdigest()[:16],
+        "next": "crashes go to triage_parser, then proof "
+                "grading; a crash alone is not RCE"}
+    return result
+
+
+def triage_parser(bundle):
+    """Classify recorded parser campaign results.
+
+    Each result records the input id and what the parser did:
+    crashed, hung, diverged from the reference, or blew the
+    memory cap, plus whether the control input stayed clean.
+    A crash with a clean control is a lead for minimization
+    and proof grading. Hangs and memory blowups are
+    availability leads, graded separately from memory-safety
+    crashes, because they pay differently everywhere.
+    """
+    bundle = bundle or {}
+    results = bundle.get("results") or []
+    if not results:
+        return {"verdict": "not-run", "proof": "NOT RUN",
+                "findings": 0, "leads": [],
+                "reason": "no recorded parser results",
+                "submit": "owner-decision-only"}
+    leads = []
+    noise = 0
+    for entry in results:
+        entry = entry or {}
+        if not entry.get("control_clean"):
+            if entry.get("crashed") or entry.get("hung") \
+                    or entry.get("diverged") \
+                    or entry.get("memory_blowup"):
+                noise += 1
+            continue
+        if entry.get("crashed"):
+            klass = "parser-crash"
+        elif entry.get("diverged"):
+            klass = "parser-divergence"
+        elif entry.get("memory_blowup"):
+            klass = "parser-memory-blowup"
+        elif entry.get("hung"):
+            klass = "parser-hang"
+        else:
+            continue
+        leads.append({
+            "input_id": entry.get("input_id"), "class": klass,
+            "format": entry.get("format"),
+            "next": "minimize locally, reproduce on an own "
+                    "device or fixture, grade two rounds; "
+                    "crash is a lead, not RCE"})
+    return {"verdict": "triaged" if leads else "no-leads",
+            "results": len(results), "leads": leads,
+            "noise": noise, "proof": "NOT RUN", "findings": 0,
+            "reason": "leads are unproven until proof grading",
+            "submit": "owner-decision-only"}
+
+
 def auto_pipeline(bundle):
     bundle = bundle or {}
     if bundle.get("results"):
@@ -173,12 +284,15 @@ def _load(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("plan", "triage", "auto"):
+    for name in ("plan", "triage", "parser-plan",
+                 "parser-triage", "auto"):
         cmd = sub.add_parser(name)
         cmd.add_argument("bundle", nargs="?", default="-")
     args = parser.parse_args(argv)
     bundle = _load(args.bundle)
     handler = {"plan": plan_campaign, "triage": triage,
+               "parser-plan": plan_parser_campaign,
+               "parser-triage": triage_parser,
                "auto": auto_pipeline}[args.command]
     print(json.dumps(handler(bundle), indent=2, default=str))
     return 0

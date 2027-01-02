@@ -17,6 +17,31 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Generic capability wave, target-agnostic by design: no
+  program profile, scope and surfaces supplied per hunt, so
+  the lanes reuse on any project. Five skills
+  (mobile-rce-hunting, account-takeover-chains,
+  ai-agent-security-hunting, e2ee-protocol-audit,
+  open-source-surface-audit; skills 638 to 643) and four
+  machine modules plus parser fuzzing.
+  `machine/mobile_static.py` maps an extracted package
+  fixture, exported components, deep links, dangerous
+  permissions, native parser libraries, endpoints, and
+  redacted secret-shaped leads, downloading nothing and
+  running no package code. `machine/authz_matrix.py` builds
+  and grades the endpoint x role x account matrix from
+  recorded own-account responses, two distinct own accounts
+  enforced. `machine/ai_escape_proof.py` grades agent
+  boundary claims from local fixture events with attack
+  confirmed and control inert in both rounds, no record
+  means NOT RUN. `machine/fuzz_lane.py` gains media and
+  document parser campaign templates and crash, hang,
+  divergence, and memory-blowup triage under spend-ledger
+  caps. `machine/generic_hunt.py` composes spore fragments,
+  lanes, skills, and gates from supplied scope and surfaces;
+  empty scope and out-of-scope targets refuse, account and
+  mobile surfaces need own accounts recorded. MCP grows 333
+  to 339 tools, still no submit tool.
 - Crypto-quantum wave, built for Ethereum Foundation
   Critical hunting and reusable beyond it: six skills
   (hash-based-signature-audit, vrf-audit,

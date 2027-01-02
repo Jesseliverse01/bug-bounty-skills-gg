@@ -43,7 +43,7 @@ NOT RUN until a run lands in the evaluation section below.
 
 ## Context engineering
 
-Nobody loads 638 skills at once and hunts well. The router at
+Nobody loads 643 skills at once and hunts well. The router at
 `skills/curated/bug-bounty-preset-gacor/` loads ten or fifteen
 skills by phase. `machine/knowledge_rag.py` builds an offline
 TF-IDF index over the skills and the dupe corpus, so a query
@@ -224,7 +224,7 @@ hunt is unrecorded, so it reads as unrecorded here.
 
 ## Knowledge base
 
-The knowledge base is the 638 skills, indexed in `INDEX.md`,
+The knowledge base is the 643 skills, indexed in `INDEX.md`,
 plus the corpora the dupe check searches. Upstream skill text
 keeps its license and attribution, listed in `LICENSES.md`.
 AGPL and CC-BY-SA material never gets copied into this
