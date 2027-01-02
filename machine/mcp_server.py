@@ -19,6 +19,7 @@ import approval_replay  # noqa: E402
 import artex073  # noqa: E402
 import artex_bridge  # noqa: E402
 import artex_delta as delta  # noqa: E402
+import artifact_ledger  # noqa: E402
 import attack_path  # noqa: E402
 import auditor_trio  # noqa: E402
 import auth_hardening  # noqa: E402
@@ -34,11 +35,13 @@ import bug_map  # noqa: E402
 import bundle_runner  # noqa: E402
 import chain_aggregation  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
+import coverage_matrix  # noqa: E402
 import cross_protocol  # noqa: E402
 import crypto_proof  # noqa: E402
 import cve_intel  # noqa: E402
 import decompiler_lane  # noqa: E402
 import defender_shield  # noqa: E402
+import detection_linkage  # noqa: E402
 import device_control  # noqa: E402
 import device_health  # noqa: E402
 import dns_health  # noqa: E402
@@ -92,12 +95,14 @@ import sc_ci  # noqa: E402
 import sc_decision_tree  # noqa: E402
 import sc_profiler  # noqa: E402
 import self_fingerprint as fingerprint  # noqa: E402
+import signed_commands  # noqa: E402
 import skill_governance  # noqa: E402
 import spend_ledger  # noqa: E402
 import spore_swarm  # noqa: E402
 import stitch  # noqa: E402
 import submission_tracker  # noqa: E402
 import swarm_scheduler  # noqa: E402
+import swarm_topology  # noqa: E402
 import tool_execution  # noqa: E402
 import tool_governance  # noqa: E402
 import traffic_native  # noqa: E402
@@ -877,6 +882,16 @@ TOOLS = {
         device_control.auto_pipeline(a.get("bundle")), []),
     "device_health": (lambda a:
         device_health.auto_pipeline(a.get("bundle")), []),
+    "coverage_matrix": (lambda a:
+        coverage_matrix.auto_pipeline(a.get("bundle")), []),
+    "detection_linkage": (lambda a:
+        detection_linkage.auto_pipeline(a.get("bundle")), []),
+    "artifact_ledger": (lambda a:
+        artifact_ledger.auto_pipeline(a.get("bundle")), []),
+    "signed_commands": (lambda a:
+        signed_commands.auto_pipeline(a.get("bundle")), []),
+    "swarm_topology": (lambda a:
+        swarm_topology.auto_pipeline(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

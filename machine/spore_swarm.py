@@ -23,6 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import swarm_topology  # noqa: E402
 
 DEFAULT_THRESHOLD = 0.7
 DEFAULT_MAX_ROUNDS = 3
@@ -212,9 +213,15 @@ def run_swarm(bundle, executor=None):
     leaf_weight = sum(s["weight"] for s in leaves) or total_weight
     completeness = round(done_weight / leaf_weight, 4) \
         if leaf_weight else 0.0
-    recomposed = completeness >= threshold
+    topology = None
+    partitioned = False
+    if bundle.get("topology"):
+        topology = swarm_topology.analyze(bundle["topology"])
+        partitioned = not topology["recompose_allowed"]
+    recomposed = completeness >= threshold and not partitioned
     return {"verdict": "recomposed" if recomposed
             else "incomplete",
+            "topology": topology,
             "objective": planned["objective"],
             "completeness": completeness,
             "threshold": threshold,
@@ -228,8 +235,11 @@ def run_swarm(bundle, executor=None):
                            if s["status"] != "done"],
             "usage": {"calls": calls, "cost": round(cost, 6)},
             "reason": None if recomposed else
-            "completeness below threshold; recompose stays "
-            "closed, nothing fabricated",
+            ("swarm partitioned; recompose stays closed "
+             "until the graph rejoins or the owner decides"
+             if partitioned else
+             "completeness below threshold; recompose stays "
+             "closed, nothing fabricated"),
             "findings": 0, "proof": "NOT RUN",
             "submit": "owner-decision-only"}
 

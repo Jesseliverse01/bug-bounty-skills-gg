@@ -84,6 +84,11 @@ GLOBAL_GATES = (
     "device actions: own-device attestation, approval "
     "classes pay/delete/send/install wait for the owner, "
     "agent never self-approves",
+    "coverage accounting: planned and reference never count "
+    "as performed; performed needs a linked record",
+    "signed dispatch: fragments execute operator-signed "
+    "commands only; unsigned or replayed dispatch refuses",
+    "partitioned swarm cannot recompose as complete",
     "pipeline stops at draft; submit is the owner's decision",
 )
 
@@ -176,6 +181,11 @@ def plan(bundle):
     out.update(verdict="planned", proof="NOT RUN", findings=0,
                scope=scope, surfaces=surfaces, budget=budget,
                fragments=fragments,
+               coverage={"states": ["planned", "reference",
+                                    "performed", "blocked"],
+                         "performed_requires": "linked "
+                         "receipt or proof record",
+                         "ledger": "machine/coverage_matrix.py"},
                completeness_threshold=0.7,
                max_extraction_rounds=3,
                reason="plan composed from supplied scope and "

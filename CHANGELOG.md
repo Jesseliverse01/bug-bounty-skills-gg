@@ -17,6 +17,33 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Purple-team patterns wave, defensive side only, at the
+  owner's call with engagement records and report
+  generation explicitly excluded: two skills
+  (detection-engineering-linkage,
+  honest-coverage-accounting; skills 645 to 647) and five
+  machine modules. `machine/coverage_matrix.py` keeps
+  planned, reference, performed, and blocked apart;
+  performed without a linked receipt or proof record
+  downgrades to planned, blocked stays in the denominator.
+  `machine/detection_linkage.py` links Sigma and YARA
+  style rules to behavior and artifact records, validates
+  references, and labels unmeasured false-positive rates
+  unmeasured. `machine/artifact_ledger.py` records artifact
+  hashes with detection verdicts, hashes only, verdict
+  without a check record downgrades to unchecked.
+  `machine/signed_commands.py` signs swarm dispatch with
+  the operator key from an env-named variable; fragments
+  refuse unsigned, expired, replayed, tampered, or
+  wrong-authority commands. Injection defense for our own
+  swarm, not a transport. `machine/swarm_topology.py`
+  detects partitions and bridges, plans bounded
+  reconnection or owner escalation, and a partitioned
+  swarm cannot recompose as complete, enforced in
+  `spore_swarm.py`. MCP grows 341 to 346 tools, still no
+  submit tool. No implant, loader, payload, evasion,
+  persistence, credential access, or C2 transport was
+  taken.
 - Device-control wave, own-written patterns for dynamic
   mobile testing on any backend, Android or iOS: two skills
   (device-control-hunting, human-in-the-loop-gates; skills

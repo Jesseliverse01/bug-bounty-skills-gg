@@ -1253,6 +1253,33 @@ human-in-the-loop-gates. MCP: `device_control`,
 `device_health`. MCP grows 339 to 341 tools, still no
 submit tool.
 
+Purple-team patterns wave, defensive side only, no
+engagement records and no report generation: honest
+coverage accounting, detection linkage, artifact ledger,
+signed dispatch, swarm topology. `coverage_matrix.py`
+keeps planned, reference, performed, and blocked apart;
+performed without a linked receipt or proof record
+downgrades to planned in the open, blocked stays in the
+denominator. `detection_linkage.py` ties Sigma and YARA
+style rule descriptors to behavior and artifact records,
+validates references, and labels unmeasured false-positive
+rates unmeasured instead of inventing a number.
+`artifact_ledger.py` records artifact hashes with
+detection verdicts, hashes only, and a verdict without a
+check record downgrades to unchecked. `signed_commands.py`
+signs swarm dispatch with the operator key from an
+env-named variable; fragments refuse unsigned, expired,
+replayed, tampered, or wrong-authority commands, because
+peer identity is not operator authority. That is injection
+defense for our own swarm. `swarm_topology.py` detects
+partitions and bridge links and plans bounded reconnection
+or owner escalation; a partitioned swarm cannot recompose
+as complete, enforced in `spore_swarm.py`. Skills:
+detection-engineering-linkage, honest-coverage-accounting.
+MCP: `coverage_matrix`, `detection_linkage`,
+`artifact_ledger`, `signed_commands`, `swarm_topology`.
+MCP grows 341 to 346 tools, still no submit tool.
+
 `drain_web3.py` turns the Web3 drain classes into machine checks:
 twelve classes from reentrancy and oracle/flash manipulation to
 share inflation, bridge messages, weird tokens, and decimal

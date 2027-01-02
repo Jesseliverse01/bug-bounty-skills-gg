@@ -86,7 +86,7 @@ class BugMapTests(unittest.TestCase):
         for tool in ("bug_catalog", "bug_map_surface",
                      "pre_hunt_check", "bug_map_auto"):
             self.assertIn(tool, mcp_server.TOOLS)
-        self.assertEqual(len(mcp_server.TOOLS), 341)
+        self.assertEqual(len(mcp_server.TOOLS), 346)
         self.assertNotIn("submit", mcp_server.TOOLS)
 
 
