@@ -1,6 +1,6 @@
 # Skill index
 
-632 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
+638 skills. Load by phase with `skills/curated/bug-bounty-preset-gacor/`, not all at once.
 
 ## agentic-bug-hunter (23)
 - `agentic-bug-hunter/agentic-app-audit`
@@ -321,7 +321,7 @@
 - `claude-bughunter/cbh-web3-audit`
 - `claude-bughunter/overview`
 
-## curated (87)
+## curated (93)
 - `curated/account-abstraction-intents`
 - `curated/ad-windows-protocol-audit`
 - `curated/agent-scope-safety`
@@ -340,6 +340,7 @@
 - `curated/bytecode-reverse`
 - `curated/cache-poisoning-hunting`
 - `curated/cloud-companion-service-audit`
+- `curated/compiler-differential-hunting`
 - `curated/consensus-crypto-implementation`
 - `curated/contest-platform-playbook`
 - `curated/crew-hunt-orchestration`
@@ -351,11 +352,13 @@
 - `curated/discourse-hunting`
 - `curated/dupe-check`
 - `curated/electron-desktop-audit`
+- `curated/ethereum-protocol-hunting`
 - `curated/evm-quantum-vault-audit`
 - `curated/formal-spec-adequacy`
 - `curated/formal-verification`
 - `curated/graphql-deep-audit`
 - `curated/greybox-source-review`
+- `curated/hash-based-signature-audit`
 - `curated/homoglyph-identity-attacks`
 - `curated/humanizer`
 - `curated/hunt-coverage-ledger`
@@ -378,6 +381,7 @@
 - `curated/offchain-keeper-relayer`
 - `curated/peer-review-gate`
 - `curated/post-exploit-sandbox-detection`
+- `curated/post-quantum-migration-audit`
 - `curated/program-trust-scoring`
 - `curated/prototype-pollution-hunting`
 - `curated/quantum-security-hunting`
@@ -396,6 +400,7 @@
 - `curated/solana-anchor-deep`
 - `curated/solana-signature-vault-audit`
 - `curated/soroban-stylus-fhe`
+- `curated/spec-vs-code-differential`
 - `curated/ssrf-metadata-hunting`
 - `curated/subdomain-permutation-recon`
 - `curated/sui-move-security`
@@ -403,6 +408,7 @@
 - `curated/threat-modeling-severity`
 - `curated/uniswap-v4-hooks`
 - `curated/validation-gate`
+- `curated/vrf-audit`
 - `curated/web3-audit-kill-signals`
 - `curated/web3-fork-harness`
 - `curated/whitebox-coverage-run`

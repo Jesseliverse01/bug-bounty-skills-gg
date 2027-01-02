@@ -1059,7 +1059,7 @@ deterministically. Nothing dials, executes, or submits. Lab:
 `orch_checkpoint`, `orch_auto`. MCP grows to 254 tools, still
 no submit tool.
 
-`skill_governance.py` keeps the 632-skill corpus from piling up
+`skill_governance.py` keeps the 638-skill corpus from piling up
 duplicates: audit over skill records flags duplicate
 description, keyword and section overlap, stale, oversized,
 missing trigger, and linked-file gaps with the corpus size as
@@ -1161,6 +1161,43 @@ an injected transport a dispatch is NOT RUN. MCP:
 `spend_ledger`, `metalearner_learn`, `metalearner_evidence`,
 `judge_score`, `provider_route`, `provider_dispatch`. MCP
 grows 311 to 324 tools, still no submit tool.
+
+The crypto-quantum wave aims the machine at protocol and
+post-quantum Criticals, the class the fork proof cannot grade.
+`crypto_proof.py` grades four deterministic proof shapes:
+signature forgery, one-time key index reuse across distinct
+messages, verification bypass where invalid artifacts are
+accepted while honest controls behave, and spec test-vector
+divergence. Verified still means attack confirmed and control
+inert in both of two rounds with an output hash; a claim with
+no runnable local record is NOT RUN, and claimed severity is
+carried verbatim. `github_dupe_corpus.py` ingests issue and PR
+records from target repos into the dupe corpus, because some
+programs pay only for what is not already public; a known
+match blocks the draft, an empty corpus is incomplete and
+blocks too, and the module holds no credentials and makes no
+network calls. `fuzz_lane.py` plans client and compiler
+differential campaigns before anything runs: target kind,
+harness, seed corpus hash, and caps on minutes, executions,
+and cost reserved through the spend ledger, unknown cost
+stops dispatch, and heavy campaigns stay NOT RUN until the
+owner approves the compute. Triage grades recorded crashes
+and divergences into leads for the proof harness, never
+findings. `ethereum_hunt.py` records the Ethereum Foundation
+program profile from the program page, scope, reward caps,
+the post-quantum five-times multiplier until 2027-01-07,
+Glamsterdam phase multipliers, and severity criteria quoted
+verbatim; it ranks targets by surface size, multiplier, and
+audit depth, and fragments the chosen target for the spore
+swarm with the gates named. Six skills route the lane:
+hash-based-signature-audit, vrf-audit,
+spec-vs-code-differential, ethereum-protocol-hunting,
+compiler-differential-hunting, and
+post-quantum-migration-audit. MCP: `crypto_proof`,
+`test_vectors`, `github_dupe_ingest`, `github_dupe_check`,
+`fuzz_campaign_plan`, `fuzz_lane_triage`, `ethereum_profile`,
+`ethereum_rank`, `ethereum_plan`. MCP grows 324 to 333 tools,
+still no submit tool.
 
 `drain_web3.py` turns the Web3 drain classes into machine checks:
 twelve classes from reentrancy and oracle/flash manipulation to

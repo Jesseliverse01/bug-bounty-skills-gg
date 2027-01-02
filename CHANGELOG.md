@@ -17,6 +17,29 @@ checked by release-qa/check.py.
   for those copies.
 
 ### Added
+- Crypto-quantum wave, built for Ethereum Foundation
+  Critical hunting and reusable beyond it: six skills
+  (hash-based-signature-audit, vrf-audit,
+  spec-vs-code-differential, ethereum-protocol-hunting,
+  compiler-differential-hunting,
+  post-quantum-migration-audit; skills 632 to 638) and four
+  machine modules. `machine/crypto_proof.py` grades signature
+  forgery, one-time key reuse, verification bypass, and spec
+  test-vector divergence with attack confirmed and control
+  inert in both rounds, no record means NOT RUN, claimed
+  severity verbatim. `machine/github_dupe_corpus.py` ingests
+  target-repo issue and PR records into the dupe corpus; a
+  known-issue match blocks the draft and an empty corpus is
+  incomplete, never clean. `machine/fuzz_lane.py` plans
+  client and compiler differential campaigns under minute,
+  execution, and spend-ledger caps; heavy campaigns stay
+  NOT RUN without recorded owner compute approval, and triage
+  leads stay unproven until the proof harness grades them.
+  `machine/ethereum_hunt.py` records the program profile
+  (scope, caps, post-quantum 5x until 2027-01-07,
+  Glamsterdam phases, severity criteria verbatim), ranks
+  targets, and fragments the chosen one for the spore swarm.
+  MCP grows 324 to 333 tools, still no submit tool.
 - Value wave, six focused modules own-written from top-repo
   patterns: `machine/spore_swarm.py` (spore decomposition,
   parallel harvest with bounded concurrency, recursive

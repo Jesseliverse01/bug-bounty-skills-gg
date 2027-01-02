@@ -33,6 +33,7 @@ import bundle_runner  # noqa: E402
 import chain_aggregation  # noqa: E402
 import checkpoint as checkpoint_mod  # noqa: E402
 import cross_protocol  # noqa: E402
+import crypto_proof  # noqa: E402
 import cve_intel  # noqa: E402
 import decompiler_lane  # noqa: E402
 import defender_shield  # noqa: E402
@@ -40,10 +41,13 @@ import dns_health  # noqa: E402
 import drain_web3  # noqa: E402
 import egress_guard  # noqa: E402
 import episodic_memory  # noqa: E402
+import ethereum_hunt  # noqa: E402
 import evidence_verifier  # noqa: E402
 import evm_quantum  # noqa: E402
 import fp_taxonomy  # noqa: E402
+import fuzz_lane  # noqa: E402
 import fuzz_pipeline  # noqa: E402
+import github_dupe_corpus  # noqa: E402
 import har_client  # noqa: E402
 import honesty_gate  # noqa: E402
 import humanize_learn  # noqa: E402
@@ -833,6 +837,24 @@ TOOLS = {
         provider_router.route(a.get("bundle")), []),
     "provider_dispatch": (lambda a:
         provider_router.dispatch(a.get("bundle")), []),
+    "crypto_proof": (lambda a:
+        crypto_proof.auto_pipeline(a.get("bundle")), []),
+    "test_vectors": (lambda a:
+        crypto_proof.run_vectors(a.get("bundle")), []),
+    "github_dupe_ingest": (lambda a:
+        github_dupe_corpus.ingest(a.get("bundle")), []),
+    "github_dupe_check": (lambda a:
+        github_dupe_corpus.check(a.get("bundle")), []),
+    "fuzz_campaign_plan": (lambda a:
+        fuzz_lane.plan_campaign(a.get("bundle")), []),
+    "fuzz_lane_triage": (lambda a:
+        fuzz_lane.triage(a.get("bundle")), []),
+    "ethereum_profile": (lambda a:
+        ethereum_hunt.profile(a.get("bundle")), []),
+    "ethereum_rank": (lambda a:
+        ethereum_hunt.rank_targets(a.get("bundle")), []),
+    "ethereum_plan": (lambda a:
+        ethereum_hunt.plan(a.get("bundle")), []),
     "episodic_record": (lambda a: episodic_memory.record(
         a["path"], a["target"], a["kind"], a["text"],
         a.get("meta"), hunt_id=a.get("hunt_id", "")),

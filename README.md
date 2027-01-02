@@ -1,7 +1,7 @@
 # vulnexgg
 
 A bug-bounty hunting loadout that runs end to end: recon, hypothesis
-ranking, hunting, validation, peer review, and report draft. 632 agent
+ranking, hunting, validation, peer review, and report draft. 638 agent
 skills kept only because they help find Critical and High bugs in
 programs that pay for them, plus a machine that enforces the pipeline
 instead of hoping for it.
@@ -68,7 +68,7 @@ The entry point is `skills/curated/bug-bounty-preset-gacor/`. It routes
 by phase, so the agent loads ten or fifteen skills at a time. Serious
 hunts run through `machine/hunt.py`, which enforces scope, recon,
 hypothesis ranking, hunting, validation, peer review, reporting, and
-retest as separate gates. Nobody loads 632 skills at once and hunts well.
+retest as separate gates. Nobody loads 638 skills at once and hunts well.
 I tried.
 
 After recon, `machine/hypothesis.py` ranks the tests by value at risk,
